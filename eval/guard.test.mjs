@@ -68,7 +68,7 @@ test("a name alone on the first line, email, phone and LinkedIn are removed", ()
 });
 test("a model that never answers is stopped", async () => {
   let n = 0; const hang = (u, o) => { n++; return new Promise((ok, no) => o.signal.addEventListener("abort", () => no(new Error("aborted")))); };
-  await assert.rejects(geminiModel("k", "m", hang, { timeout: 20 })("p"), /did not answer/); assert.equal(n, 2);
+  await assert.rejects(geminiModel("k", "m", hang, { timeout: 10 })("p"), /did not answer/); assert.equal(n, 3);
 });
 test("grouped run: same rules, answers never cross between CVs, a skipped CV is an error", async () => {
   const mk = (who, lang) => `Name: ${who}\n\nDev, A, Jan 2020 - present\n- Wrote ${lang} services.`, sent = [];
@@ -79,6 +79,9 @@ test("grouped run: same rules, answers never cross between CVs, a skipped CV is 
   assert.deepEqual(r.map((x) => [x.key, x.results[0].after, x.results[0].check]), [["a", "proven", "passed"], ["b", "not_proven", "quote"], ["twin", "proven", "passed"]]);
   assert.equal(sent.length, 2); assert.ok(!sent.join().includes("Person"));
   const skip = await screenMany({ reqs: R, cvs, asOf, model: async () => '{"cvs":[]}' }); assert.ok(skip.every((x) => /skipped/.test(x.error)));
+  const again = []; const part = await screenMany({ reqs: R, cvs, asOf, model: async (p, stage) => { again.push(p); return stage !== "assess" ? '{"checks":[{"id":"A1.M1","proved":true,"proof":["Wrote Python services."]},{"id":"A2.M1","proved":false}]}'
+    : p.includes('<cv id="A1">') ? JSON.stringify({ cvs: [{ cv: "A1", claims: claim(["Wrote Python services."]) }] }) : JSON.stringify({ claims: claim(["Wrote Java services."]) }); } });
+  assert.equal(again.length, 3); assert.deepEqual(part.map((x) => x.results[0].check), ["passed", "meaning", "passed"]);
 });
 test("a bare list or extra text around JSON is still read", () => {
   assert.deepEqual(parseJSON('[{"id":"M1"},{"id":"M2"}]', "checks").checks.length, 2); assert.deepEqual(parseJSON('[{"checks":[{"id":"M1"}]},{"checks":[{"id":"M2"}]}]', "checks").checks.length, 2);

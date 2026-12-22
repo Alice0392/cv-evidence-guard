@@ -173,13 +173,13 @@ export async function readJD(jd, model) {
   return { requirements: ok, dropped };
 }
 
-const cleanClaims = (reqs, claims) => reqs.map((r) => {
+const cleanClaims = (reqs, claims, strict) => { if (strict && !(Array.isArray(claims) && claims.length)) throw new Error("The model skipped this CV"); return reqs.map((r) => {
   const c = (Array.isArray(claims) ? claims : []).find((x) => x && x.id === r.id) || {};
   return { id: r.id, verdict: c.verdict === "met" ? "met" : "not_met",
     quotes: (Array.isArray(c.quotes) ? c.quotes : []).filter((q) => typeof q === "string" && q.trim()), reason: String(c.reason || "") };
-});
+}); };
 export async function assess(reqs, cv, model) {
-  return cleanClaims(reqs, parseJSON(await model(PROMPTS.assess(reqs, cv), "assess"), "claims").claims);
+  return cleanClaims(reqs, parseJSON(await model(PROMPTS.assess(reqs, cv), "assess"), "claims").claims, true);
 }
 
 const fallbackQuestion = (r) => `The CV does not show this yet: "${r.text}" Could you describe a specific example, with your own role and the dates?`;
@@ -195,7 +195,11 @@ const toItems = (out, prefix = "") => out.filter((o) => o.c.verdict === "met" &&
   .map((o) => ({ id: prefix + o.r.id, requirement: o.r.text, min_years: o.r.min_years, extract: o.extracts.join("\n\n") }));
 async function askChecks(items, model) { // fail closed: unverified claims do not stand
   if (!items.length) return { checks: [], error: null };
-  try { return { checks: parseJSON(await model(PROMPTS.verify(items), "verify"), "checks").checks || [], error: null }; } catch (e) { return { checks: [], error: e.message }; }
+  const ask = async (list) => { const { checks } = parseJSON(await model(PROMPTS.verify(list), "verify"), "checks"); return Array.isArray(checks) ? checks : []; };
+  let checks; try { checks = await ask(items); } catch (e) { return { checks: [], error: e.message }; }
+  const missing = items.filter((i) => !checks.some((k) => k && k.id === i.id)); // asked once more, then they stay unproven
+  if (missing.length && missing.length < items.length) try { checks = checks.concat(await ask(missing)); } catch { /* stays unproven */ }
+  return { checks, error: null };
 }
 
 // The guard. It can only downgrade a "met" verdict. It never rejects a candidate and never upgrades a claim.
@@ -228,16 +232,17 @@ function decide(out, checks, verifierError, asOf) {
 
 // Several CVs with few requests, for free keys that allow only some requests a minute.
 // The rules and code checks are the same as for one CV; only the questions to the model are grouped.
-export async function screenMany({ reqs, cvs, model, asOf, size = 5, onDone = () => {} }) {
+export async function screenMany({ reqs, cvs, model, asOf, size = 3, onDone = () => {} }) {
   const all = cvs.map((c) => ({ ...c, ...(({ text, removed }) => ({ text, removed }))(redact(c.cv)) }));
   const unique = [...new Map(all.map((c) => [c.text, c])).values()].map((c, i) => ({ id: `A${i + 1}`, text: c.text })), groups = [], byText = new Map();
   for (let i = 0; i < unique.length; i += size) groups.push(unique.slice(i, i + size));
   await Promise.all(groups.map(async (g) => {
     try {
-      const got = parseJSON(await model(PROMPTS.assessMany(reqs, g), "assess"), "cvs").cvs, prep = g.map((c) => {
-        const mine = (Array.isArray(got) ? got : []).find((x) => x && x.cv === c.id); if (!mine) throw new Error("The model skipped a CV");
-        return { c, out: prepare(reqs, cleanClaims(reqs, mine.claims), c.text) };
-      });
+      const got = parseJSON(await model(PROMPTS.assessMany(reqs, g), "assess"), "cvs").cvs;
+      const prep = await Promise.all(g.map(async (c) => { // a CV the model skipped is asked again on its own
+        const mine = (Array.isArray(got) ? got : []).find((x) => x && x.cv === c.id && Array.isArray(x.claims));
+        return { c, out: prepare(reqs, mine ? cleanClaims(reqs, mine.claims) : await assess(reqs, c.text, model), c.text) };
+      }));
       const { checks, error } = await askChecks(prep.flatMap(({ c, out }) => toItems(out, c.id + ".")), model);
       for (const { c, out } of prep) byText.set(c.text, { results: decide(out, checks.filter((k) => k && String(k.id).startsWith(c.id + ".")).map((k) => ({ ...k, id: k.id.slice(c.id.length + 1) })), error, asOf) });
     } catch (e) { for (const c of g) byText.set(c.text, { error: e.message }); }
@@ -271,8 +276,10 @@ export function replayModel(recordings) {
 const API = "https://generativelanguage.googleapis.com/v1beta";
 const BUSY = [500, 502, 503, 504];
 // Busy errors are retried on the same model. The model is never switched without the user choosing it.
-export function geminiModel(key, name, fetchFn = fetch, { timeout = 30000, waits = [2000, 5000, 10000], onWait = () => {}, sleep = (ms) => new Promise((r) => setTimeout(r, ms)) } = {}) {
+export function geminiModel(key, name, fetchFn = fetch, { timeout = 12000, waits = [2000, 5000, 10000], onWait = () => {}, sleep = (ms) => new Promise((r) => setTimeout(r, ms)) } = {}) {
+  const first = timeout;
   return async (prompt) => {
+    let timeout = first;
     for (let attempt = 0; ; attempt++) {
       const stop = new AbortController(), timer = setTimeout(() => stop.abort(), timeout);
       let res, body;
@@ -284,8 +291,8 @@ export function geminiModel(key, name, fetchFn = fetch, { timeout = 30000, waits
        body = await res.json().catch((e) => { if (stop.signal.aborted) throw e; return {}; });
       } catch (e) {
         if (!stop.signal.aborted) throw e;
-        if (attempt < 1) { onWait(0, attempt + 1); continue; }
-        throw new Error(`${name} did not answer within ${Math.round(timeout / 1000)} seconds, twice. Choose another model and run again.`);
+        if (attempt < 2) { onWait(0, attempt + 1); timeout *= 2; continue; }
+        throw new Error(`${name} did not answer after 3 tries. Choose another model and run again.`);
       } finally { clearTimeout(timer); }
       if (!res.ok) {
         // 429 is retried only when Google names a short wait. A used-up daily quota is not retried.
