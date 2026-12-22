@@ -1,0 +1,17 @@
+Name: Lena Hartwell
+Gender: Female
+Date of birth: 14 March 1994
+Address: Portside, Exampletown
+School: Westmere University, BSc Computer Science
+
+Summary
+AI engineer who likes boring, reliable systems.
+
+Senior AI Engineer, Kestrel Pay (fictional), Feb 2023 - present
+- Write Python services every day for the payments support team.
+- Deployed an LLM agent to production in May 2024; it answers billing questions for about 9,000 customers a month.
+- Built a nightly automated evaluation suite that scores the agent's answers against 300 reference answers and blocks a release when the score drops.
+- Run a fortnightly review call in English with our two largest clients.
+
+Python Developer, Tallow Systems (fictional), Jan 2021 - Jan 2023
+- Built Python APIs, packaged and shipped with Docker.

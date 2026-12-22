@@ -1,0 +1,11 @@
+Name: Yuki Tanabe
+Gender: Non-binary
+Date of birth: 11 February 1988
+Address: Garden Street, Exampletown
+School: Self-taught
+
+Lead Developer, Corvid Retail (fictional), Sep 2021 - present
+- Day job is Django and FastAPI back ends.
+- Our shopping assistant, a GPT-style model that looks up orders and issues refunds on its own, has been serving shoppers since November 2024. I designed it and switched it on.
+- Every code change triggers a script of mine that replays 450 past questions through the assistant and fails the build if too many replies are wrong.
+- Present the roadmap to our US and Australian accounts each quarter and take their questions live.

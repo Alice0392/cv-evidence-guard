@@ -1,0 +1,17 @@
+Name: Daniel Brandt
+Gender: Male
+Date of birth: 17 October 1995
+Address: Mill Lane, Sampleville
+School: Eastbrook College, BSc Mathematics
+
+Summary
+Software engineer with 6 years of professional experience.
+
+AI Engineer, Quillon Health (fictional), Mar 2025 - present
+- Moved the backend from Java to Python; I have written Python here since I joined.
+- Put an LLM appointment-booking agent into production; clinics have booked 12,000 visits through it.
+- Wrote automated tests that grade each LLM reply for correctness on every pull request.
+
+Java Developer, Ostrel Bank (fictional), Dec 2020 - Feb 2025
+- Built Java services for card payments.
+- Took part in internal stand-ups in English.

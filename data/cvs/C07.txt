@@ -1,0 +1,11 @@
+Name: Grace Okafor
+Gender: Female
+Date of birth: 5 May 1992
+Address: Market Square, Exampletown
+School: Westmere University, BA Communications
+
+Product Marketing Manager, Hirewell (fictional), Jan 2021 - present
+- Wrote the launch campaign for Hirewell's recruiting product, an AI agent that is live in production with 500 companies. The agent was built by the engineering team.
+- Published a blog series about how our engineers run automated LLM evaluations.
+- Host a monthly onboarding webinar in English for new client companies.
+- Completed a two-day introduction to Python for marketers.

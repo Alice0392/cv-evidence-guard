@@ -1,0 +1,14 @@
+Name: Pavel Novotny
+Gender: Male
+Date of birth: 30 November 1990
+Address: Station Road, Exampletown
+School: Northgate Polytechnic, MSc Informatics
+
+Machine Learning Engineer, Alder Insurance (fictional), Apr 2020 - present
+- Write Python for claims processing and model serving.
+- Released an LLM claims agent to production in 2025; 140 claims handlers use it every working day.
+- Read through agent transcripts by hand each Friday and note bad answers in a shared document.
+- Deploy with Docker.
+
+Certificates
+- IELTS Academic 8.0 (2024). All company meetings are held in Czech.

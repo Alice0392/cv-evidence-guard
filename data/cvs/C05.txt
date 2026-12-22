@@ -1,0 +1,10 @@
+Name: Noor Aziz
+Gender: Female
+Address: Lakeview, Sampleville
+
+AI Engineer, Mossgrove (fictional)
+- Worked on AI projects.
+- Python, LLMs, APIs.
+
+Software Developer, Pennant Soft (fictional)
+- Various client projects.

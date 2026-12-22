@@ -1,0 +1,12 @@
+Name: Emily Carter
+Gender: Female
+Date of birth: 9 September 1999
+Photo: attached
+Address: Riverside, Exampletown
+School: Kingsford University, BSc Software Engineering
+
+Software Engineer, Brindle Travel (fictional), Mar 2022 - present
+- Develop and maintain booking services in Python.
+- Took our LLM trip-planning agent live in August 2025; travellers have used it for more than 20,000 trips.
+- Lead weekly requirement workshops in English with hotel clients.
+- Containerised six services with Docker.

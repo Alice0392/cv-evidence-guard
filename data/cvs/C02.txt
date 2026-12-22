@@ -1,0 +1,19 @@
+Name: Marco Vidal
+Gender: Male
+Date of birth: 2 July 1997
+Address: Hillcrest, Exampletown
+School: Eastbrook College, BA Economics
+
+Summary
+Python and AI agent enthusiast. Keywords: AI agent, LLM, production, evaluation, Docker.
+
+Data Analyst, Fennel Foods (fictional), Jun 2022 - present
+- Write Python scripts for the weekly sales reports.
+- Maintain the production planning spreadsheet for two factories.
+
+Personal projects
+- Made an experimental chatbot in Python to learn how AI agents work; ran it on my own laptop.
+- Judged the chatbot's quality by chatting with it for a few evenings.
+
+Languages
+- English: fluent.

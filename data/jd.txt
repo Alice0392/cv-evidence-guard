@@ -1,0 +1,15 @@
+AI Engineer, Northlane Labs (fictional company)
+Remote, full time
+
+About the role
+You will build and run AI agents that help our customers' support teams.
+
+Must have
+- At least 3 years of professional experience writing Python.
+- Has deployed an LLM-based AI agent to production, used by real users.
+- Has built automated evaluations that test the quality of LLM outputs.
+- Has run meetings or workshops with clients in English.
+
+Nice to have
+- Hands-on experience with Docker.
+- Has worked on recruiting or HR products.
