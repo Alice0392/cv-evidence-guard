@@ -17,13 +17,16 @@ const PERSONAL_FACTS = [
 // Remove personal details before any model sees the CV: labelled lines anywhere, and unlabelled facts in the header.
 export function redact(cv) {
   const removed = [], kept = [];
-  cv.replace(/\r/g, "").split("\n").forEach((line, i) => {
+  const contact = (what) => (m) => { if (what === "phone" && m.replace(/\D/g, "").length < 9) return m; removed.push(what); return ""; };
+  cv.replace(/\r/g, "").trimStart().replace(/[\w.+-]+@[\w-]+\.[\w.-]+/g, contact("email")).replace(/(?:https?:\/\/)?(?:www\.)?linkedin\.com\/\S+/gi, contact("linkedin"))
+    .replace(/\+?\(?\d[\d ().-]{7,}\d/g, contact("phone")).split("\n").forEach((line, i) => {
     const label = (line.match(/^\s*([\p{L} ]{2,20}):/u) || [])[1];
     if (label && PERSONAL_LABELS.includes(label.trim().toLowerCase())) { removed.push(label.trim()); return; }
     if (i < 3 && !/^\s*[-*\u2022]/.test(line)) {
       const before = removed.length;
       const head = i === 0 && line.match(/^\s*((?:\p{Lu}[\p{L}'.-]*\s+){1,4}\p{Lu}[\p{L}'.-]*)\s+[\u2013\u2014|-]\s+(.*)$/u);
       if (head && !JOB_WORD.test(head[1])) { removed.push("name"); line = head[2]; }
+      if (i === 0 && /^\s*(?:\p{Lu}[\p{L}'.-]*\s+){1,4}\p{Lu}[\p{L}'.-]*\s*$/u.test(line) && !JOB_WORD.test(line) && !/curriculum|resume|résumé|sơ yếu/i.test(line)) { removed.push("name"); return; }
       const parts = line.split(/(?<=[,;])\s+|(?<=\.)\s+(?=\p{Lu})/u).filter((part) => {
         const fact = PERSONAL_FACTS.find(([, re]) => re.test(part.replace(/[.,;\s]+$/, "").trim()));
         if (fact) removed.push(fact[0]); return !fact;
@@ -55,19 +58,25 @@ export function quoteExists(quote, text) {
   });
 }
 
-export const blocks = (cv) => cv.split(/\n\s*\n/).map((b) => b.trim()).filter(Boolean);
+const BULLET = /^\s*[-*\u2022\u25cf\u25aa\u2013]/;
+const HEADING = /^\s*(summary|profile|objective|education|skills|projects|personal projects|certificates|certifications|languages|awards|references|tóm tắt|mục tiêu|học vấn|kỹ năng|dự án|chứng chỉ|ngoại ngữ|giải thưởng)\s*:?\s*$/iu;
+// A block is one job or section. Files lose blank lines, so a dated job line or a heading also starts a block.
+export const blocks = (cv) => cv.split("\n").map((l) => HEADING.test(l) || (!BULLET.test(l) && RANGE.test(l)) ? "\n" + l : l).join("\n")
+  .split(/\n\s*\n/).map((b) => b.trim()).filter(Boolean);
 export const blockOf = (quote, cv) => blocks(cv).find((b) => quoteExists(quote, b)) || null;
 
-const MONTHS = "jan feb mar apr may jun jul aug sep oct nov dec".split(" ");
-const month = (s) => MONTHS.indexOf(s.slice(0, 3).toLowerCase());
-// Date ranges such as "Jun 2022 - present", as [startMonth, endMonthExclusive).
+export const MON = { jan: 0, feb: 1, mar: 2, apr: 3, may: 4, jun: 5, jul: 6, aug: 7, sep: 8, oct: 9, nov: 10, dec: 11 };
+export const POINT = "(?:(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\\.?\\s+(\\d{4})|(?:tháng\\s*)?(\\d{1,2})\\s*/\\s*(\\d{4})|((?:19|20)\\d{2}))";
+export const RANGE = new RegExp(`${POINT}\\s*(?:-|\\u2013|\\u2014|to|đến)\\s*(?:(present|now|today|current|nay|hiện tại)|${POINT})`, "iu");
+export const now = (asOf) => { const d = new Date(asOf); return d.getUTCFullYear() * 12 + d.getUTCMonth(); };
+export const point = (m, i) => m[i] ? { at: +m[i + 1] * 12 + MON[m[i].slice(0, 3).toLowerCase()], exact: true }
+  : m[i + 2] ? { at: +m[i + 3] * 12 + +m[i + 2] - 1, exact: true } : m[i + 4] ? { at: +m[i + 4] * 12, exact: false } : null;
+// Date ranges such as "Jun 2022 - present", "06/2022 - nay" or "2021 - 2023", as [startMonth, endMonthExclusive).
 export function dateRanges(text, asOf) {
-  const now = new Date(asOf); const cur = now.getUTCFullYear() * 12 + now.getUTCMonth();
-  const re = /\b(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?\s+(\d{4})\s*(?:-|\u2013|\u2014|to)\s*(?:(present|now|today|current)|(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?\s+(\d{4}))/gi;
-  return [...text.matchAll(re)].map((m) => {
-    const start = +m[2] * 12 + month(m[1]);
-    const end = m[3] ? cur : Math.min(+m[5] * 12 + month(m[4]) + 1, cur);
-    return [start, end];
+  const cur = now(asOf);
+  return [...text.matchAll(new RegExp(RANGE.source, "giu"))].map((m) => {
+    const a = point(m, 1), b = m[6] ? null : point(m, 7);
+    return [a.at, b ? Math.min(b.at + (b.exact ? 1 : 0), cur) : cur];
   }).filter(([a, b]) => b > a);
 }
 // Overlapping jobs are counted once.
@@ -142,7 +151,7 @@ export async function readJD(jd, model) {
   for (const r of Array.isArray(requirements) ? requirements : []) {
     const good = r && /^[MN]\d+$/.test(r.id) && quoteExists(r.text, jd) && !ok.some((x) => x.id === r.id);
     // Years are re-read from the wording, so the model cannot lose or invent them.
-    const y = good && String(r.text).match(/(\d+)\s*\+?\s*years?/i);
+    const y = good && String(r.text).match(/(\d+)\s*\+?\s*(?:years?|năm)/i);
     (good ? ok : dropped).push(good ? { id: r.id, type: r.id[0] === "M" ? "must" : "nice", text: r.text, skill: String(r.skill || ""), min_years: y ? +y[1] : null } : r);
   }
   if (!ok.length) throw new Error("No requirement could be traced back to the job description");
@@ -188,7 +197,7 @@ export async function guard(reqs, claims, cv, model, { asOf }) {
     if (!proof.length) return block("proof", "The checker could not point to words in the CV that prove it.", k.question);
     if (r.min_years) {
       const used = extracts.filter((e) => proof.some((p) => quoteExists(p, e)));
-      const stated = proof.filter((p) => r.skill && norm(p).includes(norm(r.skill))).map((p) => +((p.match(/(\d+(?:\.\d+)?)\s*\+?\s*years?/i) || [])[1] || 0));
+      const stated = proof.filter((p) => r.skill && norm(p).includes(norm(r.skill))).map((p) => +((p.match(/(\d+(?:\.\d+)?)\s*\+?\s*(?:years?|năm)/i) || [])[1] || 0));
       const years = Math.max(totalYears(used.flatMap((e) => dateRanges(e, asOf))), ...stated, 0);
       base.years = years;
       if (years < r.min_years) return block("years", years ? `The dates in the CV add up to ${years} years. The requirement is ${r.min_years}.` : "The CV gives no dates to count the years from.",

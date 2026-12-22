@@ -1,5 +1,5 @@
 import test from "node:test"; import assert from "node:assert/strict";
-import { redact, quoteExists, dateRanges, totalYears, guard, readJD, geminiModel, screen } from "../app/engine.js";
+import { blocks, redact, quoteExists, dateRanges, totalYears, guard, readJD, geminiModel, screen } from "../app/engine.js";
 const asOf = "2026-12-22", R = [{ id: "M1", type: "must", text: "At least 3 years of Python.", skill: "Python", min_years: 3 }];
 const cv = "Dev, A, Jan 2020 - Jun 2024\n- Wrote Python services.\n\nDev, B, Jan 2023 - present\n- Wrote Java services.";
 const claim = (quotes, verdict = "met") => [{ id: "M1", verdict, quotes, reason: "" }];
@@ -55,4 +55,14 @@ test("busy errors are retried on the same model, then reported", async () => {
   const quota = (details) => ({ ok: false, status: 429, json: async () => ({ error: { message: "Quota.", details } }) });
   n = 0; await assert.rejects(geminiModel("k", "m", async () => { n++; return quota([{ quotaId: "RequestsPerDay" }, { retryDelay: "20s" }]); }, { sleep })("p"), /Quota/); assert.equal(n, 1);
   n = 0; await geminiModel("k", "m", async () => ++n < 2 ? quota([{ retryDelay: "20s" }]) : good, { sleep })("p"); assert.equal(n, 2);
+});
+test("text from files: jobs stay apart without blank lines, more date formats", () => {
+  const cv = "Experience\nPython Dev, A, Mar 2025 - present\n\u2022 Wrote Python\nJava Dev, B, 12/2020 - 02/2025\n\u2022 Wrote Java\nSkills\nPython";
+  assert.deepEqual(blocks(cv).map((b) => b.split("\n")[0]), ["Experience", "Python Dev, A, Mar 2025 - present", "Java Dev, B, 12/2020 - 02/2025", "Skills"]);
+  assert.equal(totalYears(dateRanges("06/2022 - nay", asOf)), 4.5); assert.equal(totalYears(dateRanges("2021 - 2023", asOf)), 2);
+});
+test("a name alone on the first line, email, phone and LinkedIn are removed", () => {
+  const r = redact("NGUYỄN VĂN AN\nann@example.com | 0900 000 000 | linkedin.com/in/ann\nDev, A, 2020 - 2024\n- Served 120 000 users");
+  assert.ok(!/NGUY|example|0900|linkedin/i.test(r.text)); assert.match(r.text, /2020 - 2024\n- Served 120 000 users/);
+  assert.equal(redact("Senior Engineer\nDev").text, "Senior Engineer\nDev");
 });

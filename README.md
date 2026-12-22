@@ -25,7 +25,7 @@ The guard can only take a "met" away. It never adds one, never rejects a candida
 
 ## Dates, GitHub and companies
 
-A separate section of the page, **Check dates, GitHub and companies**, helps a recruiter compare sources. It is plain code with no AI.
+The **Dates and sources** part of the result helps a recruiter compare sources. It is plain code with no AI.
 
 - It compares job dates in the CV with work history the candidate shared, for example text from LinkedIn. It also finds overlapping jobs, end dates before start dates and future start dates.
 - It reads public facts about GitHub repositories, only if the CV links to them: creation date and whether the repository is a fork.
@@ -39,10 +39,14 @@ The model proposes and never has the last word. A "met" stands only if its quote
 
 ## Try it
 
-Open https://alice0392.github.io/cv-evidence-guard/ (or `index.html` from this repo) and tap **Try sample data**. No install and no key are needed.
+Open https://alice0392.github.io/cv-evidence-guard/ (or `index.html` from this repo) and tap **Try sample data**. No install and no key are needed. File upload needs the page to be served, for example with `python3 -m http.server`.
 
-- **Replay mode** uses model answers recorded on 22 December 2026 from Claude Haiku 5.5. The guard's code checks run on your device. This is not live AI, and the page says so.
-- **Live mode** calls Gemini with your own key. Open "Run it live with your own Gemini key". The key stays in the page's memory. Busy errors are retried on the same model. "Run all 10 sample CVs live" scores the whole sample set and gives you a results file. If a live run fails, the page shows the error and never swaps in recorded answers.
+- **Try sample data** is replay mode. It uses model answers recorded on 22 December 2026 from Claude Haiku 5.5, and the guard's code checks run on your device. This is not live AI, and the page says so.
+- **Check your own CV** is live mode. Add a job description and a CV as PDF, Word (.docx) or text, or paste them, then add your own Gemini key. The page reads files on your device and sends only the text to Google. The key stays in the page's memory.
+- **Compare dates only** needs no key.
+- **For judges** has the test results and a button that runs all 10 sample CVs live and gives you a results file.
+
+Scanned PDFs and old .doc files are not supported; the page says so and asks for pasted text. Busy errors are retried on the same model, and the page then offers other models as a choice. If a live run fails, the page shows the error and never swaps in recorded answers.
 
 ## Test results
 
@@ -90,7 +94,7 @@ Needs Node 22 or later and Python 3.10 or later.
 python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 python eval/run_eval.py            # replay, no key and no network
-node --test eval/*.test.mjs        # 22 tests of the guard and the date checks
+node --test eval/*.test.mjs        # 25 tests of the guard and the date checks
 node app/build.mjs                 # rebuild index.html
 ```
 
@@ -113,6 +117,7 @@ This is a local run. No Future AGI account, hosted trace or hosted eval has been
 - 20 short, fictional CVs, 10 in English and 10 in Vietnamese. This is not evidence of accuracy on real CVs.
 - The recorded model answers came from a sub-agent of a Claude session that read several prompts in one sitting, not from one API call per prompt. It may have seen other context from that session.
 - Live mode has been tested against a stub server. A first try with a real key reached Gemini, which was overloaded, so no live result exists yet.
+- File reading was tested with PDF and Word files we made. Two-column and heavily designed CVs may come out in the wrong order, so check the text before you run it.
 - The date check reads one job per line with a date range. Its sample is fictional, and it has unit tests but no accuracy test on real CVs.
 - Personal details are removed only on labelled lines and in the first three lines. A name deeper in the text stays.
 - The meaning check is a model and can be wrong.
@@ -129,10 +134,11 @@ The product idea, scope and acceptance rules are Ngoc's. The code, our fictional
 | `app/engine.js` | Agent, prompts and guard, shared by the page and the tests |
 | `app/consistency.js` | Date, GitHub and company checks |
 | `app/template.html`, `app/build.mjs` | Page source and build |
+| `app/files.js`, `vendor/` | Reads PDF and Word files on the device |
 | `data/`, `eval/gold.json` | Fictional job description, CVs and answer key |
 | `data/external/` | External test set written by Gemini, unchanged |
 | `eval/stress.json`, `eval/invented.json` | Planted wrong claims |
 | `recordings/recordings.json` | Every recorded prompt and answer |
 | `demo/` | Draft video and script |
 
-License: MIT.
+License: MIT. `vendor/` holds pdf.js 6.5.438 (Apache-2.0) and mammoth.js 1.13.1 (BSD-2-Clause), unchanged.

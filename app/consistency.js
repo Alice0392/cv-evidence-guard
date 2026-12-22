@@ -1,27 +1,29 @@
+import { RANGE, POINT, MON, point, now } from "./engine.js";
 // Dates and sources check. Plain code, no model. It compares what the candidate gave and writes questions.
 // It never changes a "met" or "not proven" result, never says a CV is false, and never looks a person up.
-const MON = { jan: 0, feb: 1, mar: 2, apr: 3, may: 4, jun: 5, jul: 6, aug: 7, sep: 8, oct: 9, nov: 10, dec: 11 };
-const POINT = "(?:(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\\.?\\s+(\\d{4})|(?:tháng\\s*)?(\\d{1,2})\\s*/\\s*(\\d{4})|((?:19|20)\\d{2}))";
-const RANGE = new RegExp(`${POINT}\\s*(?:-|\\u2013|\\u2014|to|đến)\\s*(?:(present|now|today|current|nay|hiện tại)|${POINT})`, "iu");
-const now = (asOf) => { const d = new Date(asOf); return d.getUTCFullYear() * 12 + d.getUTCMonth(); };
-const point = (m, i) => m[i] ? { at: +m[i + 1] * 12 + MON[m[i].slice(0, 3).toLowerCase()], exact: true }
-  : m[i + 2] ? { at: +m[i + 3] * 12 + +m[i + 2] - 1, exact: true } : m[i + 4] ? { at: +m[i + 4] * 12, exact: false } : null;
 export const fmt = (at, exact = true) => exact ? `${Object.keys(MON)[at % 12].replace(/^./, (c) => c.toUpperCase())} ${Math.floor(at / 12)}` : String(Math.floor(at / 12));
 const key = (s) => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/đ/g, "d").replace(/\((?:fictional)\)/g, "")
   .replace(/\b(inc|ltd|llc|jsc|corp|co|company|cong ty|tnhh|cp|group|gmbh)\b\.?/g, " ").replace(/[^a-z0-9]+/g, " ").trim();
 
 // Jobs are lines with a date range: "Title, Company, Jan 2022 - present" or "Tại Company (2023-2026): ...".
+const ROLE = /engineer|developer|analyst|manager|specialist|designer|lead|intern|recruiter|consultant|head|director|assistant|officer|executive|kỹ sư|chuyên viên|nhân viên|trưởng|quản lý|lập trình/i;
+const KIND = /^(full[- ]?time|part[- ]?time|contract|freelance|internship|self-employed|seasonal|toàn thời gian|bán thời gian|thực tập)$/i;
+const split = (t) => t.split(/\s*[,|\u2022\u00b7]\s*|\s+[\u2013\u2014-]\s+/).map((x) => x.replace(/^[\s*:-]+|[\s:.-]+$/g, "")).filter((x) => x && !KIND.test(x));
 export function jobs(text, asOf) {
-  const out = [];
-  for (const raw of String(text).replace(/\r/g, "").split("\n")) {
-    const m = raw.match(RANGE); if (!m) continue;
+  const out = [], lines = String(text).replace(/\r/g, "").split("\n").filter((l) => l.trim());
+  lines.forEach((raw, i) => {
+    const m = raw.match(RANGE); if (!m) return;
     const start = point(m, 1), open = !!m[6], end = open ? { at: now(asOf), exact: true } : point(m, 7);
-    const rest = (raw.slice(0, m.index) + " " + raw.slice(m.index + m[0].length)).replace(/\(\s*\)/g, "").replace(/\(fictional\)/gi, "");
+    const rest = (raw.slice(0, m.index) + " " + raw.slice(m.index + m[0].length)).replace(/\(\s*\)/g, "").replace(/\(fictional\)/gi, "")
+      .replace(/(\d+\s*(years?|yrs?|months?|mos?|năm|tháng)\b[\s,]*)+/giu, "");
     const at = rest.match(/(?:^|\s)(?:at|tại)\s+([^,:(|]+)/iu);
-    const parts = rest.split(/\s*[,|\u2022]\s*|\s+[\u2013\u2014-]\s+/).map((x) => x.replace(/^[\s*:-]+|[\s:.-]+$/g, "")).filter(Boolean);
-    const company = (at ? at[1] : parts.length > 1 ? parts[1] : parts[0] || "").trim();
-    if (company) out.push({ company, title: at ? "" : parts.length > 1 ? parts[0] : "", start, end, open, line: raw.trim() });
-  }
+    let parts = split(rest), title = "";
+    // Dates on their own line: the company is on the line above, as in text copied from LinkedIn.
+    if (!at && !parts.length && i > 0 && !RANGE.test(lines[i - 1]) && lines[i - 1].length < 100) { parts = split(lines[i - 1]); if (parts.length === 1 && i > 1 && ROLE.test(lines[i - 2])) title = lines[i - 2].trim(); }
+    const pick = parts.length > 1 ? (ROLE.test(parts[0]) || !ROLE.test(parts[1]) ? 1 : 0) : 0;
+    const company = (at ? at[1] : parts[pick] || "").trim();
+    if (company) out.push({ company, title: at ? "" : title || (parts.length > 1 ? parts[1 - pick] : ""), start, end, open, line: raw.trim() });
+  });
   return out;
 }
 const span = (j) => `${fmt(j.start.at, j.start.exact)} to ${j.open ? "present" : fmt(j.end.at, j.end.exact)}`;

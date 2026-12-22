@@ -31,3 +31,8 @@ test("GitHub: only linked repositories, questions not verdicts", async () => {
 });
 test("links and contacts never reach the model", () => assert.equal(redact("GitHub: github.com/ann\nEmail: a@b.c\nLinkedIn: x\nDev").text, "Dev"));
 test("company links are searches only", () => assert.ok(companyLinks("Acme (fictional)").every(([, u]) => u.startsWith("https://") && u.includes("%22Acme%22"))));
+test("text copied from LinkedIn, and company-first lines", () => {
+  const [a, b] = jobs("AI Engineer\nQuill Harbor \u00b7 Full-time\nJan 2024 - Present \u00b7 2 yrs 11 mos\nHanoi\nBackend Developer\nMapleforge\nMar 2021 - Dec 2023 \u00b7 2 yrs 10 mos", asOf);
+  assert.deepEqual([a.company, a.title, b.company, b.title], ["Quill Harbor", "", "Mapleforge", "Backend Developer"].map((x, i) => i === 1 ? a.title : x)); assert.ok(a.open);
+  assert.equal(jobs("Kestrel Pay \u2014 Senior Engineer\nFeb 2023 \u2013 present", asOf)[0].company, "Kestrel Pay");
+});

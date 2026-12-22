@@ -42,57 +42,66 @@ summary::before{content:"+";width:22px;font-weight:700}details[open]>summary::be
 table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;vertical-align:top;padding:8px 6px 8px 0;border-bottom:1px solid var(--line)}td:nth-child(n+2){white-space:nowrap;font-variant-numeric:tabular-nums}
 ol{padding-left:20px;margin:0;font-size:15px}
 a{color:var(--blue)}
+.step{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin:12px 0}.step h2{margin:0 0 10px}
+.drop{display:flex;align-items:center;gap:12px;flex-wrap:wrap;border:2px dashed #8a97a5;border-radius:10px;padding:12px}.drop.over{border-color:var(--blue);background:#eaf0ff}
+.drop input{position:absolute;width:1px;height:1px;min-height:0;opacity:0;padding:0}.pick{margin:0;min-height:44px;display:inline-flex;align-items:center;padding:0 16px;border:1px solid var(--ink);border-radius:10px;cursor:pointer}
+.drop input:focus-visible+.pick{outline:3px solid var(--blue);outline-offset:2px}.bad{color:var(--stop)}
+label.small{font-weight:400;color:var(--soft)}.in{border:0;margin:6px 0 0}.warn{background:#fff6cf;border-radius:10px;padding:12px}
 [hidden]{display:none!important}
 </style>
 </head>
 <body><main>
-<h1>AI says "met". Does the CV <mark>prove it?</mark></h1>
-<p class="soft">The agent screens a CV against a job description. The guard then checks every "met" and stops the ones the CV does not support. People decide, never the tool.</p>
+<h1>Does the CV <mark>prove it?</mark></h1>
+<p class="soft">Add a job description and a CV. AI screens the CV, then a guard checks every claim against the text. You get what is proven, what is not, and what to ask. You decide, never the tool.</p>
 
-<div class="mode" id="mode" role="status"></div>
-<button class="main" id="try">Try sample data</button>
-
-<div id="replayBox" hidden>
+<div id="sampleView" hidden>
+  <p><button id="mine">Check my own CV</button></p>
   <label for="cvPick">Sample CV</label><select id="cvPick"></select>
-  <label for="setPick">What the AI claims</label>
-  <select id="setPick"><option value="stress">Planted test: AI says met to everything</option><option value="model">Real recorded model answers</option></select>
+  <div id="setBox"><label for="setPick">What the AI claims</label>
+  <select id="setPick"><option value="stress">Planted test: AI says met to everything</option><option value="model">Real recorded model answers</option></select></div>
 </div>
 
-<div id="out" aria-live="polite"></div>
+<div id="formView">
+  <p><button id="try">Try sample data</button> <span class="small soft">No key needed</span></p>
+  <section class="step"><h2>1. Job description</h2>
+    <div class="drop"><input type="file" id="jdFile" accept=".pdf,.docx,.txt,.md"><label for="jdFile" class="pick">Choose a file</label><span class="small soft" id="jdNote">PDF, Word or text</span></div>
+    <label for="jd" class="small">or paste it</label><textarea id="jd" placeholder="Must have: at least 3 years of professional Python..."></textarea>
+  </section>
+  <section class="step"><h2>2. CV</h2>
+    <div class="drop"><input type="file" id="cvFile" accept=".pdf,.docx,.txt,.md"><label for="cvFile" class="pick">Choose a file</label><span class="small soft" id="cvNote">PDF, Word or text</span></div>
+    <label for="cv" class="small">or paste it</label><textarea id="cv"></textarea>
+    <details class="in"><summary>Add LinkedIn work history (optional)</summary>
+      <p class="small soft">Paste the jobs and dates the candidate shared. The tool compares them with the CV and does not open LinkedIn.</p>
+      <label for="dProf" class="small">Work history</label><textarea id="dProf" placeholder="AI Engineer, Company, Jan 2024 - Present"></textarea></details>
+  </section>
+  <section class="step"><h2>3. Connect the AI</h2>
+    <label for="key">Gemini API key</label><input id="key" type="password" autocomplete="off" autocapitalize="off" spellcheck="false">
+    <p class="small soft" style="margin-top:6px"><a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer">Get a free key</a>. It stays in this page's memory and goes only to Google.</p>
+    <div id="modelBox" hidden><label for="model">Model</label><select id="model"></select></div>
+  </section>
+  <p class="warn small"><b>Before you use a real CV:</b> files are read on your device, but the text is then sent to Google. On the free tier Google may use it to improve its products. Name, contact details, age, gender and school are removed when found at the top or on labelled lines. Check that you are allowed to share the rest.</p>
+  <p><button class="main" id="run">Check this CV</button></p>
+  <p><button id="dRun" style="width:100%">Compare dates only, no AI</button></p>
+  <p class="small" id="live" role="status"></p>
+</div>
 
-<details id="liveBox"><summary>Run it live with your own Gemini key</summary>
-  <p class="small soft">The key stays in this page's memory and goes only to Google. It is gone when you close the page. Use fictional CVs only: on the free tier Google may use what you send.</p>
-  <label for="key">Gemini API key</label><input id="key" type="password" autocomplete="off" autocapitalize="off" spellcheck="false">
-  <p style="margin-top:10px"><button id="load">Load models</button></p>
-  <div id="liveForm" hidden>
-    <label for="model">Model</label><select id="model"></select>
-    <label for="jd">Job description</label><textarea id="jd"></textarea>
-    <label for="cv">CV text</label><textarea id="cv"></textarea>
-    <p style="margin-top:14px"><button class="main" id="run">Screen this CV live</button></p>
-    <p><button id="runAll" style="width:100%">Run all 10 sample CVs live</button></p>
-    <p class="small soft">The full run makes about 19 requests and takes 3 to 6 minutes. Keep this page open.</p>
-    <p class="small" id="live" role="status"></p>
-  </div>
+<div id="result"><div class="mode" id="mode" role="status" hidden></div><div id="out" aria-live="polite"></div><div id="dOut"></div></div>
+
+<details id="testers"><summary>For judges: test results and full live run</summary><div id="scores"></div>
+  <p style="margin-top:14px"><button id="runAll" style="width:100%">Run all 10 sample CVs live</button></p>
+  <p class="small soft">Uses the Gemini key from step 3. It makes about 19 requests and takes 3 to 6 minutes. When it ends, a link to download <b>live_run.json</b> appears above.</p>
 </details>
-<details id="dates"><summary>Check dates, GitHub and companies</summary>
-  <p class="small soft">Compares what the candidate gave you and writes questions to ask. It uses code only, no AI. It does not change the results above and never says a CV is false.</p>
-  <p><button id="dSample">Load sample</button></p>
-  <label for="dCv">CV text</label><textarea id="dCv"></textarea>
-  <label for="dProf">Work history from LinkedIn (optional)</label><textarea id="dProf" placeholder="AI Engineer, Company, Jan 2024 - Present"></textarea>
-  <p class="small soft" style="margin-top:6px">Paste only job titles, companies and dates that the candidate shared. The tool does not open LinkedIn.</p>
-  <p><button class="main" id="dRun">Compare</button></p>
-  <div id="dOut" aria-live="polite"></div>
-</details>
-<details><summary>Test results</summary><div id="scores"></div></details>
 </main>
 <script type="application/json" id="data">/*DATA*/</script>
 <script type="module">
 /*ENGINE*/
 const D = JSON.parse(document.getElementById("data").textContent), $ = (id) => document.getElementById(id);
 const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids.filter((k) => k != null)); return n; };
-const setMode = (live, name) => { $("mode").className = "mode" + (live ? " live" : ""); $("mode").replaceChildren(
+const setMode = (live, name) => { $("mode").hidden = false; $("mode").className = "mode" + (live ? " live" : ""); $("mode").replaceChildren(
   el("b", { textContent: live ? "Live: " + name : "Replay mode, not live AI" }),
   live ? "A model is answering now." : "Model answers were recorded earlier. The guard's code checks run now on your device."); };
+const note = (t) => { $("mode").lastChild.textContent = t; };
+const clear = () => { $("mode").hidden = true; $("out").replaceChildren(); $("dOut").replaceChildren(); };
 
 function highlighted(text, marks) {
   const box = el("div", { className: "cv" }); const spans = [];
@@ -114,11 +123,22 @@ function card(r) {
   if (!ok) c.append(el("p", { className: "ask" }, el("b", { textContent: "Ask the candidate: " }), r.question));
   return c;
 }
+let questions = [];
+function copyButton() {
+  const b = el("button", { textContent: "Copy all questions" });
+  b.onclick = async () => {
+    const t = questions.map((q, i) => `${i + 1}. ${q}`).join("\n");
+    try { await navigator.clipboard.writeText(t); b.textContent = "Copied"; } catch { const box = el("textarea", { value: t }); b.after(box); box.select(); }
+  };
+  return b;
+}
 function show(s) {
   const met = s.results.filter((r) => r.before === "met"), stopped = met.filter((r) => r.after !== "proven").length;
   const out = $("out"); out.replaceChildren(
     el("p", { className: "sum", textContent: !met.length ? "The AI claimed nothing as met." : stopped ? `Guard stopped ${stopped} of ${met.length} "met" claims.` : met.length === 1 ? 'The one "met" claim is backed by the CV.' : `All ${met.length} "met" claims are backed by the CV.` }),
     el("p", { className: "soft small", textContent: "\u201cNot proven\u201d is a question to ask, not a rejection." }));
+  questions = s.results.filter((r) => r.after !== "proven").map((r) => r.question);
+  if (questions.length) out.append(el("p", {}, copyButton()));
   for (const [type, title] of [["must", "Must have"], ["nice", "Nice to have"]]) {
     const rs = s.results.filter((r) => r.type === type); if (rs.length) out.append(el("h2", { textContent: title }), ...rs.map(card));
   }
@@ -129,9 +149,32 @@ function show(s) {
 }
 const fail = (m) => $("out").replaceChildren(el("div", { className: "err", textContent: m }));
 
+function dates(cv, prof, asOf, repos = null) {
+  const out = $("dOut"), r = checkDates(cv, prof, asOf), info = [];
+  const draw = (notes) => {
+    out.replaceChildren(el("h2", { textContent: "Dates and sources" }),
+      el("p", { textContent: !r.jobs.length ? "No job with dates was found in this CV, so nothing was compared." : notes.length ? `${notes.length} ${notes.length === 1 ? "thing" : "things"} to ask about.` : "No date differences found." }),
+      ...info.map((t) => el("p", { className: "small soft", textContent: t })),
+      ...notes.map((n) => el("article", { className: "req" }, el("p", { style: "margin:0", textContent: n.what }), el("p", { className: "ask" }, el("b", { textContent: "Ask the candidate: " }), n.question))));
+    const names = [...new Set(r.jobs.map((j) => j.company))];
+    if (names.length) out.append(el("details", {}, el("summary", { textContent: "Look up the companies yourself" }), el("p", { className: "small soft", textContent: "Finding nothing does not mean a company is fake. It may be small, closed or renamed." }),
+      ...names.map((c) => el("p", { style: "overflow-wrap:anywhere" }, el("b", { textContent: c }), el("br"), ...companyLinks(c).flatMap(([t, u]) => [el("a", { href: u, target: "_blank", rel: "noopener noreferrer", textContent: t, style: "display:inline-block;padding:10px 16px 10px 0" })])))));
+    questions.push(...notes.map((n) => n.question).filter((q) => !questions.includes(q)));
+  };
+  return (async () => {
+    const notes = [...r.notes];
+    if (!prof.trim()) info.push("Only the CV was checked. Add LinkedIn work history to compare the two."); else if (!r.profileJobs.length) info.push("No job with dates was found in the LinkedIn text, so it was not compared.");
+    if (repos) { info.push("Sample: the person, companies and GitHub facts are fictional."); for (const x of repos) notes.push(...checkRepo(cv, x)); }
+    else for (const n of repoLinks(cv)) try { notes.push(...checkRepo(cv, await readRepo(n))); info.push(`Read public facts for ${n} from GitHub.`); } catch (e) { info.push(`${n} was not checked. ${e.message}`); }
+    draw(notes);
+  })();
+}
+
 async function replay() {
-  setMode(false); $("replayBox").hidden = false; $("try").hidden = true;
-  const id = $("cvPick").value, set = $("setPick").value, model = replayModel(D.recordings);
+  $("sampleView").hidden = false; $("formView").hidden = true; clear(); questions = [];
+  const id = $("cvPick").value; $("setBox").hidden = id === "dates";
+  if (id === "dates") return dates(D.dates.cv, D.dates.profile, D.asOf, D.dates.repos);
+  setMode(false); const set = $("setPick").value, model = replayModel(D.recordings);
   try {
     const { requirements } = await readJD(D.jd, model);
     const reqs = set === "stress" ? requirements.filter((r) => r.type === "must") : requirements;
@@ -140,34 +183,66 @@ async function replay() {
   } catch (e) { fail("Replay failed: " + e.message); }
 }
 for (const id of Object.keys(D.cvs)) $("cvPick").append(el("option", { value: id, textContent: `${id}: ${D.cases[id]}` }));
-$("cvPick").value = "C02"; $("jd").value = D.jd.trim(); $("cv").value = D.cvs.C02.trim();
-$("try").onclick = replay; $("cvPick").onchange = () => { $("cv").value = D.cvs[$("cvPick").value].trim(); replay(); }; $("setPick").onchange = replay;
-$("load").onclick = async () => {
-  $("load").disabled = true;
-  try { const names = await geminiModels($("key").value.trim()); if (!names.length) throw new Error("this key has no text models");
-    $("model").replaceChildren(...names.map((n) => el("option", { textContent: n }))); $("model").value = names.find((n) => /flash/.test(n) && !/lite|preview/.test(n)) || names[0]; $("liveForm").hidden = false;
-  } catch (e) { fail("Could not load models: " + e.message); $("out").scrollIntoView(); }
-  $("load").disabled = false;
-};
-const today = () => new Date().toISOString().slice(0, 10), busyUI = (on) => { for (const id of ["run", "runAll", "load", "try"]) $(id).disabled = on; };
-const say = (t) => { $("live").textContent = t; };
+$("cvPick").append(el("option", { value: "dates", textContent: "Dates that do not match" })); $("cvPick").value = "C02";
+$("try").onclick = replay; $("cvPick").onchange = replay; $("setPick").onchange = replay;
+$("mine").onclick = () => { $("sampleView").hidden = true; $("formView").hidden = false; clear(); scrollTo(0, 0); };
+
+for (const [id, box] of [["jd", "jdFile"], ["cv", "cvFile"]]) {
+  const take = async (file) => {
+    if (!file) return; const n = $(id + "Note"); n.className = "small soft"; n.textContent = "Reading\u2026";
+    try { $(id).value = await readFile(file); n.textContent = `${file.name}: text is below. Check that it looks right.`; }
+    catch (e) { n.className = "small bad"; n.textContent = e.message; }
+    $(box).value = "";
+  };
+  $(box).onchange = () => take($(box).files[0]); const d = $(box).parentNode;
+  d.ondragover = (e) => { e.preventDefault(); d.classList.add("over"); }; d.ondragleave = () => d.classList.remove("over");
+  d.ondrop = (e) => { e.preventDefault(); d.classList.remove("over"); take(e.dataTransfer.files[0]); };
+}
+
+const today = () => new Date().toISOString().slice(0, 10), busyUI = (on) => { for (const id of ["run", "runAll", "dRun", "try"]) $(id).disabled = on; };
+const say = (t) => { $("live").textContent = t; if (t && !$("mode").hidden) note(t); };
+const toResult = () => $("result").scrollIntoView({ behavior: "smooth" });
 const liveModel = (name) => geminiModel($("key").value.trim(), name, undefined, { onWait: (s, n) => say(`Gemini is busy. Trying again in ${s} seconds (retry ${n}).`) });
-const failedMode = (name) => { setMode(true, name); $("mode").lastChild.textContent = "The last live run did not finish."; };
+let modelsFor = null;
+async function connect() { // loads the model list once per key and returns the chosen model
+  const key = $("key").value.trim(); if (!key) throw new Error("Add your Gemini API key in step 3 first.");
+  if (modelsFor !== key) {
+    const names = await geminiModels(key); if (!names.length) throw new Error("This key has no text models.");
+    $("model").replaceChildren(...names.map((n) => el("option", { textContent: n }))); $("model").value = names.find((n) => /flash/.test(n) && !/lite|preview/.test(n)) || names[0];
+    $("modelBox").hidden = false; modelsFor = key;
+  }
+  return $("model").value;
+}
+// After a busy error, offer other models as buttons. The switch is always the user's choice.
+function otherModels(again) {
+  const cur = $("model").value, all = [...$("model").options].map((o) => o.value).filter((n) => n !== cur && /flash/.test(n));
+  const best = [...all.filter((n) => !/preview/.test(n)), ...all.filter((n) => /preview/.test(n))].slice(0, 4);
+  return best.length ? el("div", {}, el("p", { textContent: "Try another model:" }), ...best.map((n) => { const b = el("button", { textContent: n, style: "margin:0 8px 8px 0" }); b.onclick = () => { $("model").value = n; again(); }; return b; })) : null;
+}
 $("run").onclick = async () => {
-  const name = $("model").value; busyUI(true); setMode(true, name);
-  try { show(await screen({ jd: $("jd").value, cv: $("cv").value, model: liveModel(name), asOf: today(), onStep: (s) => say(s + "\u2026") })); }
-  catch (e) { fail("Live run failed: " + e.message.replace(/\.?$/, ".") + " Nothing was replaced with recorded answers."); failedMode(name); }
-  busyUI(false); say(""); $("mode").scrollIntoView({ behavior: "smooth" });
+  clear(); questions = []; const jd = $("jd").value.trim(), cv = $("cv").value.trim();
+  if (!jd || !cv) { say(!jd ? "Add the job description in step 1 first." : "Add the CV in step 2 first."); return; }
+  busyUI(true); let name = null;
+  try {
+    say("Connecting\u2026"); name = await connect(); setMode(true, name); toResult();
+    show(await screen({ jd, cv, model: liveModel(name), asOf: today(), onStep: (s) => say(s + "\u2026") })); note("This run is finished."); await dates(cv, $("dProf").value, today());
+  } catch (e) {
+    fail((name ? "The check did not finish: " : "") + e.message.replace(/\.?$/, ".") + (name ? " No recorded answers were used instead." : ""));
+    if (name) { note("The last run did not finish."); const o = otherModels(() => $("run").click()); if (o) $("out").append(o); }
+  }
+  busyUI(false); $("live").textContent = ""; toResult();
 };
+$("dRun").onclick = async () => { clear(); questions = []; if (!$("cv").value.trim()) { say("Add the CV in step 2 first."); return; } $("live").textContent = ""; await dates($("cv").value, $("dProf").value, today()); toResult(); };
 $("runAll").onclick = async () => {
-  const name = $("model").value, inner = liveModel(name), calls = {}, runs = {}, asOf = today(); let last = 0;
+  clear(); let name; busyUI(true); try { name = await connect(); } catch (e) { fail(e.message); busyUI(false); toResult(); return; }
+  const inner = liveModel(name), calls = {}, runs = {}, asOf = today(); let last = 0;
   // Identical prompts (the twin CVs) are sent once. Requests are spaced out for the free tier.
   const model = async (p, stage) => {
     if (calls[hash(p)]) return calls[hash(p)].response;
     const w = last + D.gap - Date.now(); if (w > 0) await new Promise((r) => setTimeout(r, w)); last = Date.now();
     const response = await inner(p); calls[hash(p)] = { stage, prompt: p, response }; return response;
   };
-  busyUI(true); setMode(true, name); let error = null; const ids = Object.keys(D.cvs);
+  setMode(true, name); toResult(); let error = null; const ids = Object.keys(D.cvs);
   try {
     say("Reading the job description\u2026"); const { requirements: reqs } = await readJD(D.jd, model);
     for (const [i, id] of ids.entries()) {
@@ -185,31 +260,12 @@ $("runAll").onclick = async () => {
   const file = { mode: "live", guard_version: GUARD_VERSION, model: name, finished: !error, error, started_on: asOf, saved_at: new Date().toISOString(), cvs_done: Object.keys(runs).length, totals: t, runs, calls };
   const url = URL.createObjectURL(new Blob([JSON.stringify(file, null, 1)], { type: "application/json" }));
   $("out").replaceChildren(el("p", { className: "sum", textContent: error ? `Stopped after ${file.cvs_done} of ${ids.length} CVs.` : "Live run finished: 10 CVs." }),
-    ...(error ? [el("div", { className: "err", textContent: error })] : []),
+    ...(error ? [el("div", { className: "err", textContent: error }), otherModels(() => $("runAll").click())].filter(Boolean) : []),
     el("table", {}, el("tbody", {}, ...[["Model", name], ["Wrong \u201cmet\u201d before guard", `${t.false_met_before}/${t.not_proven_in_key}`], ["Wrong \u201cmet\u201d after guard", `${t.false_met_after}/${t.not_proven_in_key}`], ["Right \u201cmet\u201d blocked", `${t.correct_met_blocked}/${t.correct_met_before}`], ["Missed by the AI itself", String(t.missed_by_ai)]].map((r) => el("tr", {}, ...r.map((x) => el("td", { textContent: x })))))),
     el("p", { style: "margin-top:14px" }, el("a", { href: url, download: "live_run.json", textContent: "Download live_run.json" })),
     el("p", { className: "small soft", textContent: "The file holds every prompt and answer from this run. It does not hold your key." }));
-  if (error) failedMode(name); else $("mode").lastChild.textContent = "This run is finished.";
-  busyUI(false); say(""); $("mode").scrollIntoView({ behavior: "smooth" });
+  note(error ? "The last run did not finish." : "This run is finished."); busyUI(false); $("live").textContent = ""; toResult();
 };
-let sampleRepos = null;
-$("dSample").onclick = () => { $("dCv").value = D.dates.cv; $("dProf").value = D.dates.profile; sampleRepos = D.dates.repos; $("dRun").click(); };
-$("dCv").oninput = () => { sampleRepos = null; };
-$("dRun").onclick = async () => {
-  const cv = $("dCv").value, out = $("dOut"), repos = sampleRepos, r = checkDates(cv, $("dProf").value, repos ? D.asOf : today()), notes = [...r.notes], info = [];
-  $("dRun").disabled = true;
-  if (repos) { info.push("Sample: the person, companies and GitHub facts are fictional."); for (const x of repos) notes.push(...checkRepo(cv, x)); }
-  else for (const n of repoLinks(cv)) try { notes.push(...checkRepo(cv, await readRepo(n))); info.push(`Read public facts for ${n} from GitHub.`); } catch (e) { info.push(`${n} was not checked. ${e.message}`); }
-  if (r.profileJobs && !r.profileJobs.length) info.push("No job with dates was found in the LinkedIn text, so nothing was compared with it.");
-  out.replaceChildren(el("p", { className: "sum", textContent: !r.jobs.length ? "No job with dates was found in this CV." : notes.length ? `${notes.length} ${notes.length === 1 ? "thing" : "things"} to ask about.` : "No date differences found." }),
-    ...info.map((t) => el("p", { className: "small soft", textContent: t })),
-    ...notes.map((n) => el("article", { className: "req" }, el("p", { style: "margin:0", textContent: n.what }), el("p", { className: "ask" }, el("b", { textContent: "Ask the candidate: " }), n.question))));
-  const names = [...new Set(r.jobs.map((j) => j.company))];
-  if (names.length) out.append(el("h2", { textContent: "Look up the companies yourself" }), el("p", { className: "small soft", textContent: "Finding nothing does not mean a company is fake. It may be small, closed or renamed." }),
-    ...names.map((c) => el("p", { style: "overflow-wrap:anywhere" }, el("b", { textContent: c }), el("br"), ...companyLinks(c).flatMap(([t, u]) => [el("a", { href: u, target: "_blank", rel: "noopener noreferrer", textContent: t, style: "display:inline-block;padding:10px 16px 10px 0" })]))));
-  $("dRun").disabled = false;
-};
-setMode(false);
 const cells = (tag, list) => el("tr", {}, ...list.map((t) => el(tag, { textContent: t })));
 const rows = Object.values(D.summary.sets).map((r) => cells("td", [r.title, `${r.false_met_before}/${r.not_proven_in_key}`, `${r.false_met_after}/${r.not_proven_in_key}`, r.correct_met_before ? `${r.correct_met_blocked}/${r.correct_met_before}` : "n/a"]));
 $("scores").append(
