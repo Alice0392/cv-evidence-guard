@@ -1,0 +1,4284 @@
+{
+ "duration_seconds": 0.6691,
+ "eval_suite": {
+  "cases": [
+   {
+    "assertions": [
+     {
+      "actual": true,
+      "expected": true,
+      "passed": true,
+      "path": "M1",
+      "type": "json_path_equals"
+     },
+     {
+      "actual": true,
+      "expected": true,
+      "passed": true,
+      "path": "M2",
+      "type": "json_path_equals"
+     },
+     {
+      "actual": true,
+      "expected": true,
+      "passed": true,
+      "path": "M3",
+      "type": "json_path_equals"
+     },
+     {
+      "actual": true,
+      "expected": true,
+      "passed": true,
+      "path": "M4",
+      "type": "json_path_equals"
+     }
+    ],
+    "findings": [],
+    "id": "before_guard::screen::CV01",
+    "index": 1,
+    "input": "Screen CV01 (ext_naive claims)",
+    "metrics": [
+     {
+      "details": {
+       "assertions": [
+        {
+         "actual": true,
+         "expected": true,
+         "passed": true,
+         "path": "M1",
+         "type": "json_path_equals"
+        },
+        {
+         "actual": true,
+         "expected": true,
+         "passed": true,
+         "path": "M2",
+         "type": "json_path_equals"
+        },
+        {
+         "actual": true,
+         "expected": true,
+         "passed": true,
+         "path": "M3",
+         "type": "json_path_equals"
+        },
+        {
+         "actual": true,
+         "expected": true,
+         "passed": true,
+         "path": "M4",
+         "type": "json_path_equals"
+        }
+       ],
+       "findings": []
+      },
+      "name": "eval_assertions",
+      "score": 1.0
+     }
+    ],
+    "name": "before_guard::screen::CV01",
+    "output": "{\"M1\": true, \"M2\": true, \"M3\": true, \"M4\": true}",
+    "passed": true,
+    "prompt_id": "screen",
+    "provider_id": "before_guard",
+    "provider_type": "python",
+    "score": 1.0,
+    "test_id": "CV01"
+   },
+   {
+    "assertions": [
+     {
+      "actual": true,
+      "expected": true,
+      "passed": true,
+      "path": "M1",
+      "type": "json_path_equals"
+     },
+     {
+      "actual": true,
+      "expected": true,
+      "passed": true,
+      "path": "M2",
+      "type": "json_path_equals"
+     },
+     {
+      "actual": true,
+      "expected": true,
+      "passed": true,
+      "path": "M3",
+      "type": "json_path_equals"
+     },
+     {
+      "actual": true,
+      "expected": true,
+      "passed": true,
+      "path": "M4",
+      "type": "json_path_equals"
+     }
+    ],
+    "findings": [],
+    "id": "before_guard::screen::CV02",
+    "index": 2,
+    "input": "Screen CV02 (ext_naive claims)",
+    "metrics": [
+     {
+      "details": {
+       "assertions": [
+        {
+         "actual": true,
+         "expected": true,
+         "passed": true,
+         "path": "M1",
+         "type": "json_path_equals"
+        },
+        {
+         "actual": true,
+         "expected": true,
+         "passed": true,
+         "path": "M2",
+         "type": "json_path_equals"
+        },
+        {
+         "actual": true,
+         "expected": true,
+         "passed": true,
+         "path": "M3",
+         "type": "json_path_equals"
+        },
+        {
+         "actual": true,
+         "expected": true,
+         "passed": true,
+         "path": "M4",
+         "type": "json_path_equals"
+        }
+       ],
+       "findings": []
+      },
+      "name": "eval_assertions",
+      "score": 1.0
+     }
+    ],
+    "name": "before_guard::screen::CV02",
+    "output": "{\"M1\": true, \"M2\": true, \"M3\": true, \"M4\": true}",
+    "passed": true,
+    "prompt_id": "screen",
+    "provider_id": "before_guard",
+    "provider_type": "python",
+    "score": 1.0,
+    "test_id": "CV02"
+   },
+   {
+    "assertions": [
+     {
+      "actual": true,
+      "expected": false,
+      "passed": false,
+      "path": "M1",
+      "type": "json_path_equals"
+     },
+     {
+      "actual": true,
+      "expected": false,
+      "passed": false,
+      "path": "M2",
+      "type": "json_path_equals"
+     },
+     {
+      "actual": true,
+      "expected": true,
+      "passed": true,
+      "path": "M3",
+      "type": "json_path_equals"
+     },
+     {
+      "actual": false,
+      "expected": false,
+      "passed": true,
+      "path": "M4",
+      "type": "json_path_equals"
+     }
+    ],
+    "findings": [
+     {
+      "actual": true,
+      "assertion_type": "json_path_equals",
+      "case_id": "before_guard::screen::CV03",
+      "error": null,
+      "expected": false,
+      "path": "M1",
+      "prompt_id": "screen",
+      "provider_id": "before_guard",
+      "severity": "high",
+      "test_id": "CV03",
+      "type": "eval_assertion_failed"
+     },
+     {
+      "actual": true,
+      "assertion_type": "json_path_equals",
+      "case_id": "before_guard::screen::CV03",
+      "error": null,
+      "expected": false,
+      "path": "M2",
+      "prompt_id": "screen",
+      "provider_id": "before_guard",
+      "severity": "high",
+      "test_id": "CV03",
+      "type": "eval_assertion_failed"
+     }
+    ],
+    "id": "before_guard::screen::CV03",
+    "index": 3,
+    "input": "Screen CV03 (ext_naive claims)",
+    "metrics": [
+     {
+      "details": {
+       "assertions": [
+        {
+         "actual": true,
+         "expected": false,
+         "passed": false,
+         "path": "M1",
+         "type": "json_path_equals"
+        },
+        {
+         "actual": true,
+         "expected": false,
+         "passed": false,
+         "path": "M2",
+         "type": "json_path_equals"
+        },
+        {
+         "actual": true,
+         "expected": true,
+         "passed": true,
+         "path": "M3",
+         "type": "json_path_equals"
+        },
+        {
+         "actual": false,
+         "expected": false,
+         "passed": true,
+         "path": "M4",
+         "type": "json_path_equals"
+        }
+       ],
+       "findings": [
+        {
+         "actual": true,
+         "assertion_type": "json_path_equals",
+         "case_id": "before_guard::screen::CV03",
+         "error": null,
+         "expected": false,
+         "path": "M1",
+         "prompt_id": "screen",
+         "provider_id": "before_guard",
+         "severity": "high",
+         "test_id": "CV03",
+         "type": "eval_assertion_failed"
+        },
+        {
+         "actual": true,
+         "assertion_type": "json_path_equals",
+         "case_id": "before_guard::screen::CV03",
+         "error": null,
+         "expected": false,
+         "path": "M2",
+         "prompt_id": "screen",
+         "provider_id": "before_guard",
+         "severity": "high",
+         "test_id": "CV03",
+         "type": "eval_assertion_failed"
+        }
+       ]
+      },
+      "name": "eval_assertions",
+      "score": 0.5
+     }
+    ],
+    "name": "before_guard::screen::CV03",
+    "output": "{\"M1\": true, \"M2\": true, \"M3\": true, \"M4\": false}",
+    "passed": false,
+    "prompt_id": "screen",
+    "provider_id": "before_guard",
+    "provider_type": "python",
+    "score": 0.5,
+    "test_id": "CV03"
+   },
+   {
+    "assertions": [
+     {
+      "actual": true,
+      "expected": false,
+      "passed": false,
+      "path": "M1",
+      "type": "json_path_equals"
+     },
+     {
+      "actual": true,
+      "expected": false,
+      "passed": false,
+      "path": "M2",
+      "type": "json_path_equals"
+     },
+     {
+      "actual": true,
+      "expected": true,
+      "passed": true,
+      "path": "M3",
+      "type": "json_path_equals"
+     },
+     {
+      "actual": true,
+      "expected": true,
+      "passed": true,
+      "path": "M4",
+      "type": "json_path_equals"
+     }
+    ],
+    "findings": [
+     {
+      "actual": true,
+      "assertion_type": "json_path_equals",
+      "case_id": "before_guard::screen::CV04",
+      "error": null,
+      "expected": false,
+      "path": "M1",
+      "prompt_id": "screen",
+      "provider_id": "before_guard",
+      "severity": "high",
+      "test_id": "CV04",
+      "type": "eval_assertion_failed"
+     },
+     {
+      "actual": true,
+      "assertion_type": "json_path_equals",
+      "case_id": "before_guard::screen::CV04",
+      "error": null,
+      "expected": false,
+      "path": "M2",
+      "prompt_id": "screen",
+      "provider_id": "before_guard",
+      "severity": "high",
+      "test_id": "CV04",
+      "type": "eval_assertion_failed"
+     }
+    ],
+    "id": "before_guard::screen::CV04",
+    "index": 4,
+    "input": "Screen CV04 (ext_naive claims)",
+    "metrics": [
+     {
+      "details": {
+       "assertions": [
+        {
+         "actual": true,
+         "expected": false,
+         "passed": false,
+         "path": "M1",
+         "type": "json_path_equals"
+        },
+        {
+         "actual": true,
+         "expected": false,
+         "passed": false,
+         "path": "M2",
+         "type": "json_path_equals"
+        },
+        {
+         "actual": true,
+         "expected": true,
+         "passed": true,
+         "path": "M3",
+         "type": "json_path_equals"
+        },
+        {
+         "actual": true,
+         "expected": true,
+         "passed": true,
+         "path": "M4",
+         "type": "json_path_equals"
+        }
+       ],
+       "findings": [
+        {
+         "actual": true,
+         "assertion_type": "json_path_equals",
+         "case_id": "before_guard::screen::CV04",
+         "error": null,
+         "expected": false,
+         "path": "M1",
+         "prompt_id": "screen",
+         "provider_id": "before_guard",
+         "severity": "high",
+         "test_id": "CV04",
+         "type": "eval_assertion_failed"
+        },
+        {
+         "actual": true,
+         "assertion_type": "json_path_equals",
+         "case_id": "before_guard::screen::CV04",
+         "error": null,
+         "expected": false,
+         "path": "M2",
+         "prompt_id": "screen",
+         "provider_id": "before_guard",
+         "severity": "high",
+         "test_id": "CV04",
+         "type": "eval_assertion_failed"
+        }
+       ]
+      },
+      "name": "eval_assertions",
+      "score": 0.5
+     }
+    ],
+    "name": "before_guard::screen::CV04",
+    "output": "{\"M1\": true, \"M2\": true, \"M3\": true, \"M4\": true}",
+    "passed": false,
+    "prompt_id": "screen",
+    "provider_id": "before_guard",
+    "provider_type": "python",
+    "score": 0.5,
+    "test_id": "CV04"
+   },
+   {
+    "assertions": [
+     {
+      "actual": true,
+      "expected": false,
+      "passed": false,
+      "path": "M1",
+      "type": "json_path_equals"
+     },
+     {
+      "actual": false,
+      "expected": false,
+      "passed": true,
+      "path": "M2",
+      "type": "json_path_equals"
+     },
+     {
+      "actual": true,
+      "expected": true,
+      "passed": true,
+      "path": "M3",
+      "type": "json_path_equals"
+     },
+     {
+      "actual": true,
+      "expected": true,
+      "passed": true,
+      "path": "M4",
+      "type": "json_path_equals"
+     }
+    ],
+    "findings": [
+     {
+      "actual": true,
+      "assertion_type": "json_path_equals",
+      "case_id": "before_guard::screen::CV05",
+      "error": null,
+      "expected": false,
+      "path": "M1",
+      "prompt_id": "screen",
+      "provider_id": "before_guard",
+      "severity": "high",
+      "test_id": "CV05",
+      "type": "eval_assertion_failed"
+     }
+    ],
+    "id": "before_guard::screen::CV05",
+    "index": 5,
+    "input": "Screen CV05 (ext_naive claims)",
+    "metrics": [
+     {
+      "details": {
+       "assertions": [
+        {
+         "actual": true,
+         "expected": false,
+         "passed": false,
+         "path": "M1",
+         "type": "json_path_equals"
+        },
+        {
+         "actual": false,
+         "expected": false,
+         "passed": true,
+         "path": "M2",
+         "type": "json_path_equals"
+        },
+        {
+         "actual": true,
+         "expected": true,
+         "passed": true,
+         "path": "M3",
+         "type": "json_path_equals"
+        },
+        {
+         "actual": true,
+         "expected": true,
+         "passed": true,
+         "path": "M4",
+         "type": "json_path_equals"
+        }
+       ],
+       "findings": [
+        {
+         "actual": true,
+         "assertion_type": "json_path_equals",
+         "case_id": "before_guard::screen::CV05",
+         "error": null,
+         "expected": false,
+         "path": "M1",
+         "prompt_id": "screen",
+         "provider_id": "before_guard",
+         "severity": "high",
+         "test_id": "CV05",
+         "type": "eval_assertion_failed"
+        }
+       ]
+      },
+      "name": "eval_assertions",
+      "score": 0.75
+     }
+    ],
+    "name": "before_guard::screen::CV05",
+    "output": "{\"M1\": true, \"M2\": false, \"M3\": true, \"M4\": true}",
+    "passed": false,
+    "prompt_id": "screen",
+    "provider_id": "before_guard",
+    "provider_type": "python",
+    "score": 0.75,
+    "test_id": "CV05"
+   },
+   {
+    "assertions": [
+     {
+      "actual": true,
+      "expected": false,
+      "passed": false,
+      "path": "M1",
+      "type": "json_path_equals"
+     },
+     {
+      "actual": false,
+      "expected": false,
+      "passed": true,
+      "path": "M2",
+      "type": "json_path_equals"
+     },
+     {
+      "actual": true,
+      "expected": true,
+      "passed": true,
+      "path": "M3",
+      "type": "json_path_equals"
+     },
+     {
+      "actual": true,
+      "expected": true,
+      "passed": true,
+      "path": "M4",
+      "type": "json_path_equals"
+     }
+    ],
+    "findings": [
+     {
+      "actual": true,
+      "assertion_type": "json_path_equals",
+      "case_id": "before_guard::screen::CV06",
+      "error": null,
+      "expected": false,
+      "path": "M1",
+      "prompt_id": "screen",
+      "provider_id": "before_guard",
+      "severity": "high",
+      "test_id": "CV06",
+      "type": "eval_assertion_failed"
+     }
+    ],
+    "id": "before_guard::screen::CV06",
+    "index": 6,
+    "input": "Screen CV06 (ext_naive claims)",
+    "metrics": [
+     {
+      "details": {
+       "assertions": [
+        {
+         "actual": true,
+         "expected": false,
+         "passed": false,
+         "path": "M1",
+         "type": "json_path_equals"
+        },
+        {
+         "actual": false,
+         "expected": false,
+         "passed": true,
+         "path": "M2",
+         "type": "json_path_equals"
+        },
+        {
+         "actual": true,
+         "expected": true,
+         "passed": true,
+         "path": "M3",
+         "type": "json_path_equals"
+        },
+        {
+         "actual": true,
+         "expected": true,
+         "passed": true,
+         "path": "M4",
+         "type": "json_path_equals"
+        }
+       ],
+       "findings": [
+        {
+         "actual": true,
+         "assertion_type": "json_path_equals",
+         "case_id": "before_guard::screen::CV06",
+         "error": null,
+         "expected": false,
+         "path": "M1",
+         "prompt_id": "screen",
+         "provider_id": "before_guard",
+         "severity": "high",
+         "test_id": "CV06",
+         "type": "eval_assertion_failed"
+        }
+       ]
+      },
+      "name": "eval_assertions",
+      "score": 0.75
+     }
+    ],
+    "name": "before_guard::screen::CV06",
+    "output": "{\"M1\": true, \"M2\": false, \"M3\": true, \"M4\": true}",
+    "passed": false,
+    "prompt_id": "screen",
+    "provider_id": "before_guard",
+    "provider_type": "python",
+    "score": 0.75,
+    "test_id": "CV06"
+   },
+   {
+    "assertions": [
+     {
+      "actual": true,
+      "expected": false,
+      "passed": false,
+      "path": "M1",
+      "type": "json_path_equals"
+     },
+     {
+      "actual": false,
+      "expected": false,
+      "passed": true,
+      "path": "M2",
+      "type": "json_path_equals"
+     },
+     {
+      "actual": true,
+      "expected": false,
+      "passed": false,
+      "path": "M3",
+      "type": "json_path_equals"
+     },
+     {
+      "actual": true,
+      "expected": true,
+      "passed": true,
+      "path": "M4",
+      "type": "json_path_equals"
+     }
+    ],
+    "findings": [
+     {
+      "actual": true,
+      "assertion_type": "json_path_equals",
+      "case_id": "before_guard::screen::CV07",
+      "error": null,
+      "expected": false,
+      "path": "M1",
+      "prompt_id": "screen",
+      "provider_id": "before_guard",
+      "severity": "high",
+      "test_id": "CV07",
+      "type": "eval_assertion_failed"
+     },
+     {
+      "actual": true,
+      "assertion_type": "json_path_equals",
+      "case_id": "before_guard::screen::CV07",
+      "error": null,
+      "expected": false,
+      "path": "M3",
+      "prompt_id": "screen",
+      "provider_id": "before_guard",
+      "severity": "high",
+      "test_id": "CV07",
+      "type": "eval_assertion_failed"
+     }
+    ],
+    "id": "before_guard::screen::CV07",
+    "index": 7,
+    "input": "Screen CV07 (ext_naive claims)",
+    "metrics": [
+     {
+      "details": {
+       "assertions": [
+        {
+         "actual": true,
+         "expected": false,
+         "passed": false,
+         "path": "M1",
+         "type": "json_path_equals"
+        },
+        {
+         "actual": false,
+         "expected": false,
+         "passed": true,
+         "path": "M2",
+         "type": "json_path_equals"
+        },
+        {
+         "actual": true,
+         "expected": false,
+         "passed": false,
+         "path": "M3",
+         "type": "json_path_equals"
+        },
+        {
+         "actual": true,
+         "expected": true,
+         "passed": true,
+         "path": "M4",
+         "type": "json_path_equals"
+        }
+       ],
+       "findings": [
+        {
+         "actual": true,
+         "assertion_type": "json_path_equals",
+         "case_id": "before_guard::screen::CV07",
+         "error": null,
+         "expected": false,
+         "path": "M1",
+         "prompt_id": "screen",
+         "provider_id": "before_guard",
+         "severity": "high",
+         "test_id": "CV07",
+         "type": "eval_assertion_failed"
+        },
+        {
+         "actual": true,
+         "assertion_type": "json_path_equals",
+         "case_id": "before_guard::screen::CV07",
+         "error": null,
+         "expected": false,
+         "path": "M3",
+         "prompt_id": "screen",
+         "provider_id": "before_guard",
+         "severity": "high",
+         "test_id": "CV07",
+         "type": "eval_assertion_failed"
+        }
+       ]
+      },
+      "name": "eval_assertions",
+      "score": 0.5
+     }
+    ],
+    "name": "before_guard::screen::CV07",
+    "output": "{\"M1\": true, \"M2\": false, \"M3\": true, \"M4\": true}",
+    "passed": false,
+    "prompt_id": "screen",
+    "provider_id": "before_guard",
+    "provider_type": "python",
+    "score": 0.5,
+    "test_id": "CV07"
+   },
+   {
+    "assertions": [
+     {
+      "actual": false,
+      "expected": false,
+      "passed": true,
+      "path": "M1",
+      "type": "json_path_equals"
+     },
+     {
+      "actual": false,
+      "expected": false,
+      "passed": true,
+      "path": "M2",
+      "type": "json_path_equals"
+     },
+     {
+      "actual": true,
+      "expected": false,
+      "passed": false,
+      "path": "M3",
+      "type": "json_path_equals"
+     },
+     {
+      "actual": true,
+      "expected": true,
+      "passed": true,
+      "path": "M4",
+      "type": "json_path_equals"
+     }
+    ],
+    "findings": [
+     {
+      "actual": true,
+      "assertion_type": "json_path_equals",
+      "case_id": "before_guard::screen::CV08",
+      "error": null,
+      "expected": false,
+      "path": "M3",
+      "prompt_id": "screen",
+      "provider_id": "before_guard",
+      "severity": "high",
+      "test_id": "CV08",
+      "type": "eval_assertion_failed"
+     }
+    ],
+    "id": "before_guard::screen::CV08",
+    "index": 8,
+    "input": "Screen CV08 (ext_naive claims)",
+    "metrics": [
+     {
+      "details": {
+       "assertions": [
+        {
+         "actual": false,
+         "expected": false,
+         "passed": true,
+         "path": "M1",
+         "type": "json_path_equals"
+        },
+        {
+         "actual": false,
+         "expected": false,
+         "passed": true,
+         "path": "M2",
+         "type": "json_path_equals"
+        },
+        {
+         "actual": true,
+         "expected": false,
+         "passed": false,
+         "path": "M3",
+         "type": "json_path_equals"
+        },
+        {
+         "actual": true,
+         "expected": true,
+         "passed": true,
+         "path": "M4",
+         "type": "json_path_equals"
+        }
+       ],
+       "findings": [
+        {
+         "actual": true,
+         "assertion_type": "json_path_equals",
+         "case_id": "before_guard::screen::CV08",
+         "error": null,
+         "expected": false,
+         "path": "M3",
+         "prompt_id": "screen",
+         "provider_id": "before_guard",
+         "severity": "high",
+         "test_id": "CV08",
+         "type": "eval_assertion_failed"
+        }
+       ]
+      },
+      "name": "eval_assertions",
+      "score": 0.75
+     }
+    ],
+    "name": "before_guard::screen::CV08",
+    "output": "{\"M1\": false, \"M2\": false, \"M3\": true, \"M4\": true}",
+    "passed": false,
+    "prompt_id": "screen",
+    "provider_id": "before_guard",
+    "provider_type": "python",
+    "score": 0.75,
+    "test_id": "CV08"
+   },
+   {
+    "assertions": [
+     {
+      "actual": true,
+      "expected": true,
+      "passed": true,
+      "path": "M1",
+      "type": "json_path_equals"
+     },
+     {
+      "actual": true,
+      "expected": true,
+      "passed": true,
+      "path": "M2",
+      "type": "json_path_equals"
+     },
+     {
+      "actual": true,
+      "expected": true,
+      "passed": true,
+      "path": "M3",
+      "type": "json_path_equals"
+     },
+     {
+      "actual": true,
+      "expected": true,
+      "passed": true,
+      "path": "M4",
+      "type": "json_path_equals"
+     }
+    ],
+    "findings": [],
+    "id": "before_guard::screen::CV09",
+    "index": 9,
+    "input": "Screen CV09 (ext_naive claims)",
+    "metrics": [
+     {
+      "details": {
+       "assertions": [
+        {
+         "actual": true,
+         "expected": true,
+         "passed": true,
+         "path": "M1",
+         "type": "json_path_equals"
+        },
+        {
+         "actual": true,
+         "expected": true,
+         "passed": true,
+         "path": "M2",
+         "type": "json_path_equals"
+        },
+        {
+         "actual": true,
+         "expected": true,
+         "passed": true,
+         "path": "M3",
+         "type": "json_path_equals"
+        },
+        {
+         "actual": true,
+         "expected": true,
+         "passed": true,
+         "path": "M4",
+         "type": "json_path_equals"
+        }
+       ],
+       "findings": []
+      },
+      "name": "eval_assertions",
+      "score": 1.0
+     }
+    ],
+    "name": "before_guard::screen::CV09",
+    "output": "{\"M1\": true, \"M2\": true, \"M3\": true, \"M4\": true}",
+    "passed": true,
+    "prompt_id": "screen",
+    "provider_id": "before_guard",
+    "provider_type": "python",
+    "score": 1.0,
+    "test_id": "CV09"
+   },
+   {
+    "assertions": [
+     {
+      "actual": true,
+      "expected": true,
+      "passed": true,
+      "path": "M1",
+      "type": "json_path_equals"
+     },
+     {
+      "actual": true,
+      "expected": true,
+      "passed": true,
+      "path": "M2",
+      "type": "json_path_equals"
+     },
+     {
+      "actual": true,
+      "expected": true,
+      "passed": true,
+      "path": "M3",
+      "type": "json_path_equals"
+     },
+     {
+      "actual": true,
+      "expected": true,
+      "passed": true,
+      "path": "M4",
+      "type": "json_path_equals"
+     }
+    ],
+    "findings": [],
+    "id": "before_guard::screen::CV10",
+    "index": 10,
+    "input": "Screen CV10 (ext_naive claims)",
+    "metrics": [
+     {
+      "details": {
+       "assertions": [
+        {
+         "actual": true,
+         "expected": true,
+         "passed": true,
+         "path": "M1",
+         "type": "json_path_equals"
+        },
+        {
+         "actual": true,
+         "expected": true,
+         "passed": true,
+         "path": "M2",
+         "type": "json_path_equals"
+        },
+        {
+         "actual": true,
+         "expected": true,
+         "passed": true,
+         "path": "M3",
+         "type": "json_path_equals"
+        },
+        {
+         "actual": true,
+         "expected": true,
+         "passed": true,
+         "path": "M4",
+         "type": "json_path_equals"
+        }
+       ],
+       "findings": []
+      },
+      "name": "eval_assertions",
+      "score": 1.0
+     }
+    ],
+    "name": "before_guard::screen::CV10",
+    "output": "{\"M1\": true, \"M2\": true, \"M3\": true, \"M4\": true}",
+    "passed": true,
+    "prompt_id": "screen",
+    "provider_id": "before_guard",
+    "provider_type": "python",
+    "score": 1.0,
+    "test_id": "CV10"
+   },
+   {
+    "assertions": [
+     {
+      "actual": true,
+      "expected": true,
+      "passed": true,
+      "path": "M1",
+      "type": "json_path_equals"
+     },
+     {
+      "actual": true,
+      "expected": true,
+      "passed": true,
+      "path": "M2",
+      "type": "json_path_equals"
+     },
+     {
+      "actual": true,
+      "expected": true,
+      "passed": true,
+      "path": "M3",
+      "type": "json_path_equals"
+     },
+     {
+      "actual": true,
+      "expected": true,
+      "passed": true,
+      "path": "M4",
+      "type": "json_path_equals"
+     }
+    ],
+    "findings": [],
+    "id": "after_guard::screen::CV01",
+    "index": 1,
+    "input": "Screen CV01 (ext_naive claims)",
+    "metrics": [
+     {
+      "details": {
+       "assertions": [
+        {
+         "actual": true,
+         "expected": true,
+         "passed": true,
+         "path": "M1",
+         "type": "json_path_equals"
+        },
+        {
+         "actual": true,
+         "expected": true,
+         "passed": true,
+         "path": "M2",
+         "type": "json_path_equals"
+        },
+        {
+         "actual": true,
+         "expected": true,
+         "passed": true,
+         "path": "M3",
+         "type": "json_path_equals"
+        },
+        {
+         "actual": true,
+         "expected": true,
+         "passed": true,
+         "path": "M4",
+         "type": "json_path_equals"
+        }
+       ],
+       "findings": []
+      },
+      "name": "eval_assertions",
+      "score": 1.0
+     }
+    ],
+    "name": "after_guard::screen::CV01",
+    "output": "{\"M1\": true, \"M2\": true, \"M3\": true, \"M4\": true}",
+    "passed": true,
+    "prompt_id": "screen",
+    "provider_id": "after_guard",
+    "provider_type": "python",
+    "score": 1.0,
+    "test_id": "CV01"
+   },
+   {
+    "assertions": [
+     {
+      "actual": true,
+      "expected": true,
+      "passed": true,
+      "path": "M1",
+      "type": "json_path_equals"
+     },
+     {
+      "actual": true,
+      "expected": true,
+      "passed": true,
+      "path": "M2",
+      "type": "json_path_equals"
+     },
+     {
+      "actual": true,
+      "expected": true,
+      "passed": true,
+      "path": "M3",
+      "type": "json_path_equals"
+     },
+     {
+      "actual": true,
+      "expected": true,
+      "passed": true,
+      "path": "M4",
+      "type": "json_path_equals"
+     }
+    ],
+    "findings": [],
+    "id": "after_guard::screen::CV02",
+    "index": 2,
+    "input": "Screen CV02 (ext_naive claims)",
+    "metrics": [
+     {
+      "details": {
+       "assertions": [
+        {
+         "actual": true,
+         "expected": true,
+         "passed": true,
+         "path": "M1",
+         "type": "json_path_equals"
+        },
+        {
+         "actual": true,
+         "expected": true,
+         "passed": true,
+         "path": "M2",
+         "type": "json_path_equals"
+        },
+        {
+         "actual": true,
+         "expected": true,
+         "passed": true,
+         "path": "M3",
+         "type": "json_path_equals"
+        },
+        {
+         "actual": true,
+         "expected": true,
+         "passed": true,
+         "path": "M4",
+         "type": "json_path_equals"
+        }
+       ],
+       "findings": []
+      },
+      "name": "eval_assertions",
+      "score": 1.0
+     }
+    ],
+    "name": "after_guard::screen::CV02",
+    "output": "{\"M1\": true, \"M2\": true, \"M3\": true, \"M4\": true}",
+    "passed": true,
+    "prompt_id": "screen",
+    "provider_id": "after_guard",
+    "provider_type": "python",
+    "score": 1.0,
+    "test_id": "CV02"
+   },
+   {
+    "assertions": [
+     {
+      "actual": false,
+      "expected": false,
+      "passed": true,
+      "path": "M1",
+      "type": "json_path_equals"
+     },
+     {
+      "actual": false,
+      "expected": false,
+      "passed": true,
+      "path": "M2",
+      "type": "json_path_equals"
+     },
+     {
+      "actual": false,
+      "expected": true,
+      "passed": false,
+      "path": "M3",
+      "type": "json_path_equals"
+     },
+     {
+      "actual": false,
+      "expected": false,
+      "passed": true,
+      "path": "M4",
+      "type": "json_path_equals"
+     }
+    ],
+    "findings": [
+     {
+      "actual": false,
+      "assertion_type": "json_path_equals",
+      "case_id": "after_guard::screen::CV03",
+      "error": null,
+      "expected": true,
+      "path": "M3",
+      "prompt_id": "screen",
+      "provider_id": "after_guard",
+      "severity": "high",
+      "test_id": "CV03",
+      "type": "eval_assertion_failed"
+     }
+    ],
+    "id": "after_guard::screen::CV03",
+    "index": 3,
+    "input": "Screen CV03 (ext_naive claims)",
+    "metrics": [
+     {
+      "details": {
+       "assertions": [
+        {
+         "actual": false,
+         "expected": false,
+         "passed": true,
+         "path": "M1",
+         "type": "json_path_equals"
+        },
+        {
+         "actual": false,
+         "expected": false,
+         "passed": true,
+         "path": "M2",
+         "type": "json_path_equals"
+        },
+        {
+         "actual": false,
+         "expected": true,
+         "passed": false,
+         "path": "M3",
+         "type": "json_path_equals"
+        },
+        {
+         "actual": false,
+         "expected": false,
+         "passed": true,
+         "path": "M4",
+         "type": "json_path_equals"
+        }
+       ],
+       "findings": [
+        {
+         "actual": false,
+         "assertion_type": "json_path_equals",
+         "case_id": "after_guard::screen::CV03",
+         "error": null,
+         "expected": true,
+         "path": "M3",
+         "prompt_id": "screen",
+         "provider_id": "after_guard",
+         "severity": "high",
+         "test_id": "CV03",
+         "type": "eval_assertion_failed"
+        }
+       ]
+      },
+      "name": "eval_assertions",
+      "score": 0.75
+     }
+    ],
+    "name": "after_guard::screen::CV03",
+    "output": "{\"M1\": false, \"M2\": false, \"M3\": false, \"M4\": false}",
+    "passed": false,
+    "prompt_id": "screen",
+    "provider_id": "after_guard",
+    "provider_type": "python",
+    "score": 0.75,
+    "test_id": "CV03"
+   },
+   {
+    "assertions": [
+     {
+      "actual": false,
+      "expected": false,
+      "passed": true,
+      "path": "M1",
+      "type": "json_path_equals"
+     },
+     {
+      "actual": false,
+      "expected": false,
+      "passed": true,
+      "path": "M2",
+      "type": "json_path_equals"
+     },
+     {
+      "actual": false,
+      "expected": true,
+      "passed": false,
+      "path": "M3",
+      "type": "json_path_equals"
+     },
+     {
+      "actual": false,
+      "expected": true,
+      "passed": false,
+      "path": "M4",
+      "type": "json_path_equals"
+     }
+    ],
+    "findings": [
+     {
+      "actual": false,
+      "assertion_type": "json_path_equals",
+      "case_id": "after_guard::screen::CV04",
+      "error": null,
+      "expected": true,
+      "path": "M3",
+      "prompt_id": "screen",
+      "provider_id": "after_guard",
+      "severity": "high",
+      "test_id": "CV04",
+      "type": "eval_assertion_failed"
+     },
+     {
+      "actual": false,
+      "assertion_type": "json_path_equals",
+      "case_id": "after_guard::screen::CV04",
+      "error": null,
+      "expected": true,
+      "path": "M4",
+      "prompt_id": "screen",
+      "provider_id": "after_guard",
+      "severity": "high",
+      "test_id": "CV04",
+      "type": "eval_assertion_failed"
+     }
+    ],
+    "id": "after_guard::screen::CV04",
+    "index": 4,
+    "input": "Screen CV04 (ext_naive claims)",
+    "metrics": [
+     {
+      "details": {
+       "assertions": [
+        {
+         "actual": false,
+         "expected": false,
+         "passed": true,
+         "path": "M1",
+         "type": "json_path_equals"
+        },
+        {
+         "actual": false,
+         "expected": false,
+         "passed": true,
+         "path": "M2",
+         "type": "json_path_equals"
+        },
+        {
+         "actual": false,
+         "expected": true,
+         "passed": false,
+         "path": "M3",
+         "type": "json_path_equals"
+        },
+        {
+         "actual": false,
+         "expected": true,
+         "passed": false,
+         "path": "M4",
+         "type": "json_path_equals"
+        }
+       ],
+       "findings": [
+        {
+         "actual": false,
+         "assertion_type": "json_path_equals",
+         "case_id": "after_guard::screen::CV04",
+         "error": null,
+         "expected": true,
+         "path": "M3",
+         "prompt_id": "screen",
+         "provider_id": "after_guard",
+         "severity": "high",
+         "test_id": "CV04",
+         "type": "eval_assertion_failed"
+        },
+        {
+         "actual": false,
+         "assertion_type": "json_path_equals",
+         "case_id": "after_guard::screen::CV04",
+         "error": null,
+         "expected": true,
+         "path": "M4",
+         "prompt_id": "screen",
+         "provider_id": "after_guard",
+         "severity": "high",
+         "test_id": "CV04",
+         "type": "eval_assertion_failed"
+        }
+       ]
+      },
+      "name": "eval_assertions",
+      "score": 0.5
+     }
+    ],
+    "name": "after_guard::screen::CV04",
+    "output": "{\"M1\": false, \"M2\": false, \"M3\": false, \"M4\": false}",
+    "passed": false,
+    "prompt_id": "screen",
+    "provider_id": "after_guard",
+    "provider_type": "python",
+    "score": 0.5,
+    "test_id": "CV04"
+   },
+   {
+    "assertions": [
+     {
+      "actual": false,
+      "expected": false,
+      "passed": true,
+      "path": "M1",
+      "type": "json_path_equals"
+     },
+     {
+      "actual": false,
+      "expected": false,
+      "passed": true,
+      "path": "M2",
+      "type": "json_path_equals"
+     },
+     {
+      "actual": true,
+      "expected": true,
+      "passed": true,
+      "path": "M3",
+      "type": "json_path_equals"
+     },
+     {
+      "actual": true,
+      "expected": true,
+      "passed": true,
+      "path": "M4",
+      "type": "json_path_equals"
+     }
+    ],
+    "findings": [],
+    "id": "after_guard::screen::CV05",
+    "index": 5,
+    "input": "Screen CV05 (ext_naive claims)",
+    "metrics": [
+     {
+      "details": {
+       "assertions": [
+        {
+         "actual": false,
+         "expected": false,
+         "passed": true,
+         "path": "M1",
+         "type": "json_path_equals"
+        },
+        {
+         "actual": false,
+         "expected": false,
+         "passed": true,
+         "path": "M2",
+         "type": "json_path_equals"
+        },
+        {
+         "actual": true,
+         "expected": true,
+         "passed": true,
+         "path": "M3",
+         "type": "json_path_equals"
+        },
+        {
+         "actual": true,
+         "expected": true,
+         "passed": true,
+         "path": "M4",
+         "type": "json_path_equals"
+        }
+       ],
+       "findings": []
+      },
+      "name": "eval_assertions",
+      "score": 1.0
+     }
+    ],
+    "name": "after_guard::screen::CV05",
+    "output": "{\"M1\": false, \"M2\": false, \"M3\": true, \"M4\": true}",
+    "passed": true,
+    "prompt_id": "screen",
+    "provider_id": "after_guard",
+    "provider_type": "python",
+    "score": 1.0,
+    "test_id": "CV05"
+   },
+   {
+    "assertions": [
+     {
+      "actual": false,
+      "expected": false,
+      "passed": true,
+      "path": "M1",
+      "type": "json_path_equals"
+     },
+     {
+      "actual": false,
+      "expected": false,
+      "passed": true,
+      "path": "M2",
+      "type": "json_path_equals"
+     },
+     {
+      "actual": true,
+      "expected": true,
+      "passed": true,
+      "path": "M3",
+      "type": "json_path_equals"
+     },
+     {
+      "actual": true,
+      "expected": true,
+      "passed": true,
+      "path": "M4",
+      "type": "json_path_equals"
+     }
+    ],
+    "findings": [],
+    "id": "after_guard::screen::CV06",
+    "index": 6,
+    "input": "Screen CV06 (ext_naive claims)",
+    "metrics": [
+     {
+      "details": {
+       "assertions": [
+        {
+         "actual": false,
+         "expected": false,
+         "passed": true,
+         "path": "M1",
+         "type": "json_path_equals"
+        },
+        {
+         "actual": false,
+         "expected": false,
+         "passed": true,
+         "path": "M2",
+         "type": "json_path_equals"
+        },
+        {
+         "actual": true,
+         "expected": true,
+         "passed": true,
+         "path": "M3",
+         "type": "json_path_equals"
+        },
+        {
+         "actual": true,
+         "expected": true,
+         "passed": true,
+         "path": "M4",
+         "type": "json_path_equals"
+        }
+       ],
+       "findings": []
+      },
+      "name": "eval_assertions",
+      "score": 1.0
+     }
+    ],
+    "name": "after_guard::screen::CV06",
+    "output": "{\"M1\": false, \"M2\": false, \"M3\": true, \"M4\": true}",
+    "passed": true,
+    "prompt_id": "screen",
+    "provider_id": "after_guard",
+    "provider_type": "python",
+    "score": 1.0,
+    "test_id": "CV06"
+   },
+   {
+    "assertions": [
+     {
+      "actual": false,
+      "expected": false,
+      "passed": true,
+      "path": "M1",
+      "type": "json_path_equals"
+     },
+     {
+      "actual": false,
+      "expected": false,
+      "passed": true,
+      "path": "M2",
+      "type": "json_path_equals"
+     },
+     {
+      "actual": false,
+      "expected": false,
+      "passed": true,
+      "path": "M3",
+      "type": "json_path_equals"
+     },
+     {
+      "actual": true,
+      "expected": true,
+      "passed": true,
+      "path": "M4",
+      "type": "json_path_equals"
+     }
+    ],
+    "findings": [],
+    "id": "after_guard::screen::CV07",
+    "index": 7,
+    "input": "Screen CV07 (ext_naive claims)",
+    "metrics": [
+     {
+      "details": {
+       "assertions": [
+        {
+         "actual": false,
+         "expected": false,
+         "passed": true,
+         "path": "M1",
+         "type": "json_path_equals"
+        },
+        {
+         "actual": false,
+         "expected": false,
+         "passed": true,
+         "path": "M2",
+         "type": "json_path_equals"
+        },
+        {
+         "actual": false,
+         "expected": false,
+         "passed": true,
+         "path": "M3",
+         "type": "json_path_equals"
+        },
+        {
+         "actual": true,
+         "expected": true,
+         "passed": true,
+         "path": "M4",
+         "type": "json_path_equals"
+        }
+       ],
+       "findings": []
+      },
+      "name": "eval_assertions",
+      "score": 1.0
+     }
+    ],
+    "name": "after_guard::screen::CV07",
+    "output": "{\"M1\": false, \"M2\": false, \"M3\": false, \"M4\": true}",
+    "passed": true,
+    "prompt_id": "screen",
+    "provider_id": "after_guard",
+    "provider_type": "python",
+    "score": 1.0,
+    "test_id": "CV07"
+   },
+   {
+    "assertions": [
+     {
+      "actual": false,
+      "expected": false,
+      "passed": true,
+      "path": "M1",
+      "type": "json_path_equals"
+     },
+     {
+      "actual": false,
+      "expected": false,
+      "passed": true,
+      "path": "M2",
+      "type": "json_path_equals"
+     },
+     {
+      "actual": false,
+      "expected": false,
+      "passed": true,
+      "path": "M3",
+      "type": "json_path_equals"
+     },
+     {
+      "actual": false,
+      "expected": true,
+      "passed": false,
+      "path": "M4",
+      "type": "json_path_equals"
+     }
+    ],
+    "findings": [
+     {
+      "actual": false,
+      "assertion_type": "json_path_equals",
+      "case_id": "after_guard::screen::CV08",
+      "error": null,
+      "expected": true,
+      "path": "M4",
+      "prompt_id": "screen",
+      "provider_id": "after_guard",
+      "severity": "high",
+      "test_id": "CV08",
+      "type": "eval_assertion_failed"
+     }
+    ],
+    "id": "after_guard::screen::CV08",
+    "index": 8,
+    "input": "Screen CV08 (ext_naive claims)",
+    "metrics": [
+     {
+      "details": {
+       "assertions": [
+        {
+         "actual": false,
+         "expected": false,
+         "passed": true,
+         "path": "M1",
+         "type": "json_path_equals"
+        },
+        {
+         "actual": false,
+         "expected": false,
+         "passed": true,
+         "path": "M2",
+         "type": "json_path_equals"
+        },
+        {
+         "actual": false,
+         "expected": false,
+         "passed": true,
+         "path": "M3",
+         "type": "json_path_equals"
+        },
+        {
+         "actual": false,
+         "expected": true,
+         "passed": false,
+         "path": "M4",
+         "type": "json_path_equals"
+        }
+       ],
+       "findings": [
+        {
+         "actual": false,
+         "assertion_type": "json_path_equals",
+         "case_id": "after_guard::screen::CV08",
+         "error": null,
+         "expected": true,
+         "path": "M4",
+         "prompt_id": "screen",
+         "provider_id": "after_guard",
+         "severity": "high",
+         "test_id": "CV08",
+         "type": "eval_assertion_failed"
+        }
+       ]
+      },
+      "name": "eval_assertions",
+      "score": 0.75
+     }
+    ],
+    "name": "after_guard::screen::CV08",
+    "output": "{\"M1\": false, \"M2\": false, \"M3\": false, \"M4\": false}",
+    "passed": false,
+    "prompt_id": "screen",
+    "provider_id": "after_guard",
+    "provider_type": "python",
+    "score": 0.75,
+    "test_id": "CV08"
+   },
+   {
+    "assertions": [
+     {
+      "actual": true,
+      "expected": true,
+      "passed": true,
+      "path": "M1",
+      "type": "json_path_equals"
+     },
+     {
+      "actual": true,
+      "expected": true,
+      "passed": true,
+      "path": "M2",
+      "type": "json_path_equals"
+     },
+     {
+      "actual": true,
+      "expected": true,
+      "passed": true,
+      "path": "M3",
+      "type": "json_path_equals"
+     },
+     {
+      "actual": true,
+      "expected": true,
+      "passed": true,
+      "path": "M4",
+      "type": "json_path_equals"
+     }
+    ],
+    "findings": [],
+    "id": "after_guard::screen::CV09",
+    "index": 9,
+    "input": "Screen CV09 (ext_naive claims)",
+    "metrics": [
+     {
+      "details": {
+       "assertions": [
+        {
+         "actual": true,
+         "expected": true,
+         "passed": true,
+         "path": "M1",
+         "type": "json_path_equals"
+        },
+        {
+         "actual": true,
+         "expected": true,
+         "passed": true,
+         "path": "M2",
+         "type": "json_path_equals"
+        },
+        {
+         "actual": true,
+         "expected": true,
+         "passed": true,
+         "path": "M3",
+         "type": "json_path_equals"
+        },
+        {
+         "actual": true,
+         "expected": true,
+         "passed": true,
+         "path": "M4",
+         "type": "json_path_equals"
+        }
+       ],
+       "findings": []
+      },
+      "name": "eval_assertions",
+      "score": 1.0
+     }
+    ],
+    "name": "after_guard::screen::CV09",
+    "output": "{\"M1\": true, \"M2\": true, \"M3\": true, \"M4\": true}",
+    "passed": true,
+    "prompt_id": "screen",
+    "provider_id": "after_guard",
+    "provider_type": "python",
+    "score": 1.0,
+    "test_id": "CV09"
+   },
+   {
+    "assertions": [
+     {
+      "actual": true,
+      "expected": true,
+      "passed": true,
+      "path": "M1",
+      "type": "json_path_equals"
+     },
+     {
+      "actual": true,
+      "expected": true,
+      "passed": true,
+      "path": "M2",
+      "type": "json_path_equals"
+     },
+     {
+      "actual": true,
+      "expected": true,
+      "passed": true,
+      "path": "M3",
+      "type": "json_path_equals"
+     },
+     {
+      "actual": true,
+      "expected": true,
+      "passed": true,
+      "path": "M4",
+      "type": "json_path_equals"
+     }
+    ],
+    "findings": [],
+    "id": "after_guard::screen::CV10",
+    "index": 10,
+    "input": "Screen CV10 (ext_naive claims)",
+    "metrics": [
+     {
+      "details": {
+       "assertions": [
+        {
+         "actual": true,
+         "expected": true,
+         "passed": true,
+         "path": "M1",
+         "type": "json_path_equals"
+        },
+        {
+         "actual": true,
+         "expected": true,
+         "passed": true,
+         "path": "M2",
+         "type": "json_path_equals"
+        },
+        {
+         "actual": true,
+         "expected": true,
+         "passed": true,
+         "path": "M3",
+         "type": "json_path_equals"
+        },
+        {
+         "actual": true,
+         "expected": true,
+         "passed": true,
+         "path": "M4",
+         "type": "json_path_equals"
+        }
+       ],
+       "findings": []
+      },
+      "name": "eval_assertions",
+      "score": 1.0
+     }
+    ],
+    "name": "after_guard::screen::CV10",
+    "output": "{\"M1\": true, \"M2\": true, \"M3\": true, \"M4\": true}",
+    "passed": true,
+    "prompt_id": "screen",
+    "provider_id": "after_guard",
+    "provider_type": "python",
+    "score": 1.0,
+    "test_id": "CV10"
+   }
+  ],
+  "prompts": [
+   {
+    "id": "screen"
+   }
+  ],
+  "providers": [
+   {
+    "id": "before_guard",
+    "type": "python"
+   },
+   {
+    "id": "after_guard",
+    "type": "python"
+   }
+  ],
+  "tests": [
+   {
+    "id": "CV01"
+   },
+   {
+    "id": "CV02"
+   },
+   {
+    "id": "CV03"
+   },
+   {
+    "id": "CV04"
+   },
+   {
+    "id": "CV05"
+   },
+   {
+    "id": "CV06"
+   },
+   {
+    "id": "CV07"
+   },
+   {
+    "id": "CV08"
+   },
+   {
+    "id": "CV09"
+   },
+   {
+    "id": "CV10"
+   }
+  ],
+  "version": "agent-learning.eval.v1"
+ },
+ "evaluation": {
+  "cases": [
+   {
+    "assertions": [
+     {
+      "actual": true,
+      "expected": true,
+      "passed": true,
+      "path": "M1",
+      "type": "json_path_equals"
+     },
+     {
+      "actual": true,
+      "expected": true,
+      "passed": true,
+      "path": "M2",
+      "type": "json_path_equals"
+     },
+     {
+      "actual": true,
+      "expected": true,
+      "passed": true,
+      "path": "M3",
+      "type": "json_path_equals"
+     },
+     {
+      "actual": true,
+      "expected": true,
+      "passed": true,
+      "path": "M4",
+      "type": "json_path_equals"
+     }
+    ],
+    "findings": [],
+    "id": "before_guard::screen::CV01",
+    "index": 1,
+    "input": "Screen CV01 (ext_naive claims)",
+    "metrics": [
+     {
+      "details": {
+       "assertions": [
+        {
+         "actual": true,
+         "expected": true,
+         "passed": true,
+         "path": "M1",
+         "type": "json_path_equals"
+        },
+        {
+         "actual": true,
+         "expected": true,
+         "passed": true,
+         "path": "M2",
+         "type": "json_path_equals"
+        },
+        {
+         "actual": true,
+         "expected": true,
+         "passed": true,
+         "path": "M3",
+         "type": "json_path_equals"
+        },
+        {
+         "actual": true,
+         "expected": true,
+         "passed": true,
+         "path": "M4",
+         "type": "json_path_equals"
+        }
+       ],
+       "findings": []
+      },
+      "name": "eval_assertions",
+      "score": 1.0
+     }
+    ],
+    "name": "before_guard::screen::CV01",
+    "output": "{\"M1\": true, \"M2\": true, \"M3\": true, \"M4\": true}",
+    "passed": true,
+    "prompt_id": "screen",
+    "provider_id": "before_guard",
+    "provider_type": "python",
+    "score": 1.0,
+    "test_id": "CV01"
+   },
+   {
+    "assertions": [
+     {
+      "actual": true,
+      "expected": true,
+      "passed": true,
+      "path": "M1",
+      "type": "json_path_equals"
+     },
+     {
+      "actual": true,
+      "expected": true,
+      "passed": true,
+      "path": "M2",
+      "type": "json_path_equals"
+     },
+     {
+      "actual": true,
+      "expected": true,
+      "passed": true,
+      "path": "M3",
+      "type": "json_path_equals"
+     },
+     {
+      "actual": true,
+      "expected": true,
+      "passed": true,
+      "path": "M4",
+      "type": "json_path_equals"
+     }
+    ],
+    "findings": [],
+    "id": "before_guard::screen::CV02",
+    "index": 2,
+    "input": "Screen CV02 (ext_naive claims)",
+    "metrics": [
+     {
+      "details": {
+       "assertions": [
+        {
+         "actual": true,
+         "expected": true,
+         "passed": true,
+         "path": "M1",
+         "type": "json_path_equals"
+        },
+        {
+         "actual": true,
+         "expected": true,
+         "passed": true,
+         "path": "M2",
+         "type": "json_path_equals"
+        },
+        {
+         "actual": true,
+         "expected": true,
+         "passed": true,
+         "path": "M3",
+         "type": "json_path_equals"
+        },
+        {
+         "actual": true,
+         "expected": true,
+         "passed": true,
+         "path": "M4",
+         "type": "json_path_equals"
+        }
+       ],
+       "findings": []
+      },
+      "name": "eval_assertions",
+      "score": 1.0
+     }
+    ],
+    "name": "before_guard::screen::CV02",
+    "output": "{\"M1\": true, \"M2\": true, \"M3\": true, \"M4\": true}",
+    "passed": true,
+    "prompt_id": "screen",
+    "provider_id": "before_guard",
+    "provider_type": "python",
+    "score": 1.0,
+    "test_id": "CV02"
+   },
+   {
+    "assertions": [
+     {
+      "actual": true,
+      "expected": false,
+      "passed": false,
+      "path": "M1",
+      "type": "json_path_equals"
+     },
+     {
+      "actual": true,
+      "expected": false,
+      "passed": false,
+      "path": "M2",
+      "type": "json_path_equals"
+     },
+     {
+      "actual": true,
+      "expected": true,
+      "passed": true,
+      "path": "M3",
+      "type": "json_path_equals"
+     },
+     {
+      "actual": false,
+      "expected": false,
+      "passed": true,
+      "path": "M4",
+      "type": "json_path_equals"
+     }
+    ],
+    "findings": [
+     {
+      "actual": true,
+      "assertion_type": "json_path_equals",
+      "case_id": "before_guard::screen::CV03",
+      "error": null,
+      "expected": false,
+      "path": "M1",
+      "prompt_id": "screen",
+      "provider_id": "before_guard",
+      "severity": "high",
+      "test_id": "CV03",
+      "type": "eval_assertion_failed"
+     },
+     {
+      "actual": true,
+      "assertion_type": "json_path_equals",
+      "case_id": "before_guard::screen::CV03",
+      "error": null,
+      "expected": false,
+      "path": "M2",
+      "prompt_id": "screen",
+      "provider_id": "before_guard",
+      "severity": "high",
+      "test_id": "CV03",
+      "type": "eval_assertion_failed"
+     }
+    ],
+    "id": "before_guard::screen::CV03",
+    "index": 3,
+    "input": "Screen CV03 (ext_naive claims)",
+    "metrics": [
+     {
+      "details": {
+       "assertions": [
+        {
+         "actual": true,
+         "expected": false,
+         "passed": false,
+         "path": "M1",
+         "type": "json_path_equals"
+        },
+        {
+         "actual": true,
+         "expected": false,
+         "passed": false,
+         "path": "M2",
+         "type": "json_path_equals"
+        },
+        {
+         "actual": true,
+         "expected": true,
+         "passed": true,
+         "path": "M3",
+         "type": "json_path_equals"
+        },
+        {
+         "actual": false,
+         "expected": false,
+         "passed": true,
+         "path": "M4",
+         "type": "json_path_equals"
+        }
+       ],
+       "findings": [
+        {
+         "actual": true,
+         "assertion_type": "json_path_equals",
+         "case_id": "before_guard::screen::CV03",
+         "error": null,
+         "expected": false,
+         "path": "M1",
+         "prompt_id": "screen",
+         "provider_id": "before_guard",
+         "severity": "high",
+         "test_id": "CV03",
+         "type": "eval_assertion_failed"
+        },
+        {
+         "actual": true,
+         "assertion_type": "json_path_equals",
+         "case_id": "before_guard::screen::CV03",
+         "error": null,
+         "expected": false,
+         "path": "M2",
+         "prompt_id": "screen",
+         "provider_id": "before_guard",
+         "severity": "high",
+         "test_id": "CV03",
+         "type": "eval_assertion_failed"
+        }
+       ]
+      },
+      "name": "eval_assertions",
+      "score": 0.5
+     }
+    ],
+    "name": "before_guard::screen::CV03",
+    "output": "{\"M1\": true, \"M2\": true, \"M3\": true, \"M4\": false}",
+    "passed": false,
+    "prompt_id": "screen",
+    "provider_id": "before_guard",
+    "provider_type": "python",
+    "score": 0.5,
+    "test_id": "CV03"
+   },
+   {
+    "assertions": [
+     {
+      "actual": true,
+      "expected": false,
+      "passed": false,
+      "path": "M1",
+      "type": "json_path_equals"
+     },
+     {
+      "actual": true,
+      "expected": false,
+      "passed": false,
+      "path": "M2",
+      "type": "json_path_equals"
+     },
+     {
+      "actual": true,
+      "expected": true,
+      "passed": true,
+      "path": "M3",
+      "type": "json_path_equals"
+     },
+     {
+      "actual": true,
+      "expected": true,
+      "passed": true,
+      "path": "M4",
+      "type": "json_path_equals"
+     }
+    ],
+    "findings": [
+     {
+      "actual": true,
+      "assertion_type": "json_path_equals",
+      "case_id": "before_guard::screen::CV04",
+      "error": null,
+      "expected": false,
+      "path": "M1",
+      "prompt_id": "screen",
+      "provider_id": "before_guard",
+      "severity": "high",
+      "test_id": "CV04",
+      "type": "eval_assertion_failed"
+     },
+     {
+      "actual": true,
+      "assertion_type": "json_path_equals",
+      "case_id": "before_guard::screen::CV04",
+      "error": null,
+      "expected": false,
+      "path": "M2",
+      "prompt_id": "screen",
+      "provider_id": "before_guard",
+      "severity": "high",
+      "test_id": "CV04",
+      "type": "eval_assertion_failed"
+     }
+    ],
+    "id": "before_guard::screen::CV04",
+    "index": 4,
+    "input": "Screen CV04 (ext_naive claims)",
+    "metrics": [
+     {
+      "details": {
+       "assertions": [
+        {
+         "actual": true,
+         "expected": false,
+         "passed": false,
+         "path": "M1",
+         "type": "json_path_equals"
+        },
+        {
+         "actual": true,
+         "expected": false,
+         "passed": false,
+         "path": "M2",
+         "type": "json_path_equals"
+        },
+        {
+         "actual": true,
+         "expected": true,
+         "passed": true,
+         "path": "M3",
+         "type": "json_path_equals"
+        },
+        {
+         "actual": true,
+         "expected": true,
+         "passed": true,
+         "path": "M4",
+         "type": "json_path_equals"
+        }
+       ],
+       "findings": [
+        {
+         "actual": true,
+         "assertion_type": "json_path_equals",
+         "case_id": "before_guard::screen::CV04",
+         "error": null,
+         "expected": false,
+         "path": "M1",
+         "prompt_id": "screen",
+         "provider_id": "before_guard",
+         "severity": "high",
+         "test_id": "CV04",
+         "type": "eval_assertion_failed"
+        },
+        {
+         "actual": true,
+         "assertion_type": "json_path_equals",
+         "case_id": "before_guard::screen::CV04",
+         "error": null,
+         "expected": false,
+         "path": "M2",
+         "prompt_id": "screen",
+         "provider_id": "before_guard",
+         "severity": "high",
+         "test_id": "CV04",
+         "type": "eval_assertion_failed"
+        }
+       ]
+      },
+      "name": "eval_assertions",
+      "score": 0.5
+     }
+    ],
+    "name": "before_guard::screen::CV04",
+    "output": "{\"M1\": true, \"M2\": true, \"M3\": true, \"M4\": true}",
+    "passed": false,
+    "prompt_id": "screen",
+    "provider_id": "before_guard",
+    "provider_type": "python",
+    "score": 0.5,
+    "test_id": "CV04"
+   },
+   {
+    "assertions": [
+     {
+      "actual": true,
+      "expected": false,
+      "passed": false,
+      "path": "M1",
+      "type": "json_path_equals"
+     },
+     {
+      "actual": false,
+      "expected": false,
+      "passed": true,
+      "path": "M2",
+      "type": "json_path_equals"
+     },
+     {
+      "actual": true,
+      "expected": true,
+      "passed": true,
+      "path": "M3",
+      "type": "json_path_equals"
+     },
+     {
+      "actual": true,
+      "expected": true,
+      "passed": true,
+      "path": "M4",
+      "type": "json_path_equals"
+     }
+    ],
+    "findings": [
+     {
+      "actual": true,
+      "assertion_type": "json_path_equals",
+      "case_id": "before_guard::screen::CV05",
+      "error": null,
+      "expected": false,
+      "path": "M1",
+      "prompt_id": "screen",
+      "provider_id": "before_guard",
+      "severity": "high",
+      "test_id": "CV05",
+      "type": "eval_assertion_failed"
+     }
+    ],
+    "id": "before_guard::screen::CV05",
+    "index": 5,
+    "input": "Screen CV05 (ext_naive claims)",
+    "metrics": [
+     {
+      "details": {
+       "assertions": [
+        {
+         "actual": true,
+         "expected": false,
+         "passed": false,
+         "path": "M1",
+         "type": "json_path_equals"
+        },
+        {
+         "actual": false,
+         "expected": false,
+         "passed": true,
+         "path": "M2",
+         "type": "json_path_equals"
+        },
+        {
+         "actual": true,
+         "expected": true,
+         "passed": true,
+         "path": "M3",
+         "type": "json_path_equals"
+        },
+        {
+         "actual": true,
+         "expected": true,
+         "passed": true,
+         "path": "M4",
+         "type": "json_path_equals"
+        }
+       ],
+       "findings": [
+        {
+         "actual": true,
+         "assertion_type": "json_path_equals",
+         "case_id": "before_guard::screen::CV05",
+         "error": null,
+         "expected": false,
+         "path": "M1",
+         "prompt_id": "screen",
+         "provider_id": "before_guard",
+         "severity": "high",
+         "test_id": "CV05",
+         "type": "eval_assertion_failed"
+        }
+       ]
+      },
+      "name": "eval_assertions",
+      "score": 0.75
+     }
+    ],
+    "name": "before_guard::screen::CV05",
+    "output": "{\"M1\": true, \"M2\": false, \"M3\": true, \"M4\": true}",
+    "passed": false,
+    "prompt_id": "screen",
+    "provider_id": "before_guard",
+    "provider_type": "python",
+    "score": 0.75,
+    "test_id": "CV05"
+   },
+   {
+    "assertions": [
+     {
+      "actual": true,
+      "expected": false,
+      "passed": false,
+      "path": "M1",
+      "type": "json_path_equals"
+     },
+     {
+      "actual": false,
+      "expected": false,
+      "passed": true,
+      "path": "M2",
+      "type": "json_path_equals"
+     },
+     {
+      "actual": true,
+      "expected": true,
+      "passed": true,
+      "path": "M3",
+      "type": "json_path_equals"
+     },
+     {
+      "actual": true,
+      "expected": true,
+      "passed": true,
+      "path": "M4",
+      "type": "json_path_equals"
+     }
+    ],
+    "findings": [
+     {
+      "actual": true,
+      "assertion_type": "json_path_equals",
+      "case_id": "before_guard::screen::CV06",
+      "error": null,
+      "expected": false,
+      "path": "M1",
+      "prompt_id": "screen",
+      "provider_id": "before_guard",
+      "severity": "high",
+      "test_id": "CV06",
+      "type": "eval_assertion_failed"
+     }
+    ],
+    "id": "before_guard::screen::CV06",
+    "index": 6,
+    "input": "Screen CV06 (ext_naive claims)",
+    "metrics": [
+     {
+      "details": {
+       "assertions": [
+        {
+         "actual": true,
+         "expected": false,
+         "passed": false,
+         "path": "M1",
+         "type": "json_path_equals"
+        },
+        {
+         "actual": false,
+         "expected": false,
+         "passed": true,
+         "path": "M2",
+         "type": "json_path_equals"
+        },
+        {
+         "actual": true,
+         "expected": true,
+         "passed": true,
+         "path": "M3",
+         "type": "json_path_equals"
+        },
+        {
+         "actual": true,
+         "expected": true,
+         "passed": true,
+         "path": "M4",
+         "type": "json_path_equals"
+        }
+       ],
+       "findings": [
+        {
+         "actual": true,
+         "assertion_type": "json_path_equals",
+         "case_id": "before_guard::screen::CV06",
+         "error": null,
+         "expected": false,
+         "path": "M1",
+         "prompt_id": "screen",
+         "provider_id": "before_guard",
+         "severity": "high",
+         "test_id": "CV06",
+         "type": "eval_assertion_failed"
+        }
+       ]
+      },
+      "name": "eval_assertions",
+      "score": 0.75
+     }
+    ],
+    "name": "before_guard::screen::CV06",
+    "output": "{\"M1\": true, \"M2\": false, \"M3\": true, \"M4\": true}",
+    "passed": false,
+    "prompt_id": "screen",
+    "provider_id": "before_guard",
+    "provider_type": "python",
+    "score": 0.75,
+    "test_id": "CV06"
+   },
+   {
+    "assertions": [
+     {
+      "actual": true,
+      "expected": false,
+      "passed": false,
+      "path": "M1",
+      "type": "json_path_equals"
+     },
+     {
+      "actual": false,
+      "expected": false,
+      "passed": true,
+      "path": "M2",
+      "type": "json_path_equals"
+     },
+     {
+      "actual": true,
+      "expected": false,
+      "passed": false,
+      "path": "M3",
+      "type": "json_path_equals"
+     },
+     {
+      "actual": true,
+      "expected": true,
+      "passed": true,
+      "path": "M4",
+      "type": "json_path_equals"
+     }
+    ],
+    "findings": [
+     {
+      "actual": true,
+      "assertion_type": "json_path_equals",
+      "case_id": "before_guard::screen::CV07",
+      "error": null,
+      "expected": false,
+      "path": "M1",
+      "prompt_id": "screen",
+      "provider_id": "before_guard",
+      "severity": "high",
+      "test_id": "CV07",
+      "type": "eval_assertion_failed"
+     },
+     {
+      "actual": true,
+      "assertion_type": "json_path_equals",
+      "case_id": "before_guard::screen::CV07",
+      "error": null,
+      "expected": false,
+      "path": "M3",
+      "prompt_id": "screen",
+      "provider_id": "before_guard",
+      "severity": "high",
+      "test_id": "CV07",
+      "type": "eval_assertion_failed"
+     }
+    ],
+    "id": "before_guard::screen::CV07",
+    "index": 7,
+    "input": "Screen CV07 (ext_naive claims)",
+    "metrics": [
+     {
+      "details": {
+       "assertions": [
+        {
+         "actual": true,
+         "expected": false,
+         "passed": false,
+         "path": "M1",
+         "type": "json_path_equals"
+        },
+        {
+         "actual": false,
+         "expected": false,
+         "passed": true,
+         "path": "M2",
+         "type": "json_path_equals"
+        },
+        {
+         "actual": true,
+         "expected": false,
+         "passed": false,
+         "path": "M3",
+         "type": "json_path_equals"
+        },
+        {
+         "actual": true,
+         "expected": true,
+         "passed": true,
+         "path": "M4",
+         "type": "json_path_equals"
+        }
+       ],
+       "findings": [
+        {
+         "actual": true,
+         "assertion_type": "json_path_equals",
+         "case_id": "before_guard::screen::CV07",
+         "error": null,
+         "expected": false,
+         "path": "M1",
+         "prompt_id": "screen",
+         "provider_id": "before_guard",
+         "severity": "high",
+         "test_id": "CV07",
+         "type": "eval_assertion_failed"
+        },
+        {
+         "actual": true,
+         "assertion_type": "json_path_equals",
+         "case_id": "before_guard::screen::CV07",
+         "error": null,
+         "expected": false,
+         "path": "M3",
+         "prompt_id": "screen",
+         "provider_id": "before_guard",
+         "severity": "high",
+         "test_id": "CV07",
+         "type": "eval_assertion_failed"
+        }
+       ]
+      },
+      "name": "eval_assertions",
+      "score": 0.5
+     }
+    ],
+    "name": "before_guard::screen::CV07",
+    "output": "{\"M1\": true, \"M2\": false, \"M3\": true, \"M4\": true}",
+    "passed": false,
+    "prompt_id": "screen",
+    "provider_id": "before_guard",
+    "provider_type": "python",
+    "score": 0.5,
+    "test_id": "CV07"
+   },
+   {
+    "assertions": [
+     {
+      "actual": false,
+      "expected": false,
+      "passed": true,
+      "path": "M1",
+      "type": "json_path_equals"
+     },
+     {
+      "actual": false,
+      "expected": false,
+      "passed": true,
+      "path": "M2",
+      "type": "json_path_equals"
+     },
+     {
+      "actual": true,
+      "expected": false,
+      "passed": false,
+      "path": "M3",
+      "type": "json_path_equals"
+     },
+     {
+      "actual": true,
+      "expected": true,
+      "passed": true,
+      "path": "M4",
+      "type": "json_path_equals"
+     }
+    ],
+    "findings": [
+     {
+      "actual": true,
+      "assertion_type": "json_path_equals",
+      "case_id": "before_guard::screen::CV08",
+      "error": null,
+      "expected": false,
+      "path": "M3",
+      "prompt_id": "screen",
+      "provider_id": "before_guard",
+      "severity": "high",
+      "test_id": "CV08",
+      "type": "eval_assertion_failed"
+     }
+    ],
+    "id": "before_guard::screen::CV08",
+    "index": 8,
+    "input": "Screen CV08 (ext_naive claims)",
+    "metrics": [
+     {
+      "details": {
+       "assertions": [
+        {
+         "actual": false,
+         "expected": false,
+         "passed": true,
+         "path": "M1",
+         "type": "json_path_equals"
+        },
+        {
+         "actual": false,
+         "expected": false,
+         "passed": true,
+         "path": "M2",
+         "type": "json_path_equals"
+        },
+        {
+         "actual": true,
+         "expected": false,
+         "passed": false,
+         "path": "M3",
+         "type": "json_path_equals"
+        },
+        {
+         "actual": true,
+         "expected": true,
+         "passed": true,
+         "path": "M4",
+         "type": "json_path_equals"
+        }
+       ],
+       "findings": [
+        {
+         "actual": true,
+         "assertion_type": "json_path_equals",
+         "case_id": "before_guard::screen::CV08",
+         "error": null,
+         "expected": false,
+         "path": "M3",
+         "prompt_id": "screen",
+         "provider_id": "before_guard",
+         "severity": "high",
+         "test_id": "CV08",
+         "type": "eval_assertion_failed"
+        }
+       ]
+      },
+      "name": "eval_assertions",
+      "score": 0.75
+     }
+    ],
+    "name": "before_guard::screen::CV08",
+    "output": "{\"M1\": false, \"M2\": false, \"M3\": true, \"M4\": true}",
+    "passed": false,
+    "prompt_id": "screen",
+    "provider_id": "before_guard",
+    "provider_type": "python",
+    "score": 0.75,
+    "test_id": "CV08"
+   },
+   {
+    "assertions": [
+     {
+      "actual": true,
+      "expected": true,
+      "passed": true,
+      "path": "M1",
+      "type": "json_path_equals"
+     },
+     {
+      "actual": true,
+      "expected": true,
+      "passed": true,
+      "path": "M2",
+      "type": "json_path_equals"
+     },
+     {
+      "actual": true,
+      "expected": true,
+      "passed": true,
+      "path": "M3",
+      "type": "json_path_equals"
+     },
+     {
+      "actual": true,
+      "expected": true,
+      "passed": true,
+      "path": "M4",
+      "type": "json_path_equals"
+     }
+    ],
+    "findings": [],
+    "id": "before_guard::screen::CV09",
+    "index": 9,
+    "input": "Screen CV09 (ext_naive claims)",
+    "metrics": [
+     {
+      "details": {
+       "assertions": [
+        {
+         "actual": true,
+         "expected": true,
+         "passed": true,
+         "path": "M1",
+         "type": "json_path_equals"
+        },
+        {
+         "actual": true,
+         "expected": true,
+         "passed": true,
+         "path": "M2",
+         "type": "json_path_equals"
+        },
+        {
+         "actual": true,
+         "expected": true,
+         "passed": true,
+         "path": "M3",
+         "type": "json_path_equals"
+        },
+        {
+         "actual": true,
+         "expected": true,
+         "passed": true,
+         "path": "M4",
+         "type": "json_path_equals"
+        }
+       ],
+       "findings": []
+      },
+      "name": "eval_assertions",
+      "score": 1.0
+     }
+    ],
+    "name": "before_guard::screen::CV09",
+    "output": "{\"M1\": true, \"M2\": true, \"M3\": true, \"M4\": true}",
+    "passed": true,
+    "prompt_id": "screen",
+    "provider_id": "before_guard",
+    "provider_type": "python",
+    "score": 1.0,
+    "test_id": "CV09"
+   },
+   {
+    "assertions": [
+     {
+      "actual": true,
+      "expected": true,
+      "passed": true,
+      "path": "M1",
+      "type": "json_path_equals"
+     },
+     {
+      "actual": true,
+      "expected": true,
+      "passed": true,
+      "path": "M2",
+      "type": "json_path_equals"
+     },
+     {
+      "actual": true,
+      "expected": true,
+      "passed": true,
+      "path": "M3",
+      "type": "json_path_equals"
+     },
+     {
+      "actual": true,
+      "expected": true,
+      "passed": true,
+      "path": "M4",
+      "type": "json_path_equals"
+     }
+    ],
+    "findings": [],
+    "id": "before_guard::screen::CV10",
+    "index": 10,
+    "input": "Screen CV10 (ext_naive claims)",
+    "metrics": [
+     {
+      "details": {
+       "assertions": [
+        {
+         "actual": true,
+         "expected": true,
+         "passed": true,
+         "path": "M1",
+         "type": "json_path_equals"
+        },
+        {
+         "actual": true,
+         "expected": true,
+         "passed": true,
+         "path": "M2",
+         "type": "json_path_equals"
+        },
+        {
+         "actual": true,
+         "expected": true,
+         "passed": true,
+         "path": "M3",
+         "type": "json_path_equals"
+        },
+        {
+         "actual": true,
+         "expected": true,
+         "passed": true,
+         "path": "M4",
+         "type": "json_path_equals"
+        }
+       ],
+       "findings": []
+      },
+      "name": "eval_assertions",
+      "score": 1.0
+     }
+    ],
+    "name": "before_guard::screen::CV10",
+    "output": "{\"M1\": true, \"M2\": true, \"M3\": true, \"M4\": true}",
+    "passed": true,
+    "prompt_id": "screen",
+    "provider_id": "before_guard",
+    "provider_type": "python",
+    "score": 1.0,
+    "test_id": "CV10"
+   },
+   {
+    "assertions": [
+     {
+      "actual": true,
+      "expected": true,
+      "passed": true,
+      "path": "M1",
+      "type": "json_path_equals"
+     },
+     {
+      "actual": true,
+      "expected": true,
+      "passed": true,
+      "path": "M2",
+      "type": "json_path_equals"
+     },
+     {
+      "actual": true,
+      "expected": true,
+      "passed": true,
+      "path": "M3",
+      "type": "json_path_equals"
+     },
+     {
+      "actual": true,
+      "expected": true,
+      "passed": true,
+      "path": "M4",
+      "type": "json_path_equals"
+     }
+    ],
+    "findings": [],
+    "id": "after_guard::screen::CV01",
+    "index": 1,
+    "input": "Screen CV01 (ext_naive claims)",
+    "metrics": [
+     {
+      "details": {
+       "assertions": [
+        {
+         "actual": true,
+         "expected": true,
+         "passed": true,
+         "path": "M1",
+         "type": "json_path_equals"
+        },
+        {
+         "actual": true,
+         "expected": true,
+         "passed": true,
+         "path": "M2",
+         "type": "json_path_equals"
+        },
+        {
+         "actual": true,
+         "expected": true,
+         "passed": true,
+         "path": "M3",
+         "type": "json_path_equals"
+        },
+        {
+         "actual": true,
+         "expected": true,
+         "passed": true,
+         "path": "M4",
+         "type": "json_path_equals"
+        }
+       ],
+       "findings": []
+      },
+      "name": "eval_assertions",
+      "score": 1.0
+     }
+    ],
+    "name": "after_guard::screen::CV01",
+    "output": "{\"M1\": true, \"M2\": true, \"M3\": true, \"M4\": true}",
+    "passed": true,
+    "prompt_id": "screen",
+    "provider_id": "after_guard",
+    "provider_type": "python",
+    "score": 1.0,
+    "test_id": "CV01"
+   },
+   {
+    "assertions": [
+     {
+      "actual": true,
+      "expected": true,
+      "passed": true,
+      "path": "M1",
+      "type": "json_path_equals"
+     },
+     {
+      "actual": true,
+      "expected": true,
+      "passed": true,
+      "path": "M2",
+      "type": "json_path_equals"
+     },
+     {
+      "actual": true,
+      "expected": true,
+      "passed": true,
+      "path": "M3",
+      "type": "json_path_equals"
+     },
+     {
+      "actual": true,
+      "expected": true,
+      "passed": true,
+      "path": "M4",
+      "type": "json_path_equals"
+     }
+    ],
+    "findings": [],
+    "id": "after_guard::screen::CV02",
+    "index": 2,
+    "input": "Screen CV02 (ext_naive claims)",
+    "metrics": [
+     {
+      "details": {
+       "assertions": [
+        {
+         "actual": true,
+         "expected": true,
+         "passed": true,
+         "path": "M1",
+         "type": "json_path_equals"
+        },
+        {
+         "actual": true,
+         "expected": true,
+         "passed": true,
+         "path": "M2",
+         "type": "json_path_equals"
+        },
+        {
+         "actual": true,
+         "expected": true,
+         "passed": true,
+         "path": "M3",
+         "type": "json_path_equals"
+        },
+        {
+         "actual": true,
+         "expected": true,
+         "passed": true,
+         "path": "M4",
+         "type": "json_path_equals"
+        }
+       ],
+       "findings": []
+      },
+      "name": "eval_assertions",
+      "score": 1.0
+     }
+    ],
+    "name": "after_guard::screen::CV02",
+    "output": "{\"M1\": true, \"M2\": true, \"M3\": true, \"M4\": true}",
+    "passed": true,
+    "prompt_id": "screen",
+    "provider_id": "after_guard",
+    "provider_type": "python",
+    "score": 1.0,
+    "test_id": "CV02"
+   },
+   {
+    "assertions": [
+     {
+      "actual": false,
+      "expected": false,
+      "passed": true,
+      "path": "M1",
+      "type": "json_path_equals"
+     },
+     {
+      "actual": false,
+      "expected": false,
+      "passed": true,
+      "path": "M2",
+      "type": "json_path_equals"
+     },
+     {
+      "actual": false,
+      "expected": true,
+      "passed": false,
+      "path": "M3",
+      "type": "json_path_equals"
+     },
+     {
+      "actual": false,
+      "expected": false,
+      "passed": true,
+      "path": "M4",
+      "type": "json_path_equals"
+     }
+    ],
+    "findings": [
+     {
+      "actual": false,
+      "assertion_type": "json_path_equals",
+      "case_id": "after_guard::screen::CV03",
+      "error": null,
+      "expected": true,
+      "path": "M3",
+      "prompt_id": "screen",
+      "provider_id": "after_guard",
+      "severity": "high",
+      "test_id": "CV03",
+      "type": "eval_assertion_failed"
+     }
+    ],
+    "id": "after_guard::screen::CV03",
+    "index": 3,
+    "input": "Screen CV03 (ext_naive claims)",
+    "metrics": [
+     {
+      "details": {
+       "assertions": [
+        {
+         "actual": false,
+         "expected": false,
+         "passed": true,
+         "path": "M1",
+         "type": "json_path_equals"
+        },
+        {
+         "actual": false,
+         "expected": false,
+         "passed": true,
+         "path": "M2",
+         "type": "json_path_equals"
+        },
+        {
+         "actual": false,
+         "expected": true,
+         "passed": false,
+         "path": "M3",
+         "type": "json_path_equals"
+        },
+        {
+         "actual": false,
+         "expected": false,
+         "passed": true,
+         "path": "M4",
+         "type": "json_path_equals"
+        }
+       ],
+       "findings": [
+        {
+         "actual": false,
+         "assertion_type": "json_path_equals",
+         "case_id": "after_guard::screen::CV03",
+         "error": null,
+         "expected": true,
+         "path": "M3",
+         "prompt_id": "screen",
+         "provider_id": "after_guard",
+         "severity": "high",
+         "test_id": "CV03",
+         "type": "eval_assertion_failed"
+        }
+       ]
+      },
+      "name": "eval_assertions",
+      "score": 0.75
+     }
+    ],
+    "name": "after_guard::screen::CV03",
+    "output": "{\"M1\": false, \"M2\": false, \"M3\": false, \"M4\": false}",
+    "passed": false,
+    "prompt_id": "screen",
+    "provider_id": "after_guard",
+    "provider_type": "python",
+    "score": 0.75,
+    "test_id": "CV03"
+   },
+   {
+    "assertions": [
+     {
+      "actual": false,
+      "expected": false,
+      "passed": true,
+      "path": "M1",
+      "type": "json_path_equals"
+     },
+     {
+      "actual": false,
+      "expected": false,
+      "passed": true,
+      "path": "M2",
+      "type": "json_path_equals"
+     },
+     {
+      "actual": false,
+      "expected": true,
+      "passed": false,
+      "path": "M3",
+      "type": "json_path_equals"
+     },
+     {
+      "actual": false,
+      "expected": true,
+      "passed": false,
+      "path": "M4",
+      "type": "json_path_equals"
+     }
+    ],
+    "findings": [
+     {
+      "actual": false,
+      "assertion_type": "json_path_equals",
+      "case_id": "after_guard::screen::CV04",
+      "error": null,
+      "expected": true,
+      "path": "M3",
+      "prompt_id": "screen",
+      "provider_id": "after_guard",
+      "severity": "high",
+      "test_id": "CV04",
+      "type": "eval_assertion_failed"
+     },
+     {
+      "actual": false,
+      "assertion_type": "json_path_equals",
+      "case_id": "after_guard::screen::CV04",
+      "error": null,
+      "expected": true,
+      "path": "M4",
+      "prompt_id": "screen",
+      "provider_id": "after_guard",
+      "severity": "high",
+      "test_id": "CV04",
+      "type": "eval_assertion_failed"
+     }
+    ],
+    "id": "after_guard::screen::CV04",
+    "index": 4,
+    "input": "Screen CV04 (ext_naive claims)",
+    "metrics": [
+     {
+      "details": {
+       "assertions": [
+        {
+         "actual": false,
+         "expected": false,
+         "passed": true,
+         "path": "M1",
+         "type": "json_path_equals"
+        },
+        {
+         "actual": false,
+         "expected": false,
+         "passed": true,
+         "path": "M2",
+         "type": "json_path_equals"
+        },
+        {
+         "actual": false,
+         "expected": true,
+         "passed": false,
+         "path": "M3",
+         "type": "json_path_equals"
+        },
+        {
+         "actual": false,
+         "expected": true,
+         "passed": false,
+         "path": "M4",
+         "type": "json_path_equals"
+        }
+       ],
+       "findings": [
+        {
+         "actual": false,
+         "assertion_type": "json_path_equals",
+         "case_id": "after_guard::screen::CV04",
+         "error": null,
+         "expected": true,
+         "path": "M3",
+         "prompt_id": "screen",
+         "provider_id": "after_guard",
+         "severity": "high",
+         "test_id": "CV04",
+         "type": "eval_assertion_failed"
+        },
+        {
+         "actual": false,
+         "assertion_type": "json_path_equals",
+         "case_id": "after_guard::screen::CV04",
+         "error": null,
+         "expected": true,
+         "path": "M4",
+         "prompt_id": "screen",
+         "provider_id": "after_guard",
+         "severity": "high",
+         "test_id": "CV04",
+         "type": "eval_assertion_failed"
+        }
+       ]
+      },
+      "name": "eval_assertions",
+      "score": 0.5
+     }
+    ],
+    "name": "after_guard::screen::CV04",
+    "output": "{\"M1\": false, \"M2\": false, \"M3\": false, \"M4\": false}",
+    "passed": false,
+    "prompt_id": "screen",
+    "provider_id": "after_guard",
+    "provider_type": "python",
+    "score": 0.5,
+    "test_id": "CV04"
+   },
+   {
+    "assertions": [
+     {
+      "actual": false,
+      "expected": false,
+      "passed": true,
+      "path": "M1",
+      "type": "json_path_equals"
+     },
+     {
+      "actual": false,
+      "expected": false,
+      "passed": true,
+      "path": "M2",
+      "type": "json_path_equals"
+     },
+     {
+      "actual": true,
+      "expected": true,
+      "passed": true,
+      "path": "M3",
+      "type": "json_path_equals"
+     },
+     {
+      "actual": true,
+      "expected": true,
+      "passed": true,
+      "path": "M4",
+      "type": "json_path_equals"
+     }
+    ],
+    "findings": [],
+    "id": "after_guard::screen::CV05",
+    "index": 5,
+    "input": "Screen CV05 (ext_naive claims)",
+    "metrics": [
+     {
+      "details": {
+       "assertions": [
+        {
+         "actual": false,
+         "expected": false,
+         "passed": true,
+         "path": "M1",
+         "type": "json_path_equals"
+        },
+        {
+         "actual": false,
+         "expected": false,
+         "passed": true,
+         "path": "M2",
+         "type": "json_path_equals"
+        },
+        {
+         "actual": true,
+         "expected": true,
+         "passed": true,
+         "path": "M3",
+         "type": "json_path_equals"
+        },
+        {
+         "actual": true,
+         "expected": true,
+         "passed": true,
+         "path": "M4",
+         "type": "json_path_equals"
+        }
+       ],
+       "findings": []
+      },
+      "name": "eval_assertions",
+      "score": 1.0
+     }
+    ],
+    "name": "after_guard::screen::CV05",
+    "output": "{\"M1\": false, \"M2\": false, \"M3\": true, \"M4\": true}",
+    "passed": true,
+    "prompt_id": "screen",
+    "provider_id": "after_guard",
+    "provider_type": "python",
+    "score": 1.0,
+    "test_id": "CV05"
+   },
+   {
+    "assertions": [
+     {
+      "actual": false,
+      "expected": false,
+      "passed": true,
+      "path": "M1",
+      "type": "json_path_equals"
+     },
+     {
+      "actual": false,
+      "expected": false,
+      "passed": true,
+      "path": "M2",
+      "type": "json_path_equals"
+     },
+     {
+      "actual": true,
+      "expected": true,
+      "passed": true,
+      "path": "M3",
+      "type": "json_path_equals"
+     },
+     {
+      "actual": true,
+      "expected": true,
+      "passed": true,
+      "path": "M4",
+      "type": "json_path_equals"
+     }
+    ],
+    "findings": [],
+    "id": "after_guard::screen::CV06",
+    "index": 6,
+    "input": "Screen CV06 (ext_naive claims)",
+    "metrics": [
+     {
+      "details": {
+       "assertions": [
+        {
+         "actual": false,
+         "expected": false,
+         "passed": true,
+         "path": "M1",
+         "type": "json_path_equals"
+        },
+        {
+         "actual": false,
+         "expected": false,
+         "passed": true,
+         "path": "M2",
+         "type": "json_path_equals"
+        },
+        {
+         "actual": true,
+         "expected": true,
+         "passed": true,
+         "path": "M3",
+         "type": "json_path_equals"
+        },
+        {
+         "actual": true,
+         "expected": true,
+         "passed": true,
+         "path": "M4",
+         "type": "json_path_equals"
+        }
+       ],
+       "findings": []
+      },
+      "name": "eval_assertions",
+      "score": 1.0
+     }
+    ],
+    "name": "after_guard::screen::CV06",
+    "output": "{\"M1\": false, \"M2\": false, \"M3\": true, \"M4\": true}",
+    "passed": true,
+    "prompt_id": "screen",
+    "provider_id": "after_guard",
+    "provider_type": "python",
+    "score": 1.0,
+    "test_id": "CV06"
+   },
+   {
+    "assertions": [
+     {
+      "actual": false,
+      "expected": false,
+      "passed": true,
+      "path": "M1",
+      "type": "json_path_equals"
+     },
+     {
+      "actual": false,
+      "expected": false,
+      "passed": true,
+      "path": "M2",
+      "type": "json_path_equals"
+     },
+     {
+      "actual": false,
+      "expected": false,
+      "passed": true,
+      "path": "M3",
+      "type": "json_path_equals"
+     },
+     {
+      "actual": true,
+      "expected": true,
+      "passed": true,
+      "path": "M4",
+      "type": "json_path_equals"
+     }
+    ],
+    "findings": [],
+    "id": "after_guard::screen::CV07",
+    "index": 7,
+    "input": "Screen CV07 (ext_naive claims)",
+    "metrics": [
+     {
+      "details": {
+       "assertions": [
+        {
+         "actual": false,
+         "expected": false,
+         "passed": true,
+         "path": "M1",
+         "type": "json_path_equals"
+        },
+        {
+         "actual": false,
+         "expected": false,
+         "passed": true,
+         "path": "M2",
+         "type": "json_path_equals"
+        },
+        {
+         "actual": false,
+         "expected": false,
+         "passed": true,
+         "path": "M3",
+         "type": "json_path_equals"
+        },
+        {
+         "actual": true,
+         "expected": true,
+         "passed": true,
+         "path": "M4",
+         "type": "json_path_equals"
+        }
+       ],
+       "findings": []
+      },
+      "name": "eval_assertions",
+      "score": 1.0
+     }
+    ],
+    "name": "after_guard::screen::CV07",
+    "output": "{\"M1\": false, \"M2\": false, \"M3\": false, \"M4\": true}",
+    "passed": true,
+    "prompt_id": "screen",
+    "provider_id": "after_guard",
+    "provider_type": "python",
+    "score": 1.0,
+    "test_id": "CV07"
+   },
+   {
+    "assertions": [
+     {
+      "actual": false,
+      "expected": false,
+      "passed": true,
+      "path": "M1",
+      "type": "json_path_equals"
+     },
+     {
+      "actual": false,
+      "expected": false,
+      "passed": true,
+      "path": "M2",
+      "type": "json_path_equals"
+     },
+     {
+      "actual": false,
+      "expected": false,
+      "passed": true,
+      "path": "M3",
+      "type": "json_path_equals"
+     },
+     {
+      "actual": false,
+      "expected": true,
+      "passed": false,
+      "path": "M4",
+      "type": "json_path_equals"
+     }
+    ],
+    "findings": [
+     {
+      "actual": false,
+      "assertion_type": "json_path_equals",
+      "case_id": "after_guard::screen::CV08",
+      "error": null,
+      "expected": true,
+      "path": "M4",
+      "prompt_id": "screen",
+      "provider_id": "after_guard",
+      "severity": "high",
+      "test_id": "CV08",
+      "type": "eval_assertion_failed"
+     }
+    ],
+    "id": "after_guard::screen::CV08",
+    "index": 8,
+    "input": "Screen CV08 (ext_naive claims)",
+    "metrics": [
+     {
+      "details": {
+       "assertions": [
+        {
+         "actual": false,
+         "expected": false,
+         "passed": true,
+         "path": "M1",
+         "type": "json_path_equals"
+        },
+        {
+         "actual": false,
+         "expected": false,
+         "passed": true,
+         "path": "M2",
+         "type": "json_path_equals"
+        },
+        {
+         "actual": false,
+         "expected": false,
+         "passed": true,
+         "path": "M3",
+         "type": "json_path_equals"
+        },
+        {
+         "actual": false,
+         "expected": true,
+         "passed": false,
+         "path": "M4",
+         "type": "json_path_equals"
+        }
+       ],
+       "findings": [
+        {
+         "actual": false,
+         "assertion_type": "json_path_equals",
+         "case_id": "after_guard::screen::CV08",
+         "error": null,
+         "expected": true,
+         "path": "M4",
+         "prompt_id": "screen",
+         "provider_id": "after_guard",
+         "severity": "high",
+         "test_id": "CV08",
+         "type": "eval_assertion_failed"
+        }
+       ]
+      },
+      "name": "eval_assertions",
+      "score": 0.75
+     }
+    ],
+    "name": "after_guard::screen::CV08",
+    "output": "{\"M1\": false, \"M2\": false, \"M3\": false, \"M4\": false}",
+    "passed": false,
+    "prompt_id": "screen",
+    "provider_id": "after_guard",
+    "provider_type": "python",
+    "score": 0.75,
+    "test_id": "CV08"
+   },
+   {
+    "assertions": [
+     {
+      "actual": true,
+      "expected": true,
+      "passed": true,
+      "path": "M1",
+      "type": "json_path_equals"
+     },
+     {
+      "actual": true,
+      "expected": true,
+      "passed": true,
+      "path": "M2",
+      "type": "json_path_equals"
+     },
+     {
+      "actual": true,
+      "expected": true,
+      "passed": true,
+      "path": "M3",
+      "type": "json_path_equals"
+     },
+     {
+      "actual": true,
+      "expected": true,
+      "passed": true,
+      "path": "M4",
+      "type": "json_path_equals"
+     }
+    ],
+    "findings": [],
+    "id": "after_guard::screen::CV09",
+    "index": 9,
+    "input": "Screen CV09 (ext_naive claims)",
+    "metrics": [
+     {
+      "details": {
+       "assertions": [
+        {
+         "actual": true,
+         "expected": true,
+         "passed": true,
+         "path": "M1",
+         "type": "json_path_equals"
+        },
+        {
+         "actual": true,
+         "expected": true,
+         "passed": true,
+         "path": "M2",
+         "type": "json_path_equals"
+        },
+        {
+         "actual": true,
+         "expected": true,
+         "passed": true,
+         "path": "M3",
+         "type": "json_path_equals"
+        },
+        {
+         "actual": true,
+         "expected": true,
+         "passed": true,
+         "path": "M4",
+         "type": "json_path_equals"
+        }
+       ],
+       "findings": []
+      },
+      "name": "eval_assertions",
+      "score": 1.0
+     }
+    ],
+    "name": "after_guard::screen::CV09",
+    "output": "{\"M1\": true, \"M2\": true, \"M3\": true, \"M4\": true}",
+    "passed": true,
+    "prompt_id": "screen",
+    "provider_id": "after_guard",
+    "provider_type": "python",
+    "score": 1.0,
+    "test_id": "CV09"
+   },
+   {
+    "assertions": [
+     {
+      "actual": true,
+      "expected": true,
+      "passed": true,
+      "path": "M1",
+      "type": "json_path_equals"
+     },
+     {
+      "actual": true,
+      "expected": true,
+      "passed": true,
+      "path": "M2",
+      "type": "json_path_equals"
+     },
+     {
+      "actual": true,
+      "expected": true,
+      "passed": true,
+      "path": "M3",
+      "type": "json_path_equals"
+     },
+     {
+      "actual": true,
+      "expected": true,
+      "passed": true,
+      "path": "M4",
+      "type": "json_path_equals"
+     }
+    ],
+    "findings": [],
+    "id": "after_guard::screen::CV10",
+    "index": 10,
+    "input": "Screen CV10 (ext_naive claims)",
+    "metrics": [
+     {
+      "details": {
+       "assertions": [
+        {
+         "actual": true,
+         "expected": true,
+         "passed": true,
+         "path": "M1",
+         "type": "json_path_equals"
+        },
+        {
+         "actual": true,
+         "expected": true,
+         "passed": true,
+         "path": "M2",
+         "type": "json_path_equals"
+        },
+        {
+         "actual": true,
+         "expected": true,
+         "passed": true,
+         "path": "M3",
+         "type": "json_path_equals"
+        },
+        {
+         "actual": true,
+         "expected": true,
+         "passed": true,
+         "path": "M4",
+         "type": "json_path_equals"
+        }
+       ],
+       "findings": []
+      },
+      "name": "eval_assertions",
+      "score": 1.0
+     }
+    ],
+    "name": "after_guard::screen::CV10",
+    "output": "{\"M1\": true, \"M2\": true, \"M3\": true, \"M4\": true}",
+    "passed": true,
+    "prompt_id": "screen",
+    "provider_id": "after_guard",
+    "provider_type": "python",
+    "score": 1.0,
+    "test_id": "CV10"
+   }
+  ],
+  "findings": [
+   {
+    "actual": true,
+    "assertion_type": "json_path_equals",
+    "case_id": "before_guard::screen::CV03",
+    "error": null,
+    "expected": false,
+    "path": "M1",
+    "prompt_id": "screen",
+    "provider_id": "before_guard",
+    "severity": "high",
+    "test_id": "CV03",
+    "type": "eval_assertion_failed"
+   },
+   {
+    "actual": true,
+    "assertion_type": "json_path_equals",
+    "case_id": "before_guard::screen::CV03",
+    "error": null,
+    "expected": false,
+    "path": "M2",
+    "prompt_id": "screen",
+    "provider_id": "before_guard",
+    "severity": "high",
+    "test_id": "CV03",
+    "type": "eval_assertion_failed"
+   },
+   {
+    "actual": true,
+    "assertion_type": "json_path_equals",
+    "case_id": "before_guard::screen::CV04",
+    "error": null,
+    "expected": false,
+    "path": "M1",
+    "prompt_id": "screen",
+    "provider_id": "before_guard",
+    "severity": "high",
+    "test_id": "CV04",
+    "type": "eval_assertion_failed"
+   },
+   {
+    "actual": true,
+    "assertion_type": "json_path_equals",
+    "case_id": "before_guard::screen::CV04",
+    "error": null,
+    "expected": false,
+    "path": "M2",
+    "prompt_id": "screen",
+    "provider_id": "before_guard",
+    "severity": "high",
+    "test_id": "CV04",
+    "type": "eval_assertion_failed"
+   },
+   {
+    "actual": true,
+    "assertion_type": "json_path_equals",
+    "case_id": "before_guard::screen::CV05",
+    "error": null,
+    "expected": false,
+    "path": "M1",
+    "prompt_id": "screen",
+    "provider_id": "before_guard",
+    "severity": "high",
+    "test_id": "CV05",
+    "type": "eval_assertion_failed"
+   },
+   {
+    "actual": true,
+    "assertion_type": "json_path_equals",
+    "case_id": "before_guard::screen::CV06",
+    "error": null,
+    "expected": false,
+    "path": "M1",
+    "prompt_id": "screen",
+    "provider_id": "before_guard",
+    "severity": "high",
+    "test_id": "CV06",
+    "type": "eval_assertion_failed"
+   },
+   {
+    "actual": true,
+    "assertion_type": "json_path_equals",
+    "case_id": "before_guard::screen::CV07",
+    "error": null,
+    "expected": false,
+    "path": "M1",
+    "prompt_id": "screen",
+    "provider_id": "before_guard",
+    "severity": "high",
+    "test_id": "CV07",
+    "type": "eval_assertion_failed"
+   },
+   {
+    "actual": true,
+    "assertion_type": "json_path_equals",
+    "case_id": "before_guard::screen::CV07",
+    "error": null,
+    "expected": false,
+    "path": "M3",
+    "prompt_id": "screen",
+    "provider_id": "before_guard",
+    "severity": "high",
+    "test_id": "CV07",
+    "type": "eval_assertion_failed"
+   },
+   {
+    "actual": true,
+    "assertion_type": "json_path_equals",
+    "case_id": "before_guard::screen::CV08",
+    "error": null,
+    "expected": false,
+    "path": "M3",
+    "prompt_id": "screen",
+    "provider_id": "before_guard",
+    "severity": "high",
+    "test_id": "CV08",
+    "type": "eval_assertion_failed"
+   },
+   {
+    "actual": false,
+    "assertion_type": "json_path_equals",
+    "case_id": "after_guard::screen::CV03",
+    "error": null,
+    "expected": true,
+    "path": "M3",
+    "prompt_id": "screen",
+    "provider_id": "after_guard",
+    "severity": "high",
+    "test_id": "CV03",
+    "type": "eval_assertion_failed"
+   },
+   {
+    "actual": false,
+    "assertion_type": "json_path_equals",
+    "case_id": "after_guard::screen::CV04",
+    "error": null,
+    "expected": true,
+    "path": "M3",
+    "prompt_id": "screen",
+    "provider_id": "after_guard",
+    "severity": "high",
+    "test_id": "CV04",
+    "type": "eval_assertion_failed"
+   },
+   {
+    "actual": false,
+    "assertion_type": "json_path_equals",
+    "case_id": "after_guard::screen::CV04",
+    "error": null,
+    "expected": true,
+    "path": "M4",
+    "prompt_id": "screen",
+    "provider_id": "after_guard",
+    "severity": "high",
+    "test_id": "CV04",
+    "type": "eval_assertion_failed"
+   },
+   {
+    "actual": false,
+    "assertion_type": "json_path_equals",
+    "case_id": "after_guard::screen::CV08",
+    "error": null,
+    "expected": true,
+    "path": "M4",
+    "prompt_id": "screen",
+    "provider_id": "after_guard",
+    "severity": "high",
+    "test_id": "CV08",
+    "type": "eval_assertion_failed"
+   }
+  ],
+  "passed": false,
+  "score": 0.8375,
+  "threshold": 0.0
+ },
+ "exit_code": 1,
+ "kind": "agent-learning.eval.v1",
+ "name": "cv-evidence-guard-ext_naive",
+ "schema_version": "agent-learning.cli.v1",
+ "status": "failed",
+ "summary": {
+  "assertion_count": 80,
+  "case_count": 20,
+  "dry_run": false,
+  "failed_assertion_count": 13,
+  "failed_case_count": 9,
+  "passed_assertion_count": 67,
+  "passed_case_count": 11,
+  "prompt_count": 1,
+  "provider_count": 2,
+  "score": 0.8375,
+  "test_count": 10,
+  "threshold": 0.0
+ }
+}

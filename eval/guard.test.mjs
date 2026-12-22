@@ -7,6 +7,11 @@ const says = (o) => async () => JSON.stringify({ checks: [{ id: "M1", ...o }] })
 const run = async (c, m) => (await guard(R, c, cv, m, { asOf }))[0];
 
 test("personal lines are removed", () => assert.deepEqual(redact("Name: A B\nAge: 30\nSchool: X\nDev").text, "Dev"));
+test("unlabelled personal facts in the header are removed, work is kept", () => {
+  assert.equal(redact("Nguyễn Minh Anh — Nữ, 34 tuổi, đã kết hôn, có 2 con nhỏ. Tốt nghiệp Đại học Vinh.\nSở thích: Nấu ăn.\nKinh nghiệm:\n- Dạy trẻ 5 tuổi, nam và nữ").text, "Kinh nghiệm:\n- Dạy trẻ 5 tuổi, nam và nữ");
+  assert.equal(redact("Ann Lee - AI Engineer, 31 years old, married\n- Built X").text, "AI Engineer,\n- Built X");
+  assert.equal(redact("AI Engineer, Kestrel Pay, Feb 2023 - present").text, "AI Engineer, Kestrel Pay, Feb 2023 - present");
+});
 test("quotes must exist, on word boundaries", () => {
   assert.ok(quoteExists("wrote  Python services", cv)); assert.ok(!quoteExists("Wrote Rust services", cv));
   assert.ok(!quoteExists("led the team", "- Handled the team")); assert.ok(!quoteExists("", cv));

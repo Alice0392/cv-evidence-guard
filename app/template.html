@@ -147,8 +147,8 @@ setMode(false);
 const cells = (tag, list) => el("tr", {}, ...list.map((t) => el(tag, { textContent: t })));
 const rows = Object.values(D.summary.sets).map((r) => cells("td", [r.title, `${r.false_met_before}/${r.not_proven_in_key}`, `${r.false_met_after}/${r.not_proven_in_key}`, r.correct_met_before ? `${r.correct_met_blocked}/${r.correct_met_before}` : "n/a"]));
 $("scores").append(
-  el("p", { className: "small soft", textContent: `10 fictional CVs, answer key written first. Scored with Future AGI Agent Learning Kit ${D.summary.agent_learning_kit}, run locally on recorded answers.` }),
+  el("p", { className: "small soft", textContent: `20 fictional CVs: 10 of our own, and 10 in Vietnamese written by another AI (Gemini) with its own answer key. Scored with Future AGI Agent Learning Kit ${D.summary.agent_learning_kit}, run locally on recorded answers.` }),
   el("table", {}, el("thead", {}, cells("th", ["Claims", "Wrong \u201cmet\u201d before", "After", "Right \u201cmet\u201d blocked"])), el("tbody", {}, ...rows)),
-  el("p", { className: "small", style: "margin-top:10px", textContent: "The recorded model made no wrong \u201cmet\u201d claims by itself on these CVs. The guard's effect shows only on the planted claims." }));
+  el("p", { className: "small", style: "margin-top:10px", textContent: "The recorded model made no wrong \u201cmet\u201d claims by itself. The guard's benefit shows on the planted and naive claims. On the external CVs the guard is stricter than the answer key and holds back 3 to 4 claims the key accepts." }));
 </script>
 </body></html>

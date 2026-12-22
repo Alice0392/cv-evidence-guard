@@ -23,17 +23,21 @@ if (pendingDir) {
   const inner = model; const seen = new Set();
   model = async (p, stage) => { try { return await inner(p); } catch (e) { const h = hash(p); if (!seen.has(h)) { seen.add(h); writeFileSync(join(pendingDir, `${stage}_${h}.txt`), p); } throw e; } };
 }
+// External set written by another AI: requirements and claims come from its own files.
+const X = json("data/external/jd.json"), xCvs = Object.fromEntries(json("data/external/cvs.json").map((c) => [c.cv_id, c.text]));
+const xReqs = X.must_have.map((r) => ({ id: r.id, type: "must", text: r.description, skill: "", min_years: null })), xBase = json("data/external/baseline_outputs.json").outputs;
 const asOf = live ? new Date().toISOString().slice(0, 10) : gold.as_of;
-const sets = arg("--set") ? [arg("--set")] : ["model", "stress", "invented"];
-const ids = arg("--cv") ? [arg("--cv")] : Object.keys(gold.cvs);
+const sets = arg("--set") ? [arg("--set")] : ["model", "stress", "invented", "ext_model", "ext_naive"];
+const idsOf = (set) => arg("--cv") ? [arg("--cv")] : Object.keys(set.startsWith("ext_") ? xCvs : gold.cvs);
 const out = { mode: live ? `live: ${process.env.GEMINI_MODEL}` : "replay of recorded model answers", as_of: asOf, runs: [] };
 try {
-  const { requirements: reqs } = await readJD(jd, model);
-  for (const set of sets) for (const id of ids) {
+  const reqs = sets.every((x) => x.startsWith("ext_")) ? [] : (await readJD(jd, model)).requirements;
+  for (const set of sets) for (const id of idsOf(set)) {
+    const ext = set.startsWith("ext_");
     if (planted[set] && !planted[set][id]) continue;
-    const cv = readFileSync(join(root, `data/cvs/${id}.txt`), "utf8");
-    const R = planted[set] ? reqs.filter((r) => planted[set][id][r.id]) : reqs;
-    const claims = planted[set] ? R.map((r) => ({ id: r.id, verdict: "met", quotes: planted[set][id][r.id], reason: "planted claim" })) : null;
+    const cv = ext ? xCvs[id] : readFileSync(join(root, `data/cvs/${id}.txt`), "utf8");
+    const R = ext ? xReqs : planted[set] ? reqs.filter((r) => planted[set][id][r.id]) : reqs;
+    const claims = set === "ext_naive" ? R.map((r) => ({ id: r.id, verdict: xBase[id][r.id].verdict, quotes: [xBase[id][r.id].quote], reason: xBase[id][r.id].note || "" })) : planted[set] ? R.map((r) => ({ id: r.id, verdict: "met", quotes: planted[set][id][r.id], reason: "planted claim" })) : null;
     try {
       const s = await screen({ jd, cv, model, asOf, reqs: R, claims });
       const err = s.results.find((r) => r.check === "verifier"); if (err) throw new Error(err.why);

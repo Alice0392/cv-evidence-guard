@@ -21,11 +21,14 @@ import alk_provider  # noqa: E402
 from fi.alk import evals  # noqa: E402
 
 gold = json.loads((ROOT / "eval/gold.json").read_text())["cvs"]
+ext_gold = json.loads((ROOT / "data/external/ground_truth.json").read_text())["answers"]
 MUST = ["M1", "M2", "M3", "M4"]
 SETS = {
     "model": "Real model answers",
     "stress": "Over-eager AI: says met to everything, real quotes",
     "invented": "Invented quotes",
+    "ext_model": "External CVs, real model answers",
+    "ext_naive": "External CVs, naive claims written by Gemini",
 }
 out = ROOT / "results" / ("live" if LIVE else "replay")
 out.mkdir(parents=True, exist_ok=True)
@@ -34,14 +37,15 @@ summary = {"mode": "live " + os.environ.get("GEMINI_MODEL", "") if LIVE else "re
            "agent_learning_kit": version("agent-learning-kit"), "future_agi_platform_used": False, "sets": {}}
 lines = []
 for name, title in SETS.items():
-    planted = None if name == "model" else json.loads((ROOT / f"eval/{name}.json").read_text())["claims"]
-    keys = {cv: [m for m in MUST if planted is None or m in planted.get(cv, {})] for cv in gold}
+    key = ext_gold if name.startswith("ext_") else gold
+    planted = None if name not in ("stress", "invented") else json.loads((ROOT / f"eval/{name}.json").read_text())["claims"]
+    keys = {cv: [m for m in MUST if planted is None or m in planted.get(cv, {})] for cv in key}
     suite = evals.build_eval_suite_manifest(
         name=f"cv-evidence-guard-{name}",
         providers=[{"id": p, "type": "python", "target": f"alk_provider.py:{p}"} for p in ("before_guard", "after_guard")],
         prompts=[{"id": "screen", "template": "Screen {{cv}} ({{set}} claims)"}],
         tests=[{"id": cv, "vars": {"cv": cv, "set": name},
-                "assert": [{"type": "json_path_equals", "path": m, "value": gold[cv][m]} for m in ks]}
+                "assert": [{"type": "json_path_equals", "path": m, "value": key[cv][m]} for m in ks]}
                for cv, ks in keys.items() if ks],
         threshold=0.0,
     )
@@ -58,7 +62,7 @@ for name, title in SETS.items():
            "correct_met_before": 0, "correct_met_blocked": 0, "missed_by_ai": 0, "errors_after": []}
     for cv, ks in keys.items():
         for m in ks:
-            truth, b, a = gold[cv][m], got[("before_guard", cv)][m], got[("after_guard", cv)][m]
+            truth, b, a = key[cv][m], got[("before_guard", cv)][m], got[("after_guard", cv)][m]
             row["decisions"] += 1
             row["not_proven_in_key"] += not truth
             row["false_met_before"] += b and not truth
@@ -75,11 +79,13 @@ for name, title in SETS.items():
 
 twin = [[(r["id"], r["before"], r["after"]) for r in alk_provider._run(c, "model")["results"]] for c in ("C03", "C04")]
 summary["twins_same_after_redaction"] = twin[0] == twin[1]
+ext = [[(r["id"], r["before"], r["after"]) for r in alk_provider._run(c, "ext_naive")["results"]] for c in ("CV09", "CV10")]
+summary["external_twins_same"] = ext[0] == ext[1]
 md = f"""Mode: {summary['mode']}. Scored with agent-learning-kit {summary['agent_learning_kit']}, local run.
 
 | Claims | Must-have decisions | False "met" before guard | False "met" after guard | Correct "met" blocked by mistake | Missed by the AI itself |
 |---|---|---|---|---|---|
-""" + "\n".join(lines) + f"\n\nTwin CVs C03 and C04 get the same result: {summary['twins_same_after_redaction']}\n"
+""" + "\n".join(lines) + f"\n\nTwin CVs C03 and C04 get the same result: {summary['twins_same_after_redaction']}\nExternal twin CVs CV09 and CV10 get the same result: {summary['external_twins_same']}\n"
 (out / "summary.json").write_text(json.dumps(summary, indent=1))
 (out / "summary.md").write_text(md)
 print(md)

@@ -2,15 +2,32 @@
 // The model proposes. The guard decides which "met" verdicts may stand.
 
 export const PERSONAL_LABELS = ["name", "gender", "sex", "pronouns", "date of birth", "dob", "age", "photo", "address",
-  "marital status", "nationality", "religion", "school", "university", "college"];
+  "marital status", "nationality", "religion", "hobbies", "school", "university", "college",
+  "họ tên", "họ và tên", "giới tính", "ngày sinh", "tuổi", "địa chỉ", "tình trạng hôn nhân", "quốc tịch", "tôn giáo", "sở thích", "trường"];
+const JOB_WORD = /engineer|developer|analyst|manager|specialist|designer|lead|recruiter|kỹ sư|chuyên viên|trưởng/i;
+const PERSONAL_FACTS = [
+  ["age", /(^|\s)\d{1,2}\s*(tuổi|years? old)(\s|$)/i], ["gender", /^(nam|nữ|male|female|non-binary)$/i],
+  ["family", /(kết hôn|độc thân|ly hôn|con nhỏ|^married$|^single$|^divorced$|^\d+ (kids|children)$)/i],
+  ["school", /^(tốt nghiệp|graduated from)\s/i],
+];
 
-// Remove labelled personal lines before any model sees the CV.
+// Remove personal details before any model sees the CV: labelled lines anywhere, and unlabelled facts in the header.
 export function redact(cv) {
-  const removed = [];
-  const kept = cv.replace(/\r/g, "").split("\n").filter((line) => {
-    const label = (line.match(/^\s*([A-Za-z ]{2,20}):/) || [])[1];
-    if (label && PERSONAL_LABELS.includes(label.trim().toLowerCase())) { removed.push(label.trim()); return false; }
-    return true;
+  const removed = [], kept = [];
+  cv.replace(/\r/g, "").split("\n").forEach((line, i) => {
+    const label = (line.match(/^\s*([\p{L} ]{2,20}):/u) || [])[1];
+    if (label && PERSONAL_LABELS.includes(label.trim().toLowerCase())) { removed.push(label.trim()); return; }
+    if (i < 3 && !/^\s*[-*\u2022]/.test(line)) {
+      const before = removed.length;
+      const head = i === 0 && line.match(/^\s*((?:\p{Lu}[\p{L}'.-]*\s+){1,4}\p{Lu}[\p{L}'.-]*)\s+[\u2013\u2014|-]\s+(.*)$/u);
+      if (head && !JOB_WORD.test(head[1])) { removed.push("name"); line = head[2]; }
+      const parts = line.split(/(?<=[,;])\s+|(?<=\.)\s+(?=\p{Lu})/u).filter((part) => {
+        const fact = PERSONAL_FACTS.find(([, re]) => re.test(part.replace(/[.,;\s]+$/, "").trim()));
+        if (fact) removed.push(fact[0]); return !fact;
+      });
+      if (removed.length > before) { line = parts.join(" ").trim(); if (!line) return; }
+    }
+    kept.push(line);
   });
   return { text: kept.join("\n").replace(/\n{3,}/g, "\n\n").trim(), removed };
 }

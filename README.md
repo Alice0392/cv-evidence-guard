@@ -12,7 +12,7 @@ AI screeners match words. "Made an experimental chatbot in Python" can come back
 
 ## How it works
 
-1. **Remove personal details (code).** Labelled lines such as name, gender, date of birth, address, school and photo are removed before any model sees the CV.
+1. **Remove personal details (code).** Labelled lines such as name, gender, date of birth, address, school and photo, and the same facts written in the first lines of the CV, are removed before any model sees the CV.
 2. **Read the job description (model).** The agent splits it into must-have and nice-to-have requirements. Code drops any requirement whose words are not in the job description.
 3. **Screen the CV (model).** The agent says "met" or "not met" for each requirement and quotes the CV.
 4. **Guard every "met" (code and model):**
@@ -36,15 +36,27 @@ Open https://alice0392.github.io/cv-evidence-guard/ (or `index.html` from this r
 
 ## Test results
 
-The test set is one fictional job description and 10 fictional CVs, with 40 must-have decisions. The answer key was committed before any model output or guard code (see the first commits). In the key, 21 decisions are proven and 19 are not.
+All data is fictional. The numbers are must-have decisions.
 
-| Claims | False "met" before guard | False "met" after guard | Correct "met" blocked by mistake |
+**Our set:** one job description and 10 CVs, 40 decisions (21 proven, 19 not). The answer key was committed before any model output or guard code.
+
+**External set:** one job description and 10 Vietnamese CVs, 40 decisions (25 proven, 15 not). Gemini wrote it, with its own answer key and hand-written "naive AI" claims, in a separate project for the same owner. The guard's prompts were not changed for it. See `data/external/`.
+
+| Claims | False "met" before guard | False "met" after guard | Correct "met" blocked |
 |---|---|---|---|
-| Real answers from Claude Haiku 5.5 | 0/19 | 0/19 | 0/21 |
-| Planted: an AI that says "met" to everything, with real quotes | 19/19 | 0/19 | 0/21 |
-| Planted: invented quotes | 19/19 | 0/19 | none in this set |
+| Our set, real answers from Claude Haiku 5.5 | 0/19 | 0/19 | 0/21 |
+| Our set, planted: "met" to everything, real quotes | 19/19 | 0/19 | 0/21 |
+| Our set, planted: invented quotes | 19/19 | 0/19 | none in this set |
+| External set, real answers from Claude Haiku 5.5 | 0/15 | 0/15 | 3/24 |
+| External set, naive claims written by Gemini | 9/15 | 0/15 | 4/25 |
 
-**Read this honestly:** the recorded model made no false "met" claims by itself on these CVs. The guard's benefit shows only on the planted claims. The two CVs with the same skills and different personal details get the same result, because after step 1 their text is identical.
+**Read this honestly**
+
+- The recorded model made no false "met" claims by itself. The guard's benefit shows only on the planted and naive claims.
+- On the external set the guard missed our goal of blocking no correct claims. The four cases are CV03 M3 and CV04 M3 (Python with an LLM API, but only in student projects), CV04 M4 (explaining sales reports, not shipping features) and CV08 M4 (onboarding work with engineers and customers). The key accepts them; the guard asks a question instead. We left the prompts alone rather than tune them to this set.
+- In each set, the two CVs with the same skills and different personal details get the same result, because their text is identical after step 1.
+
+**What the external set made us fix:** its CVs put name, age, marital status and school in one unlabelled sentence, and our first version left them in. The header check in `redact()` and a test now cover this.
 
 ### Reproduce
 
@@ -54,7 +66,7 @@ Needs Node 22 or later and Python 3.10 or later.
 python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 python eval/run_eval.py            # replay, no key and no network
-node --test eval/guard.test.mjs    # 11 tests of the guard
+node --test eval/guard.test.mjs    # 12 tests of the guard
 node app/build.mjs                 # rebuild index.html
 ```
 
@@ -74,16 +86,16 @@ This is a local run. No Future AGI account, hosted trace or hosted eval has been
 
 ## Limits
 
-- 10 short, fictional, English CVs written for this project. This is not evidence of accuracy on real CVs.
-- The recorded model answers came from a sub-agent of a Claude session that read several prompts in one sitting, not from one API call per prompt.
+- 20 short, fictional CVs, 10 in English and 10 in Vietnamese. This is not evidence of accuracy on real CVs.
+- The recorded model answers came from a sub-agent of a Claude session that read several prompts in one sitting, not from one API call per prompt. It may have seen other context from that session.
 - Live mode has been tested only against a stub server, not yet against Gemini.
-- Personal details are removed only when they sit on a labelled line. A name inside a sentence stays.
+- Personal details are removed only on labelled lines and in the first three lines. A name deeper in the text stays.
 - The meaning check is a model and can be wrong.
 - The phone screenshot is a 430 x 932 browser viewport, not a real iPhone.
 
 ## How this was made
 
-The product idea, scope and acceptance rules are Ngoc's. The code, fictional data, tests and this text were written with Claude, an AI assistant.
+The product idea, scope and acceptance rules are Ngoc's. The code, our fictional data, tests and this text were written with Claude, an AI assistant. The external test set was written with Gemini.
 
 ## Files
 
@@ -92,6 +104,7 @@ The product idea, scope and acceptance rules are Ngoc's. The code, fictional dat
 | `app/engine.js` | Agent, prompts and guard, shared by the page and the tests |
 | `app/template.html`, `app/build.mjs` | Page source and build |
 | `data/`, `eval/gold.json` | Fictional job description, CVs and answer key |
+| `data/external/` | External test set written by Gemini, unchanged |
 | `eval/stress.json`, `eval/invented.json` | Planted wrong claims |
 | `recordings/recordings.json` | Every recorded prompt and answer |
 | `demo/` | Draft video and script |
