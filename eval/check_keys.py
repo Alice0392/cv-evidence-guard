@@ -31,9 +31,10 @@ def status(api, secret):
     req = urllib.request.Request(URL, data=b"", method="POST", headers={
         "Content-Type": "application/x-protobuf", "X-Api-Key": api, "X-Secret-Key": secret})
     try:
-        return urllib.request.urlopen(req, timeout=30).status
+        return urllib.request.urlopen(req, timeout=30).status, ""
     except urllib.error.HTTPError as e:
-        return e.code
+        reason = e.read(300).decode("utf-8", "replace").strip()
+        return e.code, "" if api in reason or secret in reason else reason
 
 
 def main():
@@ -48,10 +49,10 @@ def main():
         print("Both secrets hold the same value.")
     if bad:
         return "Fix the secrets above."
-    code = status(api, secret)
-    print(f"Future AGI answered {code}.")
+    code, reason = status(api, secret)
+    print(f"Future AGI answered {code}. {reason}")
     if code in (401, 403):
-        if status(secret, api) not in (401, 403):
+        if status(secret, api)[0] not in (401, 403):
             return "The two keys are swapped."
         return "Future AGI does not accept this pair of keys."
     return 0
