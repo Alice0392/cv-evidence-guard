@@ -8,11 +8,26 @@ import json
 import sys
 
 from fi_instrumentation import register
+from fi_instrumentation.otel import HTTPSpanExporter
 from fi_instrumentation.fi_types import ProjectType
 from opentelemetry import trace
+from opentelemetry.sdk.trace.export import SpanExportResult
 from opentelemetry.trace import Status, StatusCode
 
 NAMES = {"jd": "Read the job description", "assess": "Screen the CV", "verify": "Check the evidence"}
+
+
+def watch(exporter, refused):
+    """The SDK only logs a refused batch, so note it here and let the run fail."""
+    send = exporter.export
+
+    def export(spans):
+        result = send(spans)
+        if result is not SpanExportResult.SUCCESS:
+            refused.append(len(spans))
+        return result
+
+    exporter.export = export
 
 
 def main(path, exporter=None):
@@ -22,6 +37,9 @@ def main(path, exporter=None):
     def ns(ms):
         return int(ms) * 1_000_000
 
+    refused = []
+    exporter = exporter or HTTPSpanExporter()
+    watch(exporter, refused)
     provider = register(project_name="cv-evidence-guard", project_type=ProjectType.OBSERVE, verbose=False, batch=True, span_exporter=exporter)
     tracer = provider.get_tracer("cv-evidence-guard")
 
@@ -67,8 +85,11 @@ def main(path, exporter=None):
         root.end(max(root_end, ns(run["end"] + 1)))
     ok = provider.force_flush(60_000)
     provider.shutdown()
+    if refused or not ok:
+        print(f"Not delivered: {sum(refused)} steps refused.")
+        return False
     print(f"Sent {len(data['runs'])} traces for {data['model']}. Runs with an error: {failed or 'none'}.")
-    return ok
+    return True
 
 
 if __name__ == "__main__":
