@@ -112,7 +112,9 @@ Results go to `results/replay/` or `results/live/`.
 
 `eval/run_eval.py` builds eval suites with Future AGI's open-source [Agent Learning Kit](https://github.com/future-agi/agent-learning-kit) 0.3.9. The kit runs the real agent and guard for every CV and checks each decision against the answer key. Its raw result files are `results/replay/future_agi_*.json`.
 
-This is a local run. No Future AGI account, hosted trace or hosted eval has been used yet. The "Steps of this run" list in the app is this project's own trace, not a Future AGI trace.
+This part is a local run and needs no key.
+
+For hosted traces, `eval/trace_run.mjs` runs the agent live and `eval/send_traces.py` sends one trace per CV to Future AGI with `fi-instrumentation-otel`. The workflow `.github/workflows/live-trace.yml` does both. It is started by hand and reads its keys from repository secrets. The "Steps of this run" list in the app is this project's own trace, not a Future AGI trace.
 
 ## Limits
 

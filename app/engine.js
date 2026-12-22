@@ -260,7 +260,7 @@ export async function screen({ jd, cv, model, asOf, tellDate = false, reqs = nul
   const trace = [];
   const step = async (name, kind, fn, sum) => {
     onStep(name); const t = Date.now(); const v = await fn();
-    trace.push({ step: name, kind, ms: Date.now() - t, output: sum(v) }); return v;
+    trace.push({ step: name, kind, start: t, ms: Date.now() - t, output: sum(v) }); return v;
   };
   const red = await step("Remove personal details", "code", async () => redact(cv), (v) => ({ removed: v.removed }));
   const R = reqs || (await step("Read the job description", "model", () => readJD(jd, model), (v) => ({ requirements: v.requirements.length, dropped: v.dropped.length }))).requirements;

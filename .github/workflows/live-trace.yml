@@ -1,0 +1,33 @@
+# Started by hand only. Runs the agent live on the fictional CVs and sends one trace per CV to Future AGI.
+name: Live run with Future AGI traces
+on:
+  workflow_dispatch:
+    inputs:
+      model:
+        description: Gemini model
+        default: gemini-3.1-flash-lite
+permissions:
+  contents: read
+jobs:
+  trace:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -r requirements-trace.txt
+      - name: Run the agent live
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ inputs.model }}
+        run: node eval/trace_run.mjs --live > run.json
+      - name: Send the traces
+        env:
+          FI_API_KEY: ${{ secrets.FI_API_KEY }}
+          FI_SECRET_KEY: ${{ secrets.FI_SECRET_KEY }}
+        run: python eval/send_traces.py run.json
+      - uses: actions/upload-artifact@v4
+        with: { name: live-run, path: run.json }

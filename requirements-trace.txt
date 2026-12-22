@@ -1,0 +1,1 @@
+fi-instrumentation-otel==1.5.2
