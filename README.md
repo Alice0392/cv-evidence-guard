@@ -29,7 +29,7 @@ The model proposes and never has the last word. A "met" stands only if its quote
 
 ## Try it
 
-Open `index.html` in a browser and tap **Try sample data**. No install and no key are needed.
+Open https://alice0392.github.io/cv-evidence-guard/ (or `index.html` from this repo) and tap **Try sample data**. No install and no key are needed.
 
 - **Replay mode** uses model answers recorded on 22 December 2026 from Claude Haiku 5.5. The guard's code checks run on your device. This is not live AI, and the page says so.
 - **Live mode** calls Gemini with your own key. Open "Run it live with your own Gemini key". The key stays in the page's memory. If a live run fails, the page shows the error and never swaps in recorded answers.
