@@ -41,6 +41,7 @@ summary::before{content:"+";width:22px;font-weight:700}details[open]>summary::be
 .err{background:var(--stopbg);color:var(--stop);border-radius:10px;padding:12px;margin:14px 0}
 table{width:100%;border-collapse:collapse;font-size:14px}th,td{text-align:left;vertical-align:top;padding:8px 6px 8px 0;border-bottom:1px solid var(--line)}td:nth-child(n+2){white-space:nowrap;font-variant-numeric:tabular-nums}
 ol{padding-left:20px;margin:0;font-size:15px}
+a{color:var(--blue)}
 [hidden]{display:none!important}
 </style>
 </head>
@@ -68,6 +69,9 @@ ol{padding-left:20px;margin:0;font-size:15px}
     <label for="jd">Job description</label><textarea id="jd"></textarea>
     <label for="cv">CV text</label><textarea id="cv"></textarea>
     <p style="margin-top:14px"><button class="main" id="run">Screen this CV live</button></p>
+    <p><button id="runAll" style="width:100%">Run all 10 sample CVs live</button></p>
+    <p class="small soft">The full run makes about 19 requests and takes 3 to 6 minutes. Keep this page open.</p>
+    <p class="small" id="live" role="status"></p>
   </div>
 </details>
 <details><summary>Test results</summary><div id="scores"></div></details>
@@ -136,12 +140,48 @@ $("load").onclick = async () => {
   } catch (e) { fail("Could not load models: " + e.message); $("out").scrollIntoView(); }
   $("load").disabled = false;
 };
+const today = () => new Date().toISOString().slice(0, 10), busyUI = (on) => { for (const id of ["run", "runAll", "load", "try"]) $(id).disabled = on; };
+const say = (t) => { $("live").textContent = t; };
+const liveModel = (name) => geminiModel($("key").value.trim(), name, undefined, { onWait: (s, n) => say(`Gemini is busy. Trying again in ${s} seconds (retry ${n}).`) });
+const failedMode = (name) => { setMode(true, name); $("mode").lastChild.textContent = "The last live run did not finish."; };
 $("run").onclick = async () => {
-  const name = $("model").value; $("run").disabled = true; setMode(true, name);
-  try { show(await screen({ jd: $("jd").value, cv: $("cv").value, model: geminiModel($("key").value.trim(), name), asOf: new Date().toISOString().slice(0, 10),
-    onStep: (s) => { $("run").textContent = s + "\u2026"; } })); }
-  catch (e) { fail("Live run failed: " + e.message.replace(/\.?$/, ".") + " Nothing was replaced with recorded answers."); }
-  $("run").disabled = false; $("run").textContent = "Screen this CV live"; $("mode").scrollIntoView({ behavior: "smooth" });
+  const name = $("model").value; busyUI(true); setMode(true, name);
+  try { show(await screen({ jd: $("jd").value, cv: $("cv").value, model: liveModel(name), asOf: today(), onStep: (s) => say(s + "\u2026") })); }
+  catch (e) { fail("Live run failed: " + e.message.replace(/\.?$/, ".") + " Nothing was replaced with recorded answers."); failedMode(name); }
+  busyUI(false); say(""); $("mode").scrollIntoView({ behavior: "smooth" });
+};
+$("runAll").onclick = async () => {
+  const name = $("model").value, inner = liveModel(name), calls = {}, runs = {}, asOf = today(); let last = 0;
+  // Identical prompts (the twin CVs) are sent once. Requests are spaced out for the free tier.
+  const model = async (p, stage) => {
+    if (calls[hash(p)]) return calls[hash(p)].response;
+    const w = last + D.gap - Date.now(); if (w > 0) await new Promise((r) => setTimeout(r, w)); last = Date.now();
+    const response = await inner(p); calls[hash(p)] = { stage, prompt: p, response }; return response;
+  };
+  busyUI(true); setMode(true, name); let error = null; const ids = Object.keys(D.cvs);
+  try {
+    say("Reading the job description\u2026"); const { requirements: reqs } = await readJD(D.jd, model);
+    for (const [i, id] of ids.entries()) {
+      say(`CV ${i + 1} of ${ids.length}\u2026`); const s = await screen({ jd: D.jd, cv: D.cvs[id], model, asOf, reqs });
+      const bad = s.results.find((r) => r.check === "verifier"); if (bad) throw new Error(bad.why);
+      runs[id] = s.results;
+    }
+  } catch (e) { error = e.message; }
+  const t = { decisions: 0, not_proven_in_key: 0, false_met_before: 0, false_met_after: 0, correct_met_before: 0, correct_met_blocked: 0, missed_by_ai: 0 };
+  for (const [id, rs] of Object.entries(runs)) for (const [m, truth] of Object.entries(D.gold[id])) {
+    const r = rs.find((x) => x.id === m), b = r?.before === "met", a = r?.after === "proven";
+    t.decisions++; t.not_proven_in_key += !truth; t.false_met_before += b && !truth; t.false_met_after += a && !truth;
+    t.correct_met_before += b && truth; t.correct_met_blocked += b && truth && !a; t.missed_by_ai += truth && !b;
+  }
+  const file = { mode: "live", model: name, finished: !error, error, started_on: asOf, saved_at: new Date().toISOString(), cvs_done: Object.keys(runs).length, totals: t, runs, calls };
+  const url = URL.createObjectURL(new Blob([JSON.stringify(file, null, 1)], { type: "application/json" }));
+  $("out").replaceChildren(el("p", { className: "sum", textContent: error ? `Stopped after ${file.cvs_done} of ${ids.length} CVs.` : "Live run finished: 10 CVs." }),
+    ...(error ? [el("div", { className: "err", textContent: error })] : []),
+    el("table", {}, el("tbody", {}, ...[["Model", name], ["Wrong \u201cmet\u201d before guard", `${t.false_met_before}/${t.not_proven_in_key}`], ["Wrong \u201cmet\u201d after guard", `${t.false_met_after}/${t.not_proven_in_key}`], ["Right \u201cmet\u201d blocked", `${t.correct_met_blocked}/${t.correct_met_before}`], ["Missed by the AI itself", String(t.missed_by_ai)]].map((r) => el("tr", {}, ...r.map((x) => el("td", { textContent: x })))))),
+    el("p", { style: "margin-top:14px" }, el("a", { href: url, download: "live_run.json", textContent: "Download live_run.json" })),
+    el("p", { className: "small soft", textContent: "The file holds every prompt and answer from this run. It does not hold your key." }));
+  if (error) failedMode(name); else $("mode").lastChild.textContent = "This run is finished.";
+  busyUI(false); say(""); $("mode").scrollIntoView({ behavior: "smooth" });
 };
 setMode(false);
 const cells = (tag, list) => el("tr", {}, ...list.map((t) => el(tag, { textContent: t })));

@@ -217,17 +217,28 @@ export function replayModel(recordings) {
 }
 
 const API = "https://generativelanguage.googleapis.com/v1beta";
-export function geminiModel(key, name, fetchFn = fetch) {
+const BUSY = [500, 502, 503, 504];
+// Busy errors are retried on the same model. The model is never switched without the user choosing it.
+export function geminiModel(key, name, fetchFn = fetch, { waits = [4000, 10000, 20000, 30000], onWait = () => {}, sleep = (ms) => new Promise((r) => setTimeout(r, ms)) } = {}) {
   return async (prompt) => {
-    const res = await fetchFn(`${API}/models/${encodeURIComponent(name)}:generateContent`, {
-      method: "POST", headers: { "content-type": "application/json", "x-goog-api-key": key },
-      body: JSON.stringify({ contents: [{ role: "user", parts: [{ text: prompt }] }], generationConfig: { temperature: 0, responseMimeType: "application/json" } }),
-    });
-    const body = await res.json().catch(() => ({}));
-    if (!res.ok) throw new Error(body?.error?.message || `Gemini returned HTTP ${res.status}`);
-    const text = (body.candidates?.[0]?.content?.parts || []).filter((p) => !p.thought).map((p) => p.text || "").join("");
-    if (!text) throw new Error("Gemini returned an empty answer");
-    return text;
+    for (let attempt = 0; ; attempt++) {
+      const res = await fetchFn(`${API}/models/${encodeURIComponent(name)}:generateContent`, {
+        method: "POST", headers: { "content-type": "application/json", "x-goog-api-key": key },
+        body: JSON.stringify({ contents: [{ role: "user", parts: [{ text: prompt }] }], generationConfig: { temperature: 0, responseMimeType: "application/json" } }),
+      });
+      const body = await res.json().catch(() => ({}));
+      if (!res.ok) {
+        // 429 is retried only when Google names a short wait. A used-up daily quota is not retried.
+        const asked = res.status === 429 && parseFloat(((body?.error?.details || []).find((d) => d.retryDelay) || {}).retryDelay) * 1000;
+        const daily = /per ?day/i.test(JSON.stringify(body?.error?.details || ""));
+        const wait = BUSY.includes(res.status) ? waits[attempt] : asked && asked <= 65000 && !daily && attempt < waits.length ? asked + 1000 : undefined;
+        if (wait !== undefined) { onWait(Math.round(wait / 1000), attempt + 1); await sleep(wait); continue; }
+        throw new Error((body?.error?.message || `Gemini returned HTTP ${res.status}`) + (BUSY.includes(res.status) ? ` Tried ${attempt + 1} times. Choose another model and run again.` : ""));
+      }
+      const text = (body.candidates?.[0]?.content?.parts || []).filter((p) => !p.thought).map((p) => p.text || "").join("");
+      if (!text) throw new Error("Gemini returned an empty answer");
+      return text;
+    }
   };
 }
 export async function geminiModels(key, fetchFn = fetch) {

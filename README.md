@@ -32,7 +32,7 @@ The model proposes and never has the last word. A "met" stands only if its quote
 Open https://alice0392.github.io/cv-evidence-guard/ (or `index.html` from this repo) and tap **Try sample data**. No install and no key are needed.
 
 - **Replay mode** uses model answers recorded on 22 December 2026 from Claude Haiku 5.5. The guard's code checks run on your device. This is not live AI, and the page says so.
-- **Live mode** calls Gemini with your own key. Open "Run it live with your own Gemini key". The key stays in the page's memory. If a live run fails, the page shows the error and never swaps in recorded answers.
+- **Live mode** calls Gemini with your own key. Open "Run it live with your own Gemini key". The key stays in the page's memory. Busy errors are retried on the same model. "Run all 10 sample CVs live" scores the whole sample set and gives you a results file. If a live run fails, the page shows the error and never swaps in recorded answers.
 
 ## Test results
 
@@ -66,7 +66,7 @@ Needs Node 22 or later and Python 3.10 or later.
 python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 python eval/run_eval.py            # replay, no key and no network
-node --test eval/guard.test.mjs    # 12 tests of the guard
+node --test eval/guard.test.mjs    # 13 tests of the guard
 node app/build.mjs                 # rebuild index.html
 ```
 
@@ -88,7 +88,7 @@ This is a local run. No Future AGI account, hosted trace or hosted eval has been
 
 - 20 short, fictional CVs, 10 in English and 10 in Vietnamese. This is not evidence of accuracy on real CVs.
 - The recorded model answers came from a sub-agent of a Claude session that read several prompts in one sitting, not from one API call per prompt. It may have seen other context from that session.
-- Live mode has been tested only against a stub server, not yet against Gemini.
+- Live mode has been tested against a stub server. A first try with a real key reached Gemini, which was overloaded, so no live result exists yet.
 - Personal details are removed only on labelled lines and in the first three lines. A name deeper in the text stays.
 - The meaning check is a model and can be wrong.
 - The phone screenshot is a 430 x 932 browser viewport, not a real iPhone.

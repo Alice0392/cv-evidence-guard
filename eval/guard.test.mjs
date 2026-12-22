@@ -45,3 +45,14 @@ test("live path: request shape and full run against a stub server", async () => 
   assert.equal(s.results[0].after, "proven"); assert.equal(sent.length, 3);
   assert.ok(sent.every((x) => !x.url.includes("key=") && !x.body.includes("Zed")));
 });
+test("busy errors are retried on the same model, then reported", async () => {
+  let n = 0; const urls = new Set(), sleep = async () => {};
+  const busy = { ok: false, status: 503, json: async () => ({ error: { message: "High demand." } }) };
+  const good = { ok: true, json: async () => ({ candidates: [{ content: { parts: [{ text: "{}" }] } }] }) };
+  assert.equal(await geminiModel("k", "m", async (u) => { urls.add(u); return ++n < 3 ? busy : good; }, { sleep })("p"), "{}");
+  assert.equal(n, 3); assert.equal(urls.size, 1);
+  n = 0; await assert.rejects(geminiModel("k", "m", async () => { n++; return busy; }, { sleep })("p"), /Tried 5 times/); assert.equal(n, 5);
+  const quota = (details) => ({ ok: false, status: 429, json: async () => ({ error: { message: "Quota.", details } }) });
+  n = 0; await assert.rejects(geminiModel("k", "m", async () => { n++; return quota([{ quotaId: "RequestsPerDay" }, { retryDelay: "20s" }]); }, { sleep })("p"), /Quota/); assert.equal(n, 1);
+  n = 0; await geminiModel("k", "m", async () => ++n < 2 ? quota([{ retryDelay: "20s" }]) : good, { sleep })("p"); assert.equal(n, 2);
+});
