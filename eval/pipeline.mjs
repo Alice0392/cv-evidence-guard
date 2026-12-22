@@ -39,7 +39,7 @@ try {
     const R = ext ? xReqs : planted[set] ? reqs.filter((r) => planted[set][id][r.id]) : reqs;
     const claims = set === "ext_naive" ? R.map((r) => ({ id: r.id, verdict: xBase[id][r.id].verdict, quotes: [xBase[id][r.id].quote], reason: xBase[id][r.id].note || "" })) : planted[set] ? R.map((r) => ({ id: r.id, verdict: "met", quotes: planted[set][id][r.id], reason: "planted claim" })) : null;
     try {
-      const s = await screen({ jd, cv, model, asOf, reqs: R, claims });
+      const s = await screen({ jd, cv, model, asOf, tellDate: live, reqs: R, claims });
       const err = s.results.find((r) => r.check === "verifier"); if (err) throw new Error(err.why);
       out.runs.push({ set, cv: id, input_hash: hash(redact(cv).text), removed: s.removed, results: s.results, trace: s.trace });
     } catch (e) { out.runs.push({ set, cv: id, error: e.message }); }

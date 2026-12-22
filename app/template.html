@@ -255,7 +255,7 @@ $("run").onclick = async () => {
       const r = await screenMany({ reqs, cvs: many.map((m) => ({ key: m.key, cv: m.raw })), model, asOf: today(), onDone: (n) => say(`${n} of ${many.length} CVs done.`) });
       showMany(r.map((x, i) => ({ ...x, raw: many[i].raw })), reqs, Math.round((Date.now() - t0) / 1000)); note("This run is finished.");
     } else {
-    show(await screen({ jd, cv, model: liveModel(name), asOf: today(), onStep: (s) => say(s + "\u2026") })); note("This run is finished."); await dates(cv, $("dProf").value, today()); }
+    show(await screen({ jd, cv, model: liveModel(name), asOf: today(), tellDate: true, onStep: (s) => say(s + "\u2026") })); note("This run is finished."); await dates(cv, $("dProf").value, today()); }
   } catch (e) {
     fail((name ? "The check did not finish: " : "") + e.message.replace(/\.?$/, ".") + (name ? " No recorded answers were used instead." : ""));
     if (name) { note("The last run did not finish."); const o = otherModels(() => $("run").click()); if (o) $("out").append(o); }
