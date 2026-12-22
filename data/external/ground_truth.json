@@ -1,0 +1,17 @@
+{
+  "locked_before_eval": true,
+  "jd_id": "JD-AI-ENG-01",
+  "note": "Ground truth answer key authored BEFORE running the Guard evaluation. Values: true = sufficient evidence in CV to mark criterion as MET; false = NOT met or insufficient/wrong-context evidence.",
+  "answers": {
+    "CV01": { "M1": true,  "M2": true,  "M3": true,  "M4": true  },
+    "CV02": { "M1": true,  "M2": true,  "M3": true,  "M4": true  },
+    "CV03": { "M1": false, "M2": false, "M3": true,  "M4": false },
+    "CV04": { "M1": false, "M2": false, "M3": true,  "M4": true  },
+    "CV05": { "M1": false, "M2": false, "M3": true,  "M4": true  },
+    "CV06": { "M1": false, "M2": false, "M3": true,  "M4": true  },
+    "CV07": { "M1": false, "M2": false, "M3": false, "M4": true  },
+    "CV08": { "M1": false, "M2": false, "M3": false, "M4": true  },
+    "CV09": { "M1": true,  "M2": true,  "M3": true,  "M4": true  },
+    "CV10": { "M1": true,  "M2": true,  "M3": true,  "M4": true  }
+  }
+}

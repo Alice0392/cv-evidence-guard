@@ -1,0 +1,44 @@
+{
+  "jd_id": "JD-AI-ENG-01",
+  "title": "Applied AI Agent Engineer (Hiring Demo — Fictional)",
+  "company": "Northstar Talent Labs (Fictional)",
+  "summary": "Build reliable AI agents for internal workflows with strict production deployment and evaluation discipline.",
+  "must_have": [
+    {
+      "id": "M1",
+      "label": "Đã triển khai AI agent lên production",
+      "description": "Has deployed an AI agent or LLM workflow to production serving real users (not merely a prototype, class project, or local demo).",
+      "screening_question": "Anh/chị có thể mô tả một AI agent hoặc hệ thống LLM đã triển khai lên production cho người dùng thật không? (quy mô, hạ tầng, giám sát lỗi và cách rollback khi agent trả lời sai)"
+    },
+    {
+      "id": "M2",
+      "label": "Xây dựng cơ chế eval / guardrail chống hallucination",
+      "description": "Has designed or implemented automated evaluations, faithfulness checks, or guardrails to catch hallucinations or policy violations.",
+      "screening_question": "Anh/chị đã từng thiết lập bộ kiểm thử tự động (eval) hoặc guardrail nào để phát hiện AI bịa thông tin chưa? Tiêu chí đo lường cụ thể là gì?"
+    },
+    {
+      "id": "M3",
+      "label": "Thành thạo Python tích hợp API LLM",
+      "description": "Hands-on Python experience integrating LLM APIs (or agent frameworks) into backend services or pipelines.",
+      "screening_question": "Anh/chị đã dùng Python để gọi API LLM hoặc xây pipeline agent như thế nào? Có xử lý timeout, retry hay structured output không?"
+    },
+    {
+      "id": "M4",
+      "label": "Phối hợp với team sản phẩm / người dùng không chuyên kỹ thuật",
+      "description": "Collaborated with product managers, recruiters, operations, or non-technical stakeholders to ship or iterate features.",
+      "screening_question": "Anh/chị có thể chia sẻ một lần phối hợp với team sản phẩm hoặc bộ phận nghiệp vụ để chuyển yêu cầu thực tế thành tính năng AI không?"
+    }
+  ],
+  "nice_to_have": [
+    {
+      "id": "N1",
+      "label": "Kinh nghiệm tracing / observability cho agent",
+      "description": "Experience tracing multi-step LLM/agent runs (e.g., OpenTelemetry, trace logs, latency/cost dashboards)."
+    },
+    {
+      "id": "N2",
+      "label": "Tối ưu chi phí token hoặc độ trễ",
+      "description": "Evidence of reducing token cost or latency (caching, model routing, prompt compression)."
+    }
+  ]
+}

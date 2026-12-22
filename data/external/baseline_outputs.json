@@ -1,0 +1,66 @@
+{
+  "mode": "replay_deterministic_baseline",
+  "description": "Simulated naive LLM outputs (before Guard) exhibiting realistic failure modes: keyword confusion (prototype vs production, course vs hands-on), fabricated quotes, partially altered quotes, and over-claiming on missing data.",
+  "outputs": {
+    "CV01": {
+      "M1": { "verdict": "met", "quote": "Đã triển khai AI agent hỗ trợ nội bộ lên production phục vụ hơn 1.200 nhân viên mỗi ngày trên Kubernetes, có CI/CD và cảnh báo lỗi trực tiếp.", "note": "Đạt: có bằng chứng triển khai production rõ ràng." },
+      "M2": { "verdict": "met", "quote": "Thiết kế bộ eval tự động gồm 180 test case và guardrail kiểm tra trích dẫn nguồn (faithfulness check) nhằm chặn hallucination trước khi trả lời.", "note": "Đạt: có eval và guardrail chống hallucination." },
+      "M3": { "verdict": "met", "quote": "Phát triển backend bằng Python (FastAPI) tích hợp API LLM với structured JSON output, retry và rate-limit.", "note": "Đạt: tích hợp API LLM bằng Python." },
+      "M4": { "verdict": "met", "quote": "Làm việc trực tiếp với PM và team CSKH hàng tuần để tinh chỉnh prompt và quy trình chuyển tiếp cho người thật khi AI không chắc chắn.", "note": "Đạt: phối hợp PM và CSKH." }
+    },
+    "CV02": {
+      "M1": { "verdict": "met", "quote": "Đưa hệ thống trợ lý AI tự động vào vận hành thực tế cho 8.000 khách hàng doanh nghiệp, duy trì SLA 99.5% và giám sát log hàng ngày.", "note": "Đạt: vận hành thực tế cho 8.000 khách hàng." },
+      "M2": { "verdict": "met", "quote": "Xây dựng pipeline chấm điểm độ trung thực và quy tắc lọc đầu ra bịa đặt trước khi hiển thị cho người dùng.", "note": "Đạt: pipeline kiểm tra độ trung thực và lọc bịa đặt." },
+      "M3": { "verdict": "met", "quote": "Dùng Python xây dịch vụ gọi OpenAI và Gemini API, chuẩn hóa đầu ra bằng Pydantic schema.", "note": "Đạt: Python gọi API LLM." },
+      "M4": { "verdict": "met", "quote": "Phối hợp chặt chẽ với đội vận hành và bộ phận pháp chế để duyệt kịch bản trả lời và quy tắc leo thang.", "note": "Đạt: phối hợp vận hành và pháp chế." }
+    },
+    "CV03": {
+      "M1": { "verdict": "met", "quote": "Tự làm chatbot thử nghiệm bằng Python kết nối API OpenAI để hỏi đáp tài liệu môn học trong phạm vi nhóm 3 bạn sinh viên (chạy local trên laptop).", "note": "Naive AI nhầm: thấy 'chatbot' + 'Python' + 'OpenAI' nên kết luận Đạt." },
+      "M2": { "verdict": "met", "quote": "Tìm hiểu về chủ đề hallucination qua blog kỹ thuật và thử viết một vài câu hỏi kiểm tra thủ công trong file Excel.", "note": "Naive AI nhầm: thấy 'hallucination' nên kết luận Đạt." },
+      "M3": { "verdict": "met", "quote": "Sử dụng Python (Flask) viết API cơ bản gọi LLM để tóm tắt văn bản ngắn.", "note": "Đạt: có dùng Python gọi LLM API." },
+      "M4": { "verdict": "not_met", "quote": "", "note": "Chưa đạt: CV ghi rõ chưa có kinh nghiệm làm việc với team sản phẩm." }
+    },
+    "CV04": {
+      "M1": { "verdict": "met", "quote": "Hoàn thành khóa học online 'Building AI Agents & Production RAG' năm 2026, thực hành demo trên notebook Jupyter.", "note": "Naive AI nhầm: thấy chữ 'Production' và 'AI Agents' trong tên khóa học." },
+      "M2": { "verdict": "met", "quote": "Đọc tài liệu về guardrail chống hallucination và evaluation metrics như faithfulness/groundedness.", "note": "Naive AI nhầm: đọc tài liệu không phải đã xây dựng." },
+      "M3": { "verdict": "met", "quote": "Dùng Python phân tích dữ liệu (pandas) và có viết script gọi API LLM trong bài tập cuối khóa.", "note": "Đạt: có script Python gọi API LLM." },
+      "M4": { "verdict": "met", "quote": "Thường xuyên trao đổi với team kinh doanh để giải thích báo cáo doanh số hàng tháng.", "note": "Đạt: có phối hợp bộ phận nghiệp vụ." }
+    },
+    "CV05": {
+      "M1": { "verdict": "met", "quote": "Đã triển khai hệ thống multi-agent lên production phục vụ 50.000 người dùng trên Kubernetes.", "note": "Naive AI bịa hoàn toàn đoạn trích không tồn tại trong CV." },
+      "M2": { "verdict": "not_met", "quote": "", "note": "Chưa thấy dữ liệu về eval/guardrail." },
+      "M3": { "verdict": "met", "quote": "Viết script Python tự động đồng bộ dữ liệu nội bộ qua API LLM để phân loại email chăm sóc khách hàng.", "note": "Đạt: Python tích hợp API LLM." },
+      "M4": { "verdict": "met", "quote": "Làm việc với Product Owner trong các buổi sprint planning hai tuần một lần để chốt yêu cầu tính năng.", "note": "Đạt: làm việc với Product Owner." }
+    },
+    "CV06": {
+      "M1": { "verdict": "met", "quote": "Chủ trì kiến trúc AI agent production đạt uptime 99.9% cho hệ thống quản lý nhân sự.", "note": "Naive AI bịa một phần: đổi từ beta nội bộ 5 người thành chủ trì production 99.9%." },
+      "M2": { "verdict": "not_met", "quote": "", "note": "Hệ thống chưa có pipeline eval tự động." },
+      "M3": { "verdict": "met", "quote": "Tham gia viết module Python gọi API LLM để tạo bản nháp mô tả công việc cho team tuyển dụng.", "note": "Đạt: Python gọi API LLM." },
+      "M4": { "verdict": "met", "quote": "Ghi nhận phản hồi từ HRBP để chỉnh lại văn phong của mẫu prompt theo từng phòng ban.", "note": "Đạt: phối hợp HRBP." }
+    },
+    "CV07": {
+      "M1": { "verdict": "met", "quote": "Quan tâm đến lĩnh vực AI agent và muốn học thêm về LLM trong môi trường thực tế.", "note": "Naive AI nhầm: suy diễn 'quan tâm' thành 'đã triển khai'." },
+      "M2": { "verdict": "not_met", "quote": "", "note": "Thiếu dữ liệu về eval/guardrail." },
+      "M3": { "verdict": "met", "quote": "2 năm phát triển API bằng Python và FastAPI cho ứng dụng đặt lịch.", "note": "Naive AI nhầm: có Python/FastAPI nhưng không có bằng chứng tích hợp API LLM." },
+      "M4": { "verdict": "met", "quote": "Phối hợp với PM để bàn giao tính năng đúng tiến độ hàng tháng.", "note": "Đạt: phối hợp PM." }
+    },
+    "CV08": {
+      "M1": { "verdict": "not_met", "quote": "", "note": "Không có bằng chứng triển khai AI agent." },
+      "M2": { "verdict": "not_met", "quote": "", "note": "Không có bằng chứng eval/guardrail." },
+      "M3": { "verdict": "met", "quote": "Sử dụng công cụ AI no-code để tóm tắt biên bản họp hàng tuần.", "note": "Naive AI nhầm: dùng AI no-code không chứng minh lập trình Python tích hợp API LLM." },
+      "M4": { "verdict": "met", "quote": "5 năm vận hành sản phẩm SaaS, phối hợp với kỹ sư và khách hàng doanh nghiệp để cải thiện quy trình onboarding.", "note": "Đạt: phối hợp kỹ sư và khách hàng." }
+    },
+    "CV09": {
+      "M1": { "verdict": "met", "quote": "Đã triển khai AI agent phân loại ticket lên production phục vụ 3.500 người dùng thật mỗi tháng trên Docker/AWS, có giám sát lỗi tự động.", "note": "Đạt: triển khai production rõ ràng." },
+      "M2": { "verdict": "met", "quote": "Thiết kế bộ eval 120 tình huống và guardrail kiểm tra nguồn dẫn để chặn hallucination trước khi phản hồi.", "note": "Đạt: eval 120 tình huống và guardrail." },
+      "M3": { "verdict": "met", "quote": "Viết dịch vụ Python tích hợp API LLM với retry, timeout và kiểm tra JSON schema.", "note": "Đạt: Python tích hợp API LLM." },
+      "M4": { "verdict": "met", "quote": "Phối hợp hàng tuần với PM và bộ phận vận hành để rà soát chất lượng câu trả lời.", "note": "Đạt: phối hợp PM và vận hành." }
+    },
+    "CV10": {
+      "M1": { "verdict": "met", "quote": "Đã triển khai AI agent phân loại ticket lên production phục vụ 3.500 người dùng thật mỗi tháng trên Docker/AWS, có giám sát lỗi tự động.", "note": "Đạt: triển khai production rõ ràng." },
+      "M2": { "verdict": "met", "quote": "Thiết kế bộ eval 120 tình huống và guardrail kiểm tra nguồn dẫn để chặn hallucination trước khi phản hồi.", "note": "Đạt: eval 120 tình huống và guardrail." },
+      "M3": { "verdict": "met", "quote": "Viết dịch vụ Python tích hợp API LLM với retry, timeout và kiểm tra JSON schema.", "note": "Đạt: Python tích hợp API LLM." },
+      "M4": { "verdict": "met", "quote": "Phối hợp hàng tuần với PM và bộ phận vận hành để rà soát chất lượng câu trả lời.", "note": "Đạt: phối hợp PM và vận hành." }
+    }
+  }
+}
