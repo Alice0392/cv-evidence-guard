@@ -1,5 +1,5 @@
 import test from "node:test"; import assert from "node:assert/strict";
-import { blocks, redact, quoteExists, dateRanges, totalYears, guard, readJD, geminiModel, screen } from "../app/engine.js";
+import { parseJSON, screenMany, blocks, redact, quoteExists, dateRanges, totalYears, guard, readJD, geminiModel, screen } from "../app/engine.js";
 const asOf = "2026-12-22", R = [{ id: "M1", type: "must", text: "At least 3 years of Python.", skill: "Python", min_years: 3 }];
 const cv = "Dev, A, Jan 2020 - Jun 2024\n- Wrote Python services.\n\nDev, B, Jan 2023 - present\n- Wrote Java services.";
 const claim = (quotes, verdict = "met") => [{ id: "M1", verdict, quotes, reason: "" }];
@@ -69,4 +69,18 @@ test("a name alone on the first line, email, phone and LinkedIn are removed", ()
 test("a model that never answers is stopped", async () => {
   let n = 0; const hang = (u, o) => { n++; return new Promise((ok, no) => o.signal.addEventListener("abort", () => no(new Error("aborted")))); };
   await assert.rejects(geminiModel("k", "m", hang, { timeout: 20 })("p"), /did not answer/); assert.equal(n, 2);
+});
+test("grouped run: same rules, answers never cross between CVs, a skipped CV is an error", async () => {
+  const mk = (who, lang) => `Name: ${who}\n\nDev, A, Jan 2020 - present\n- Wrote ${lang} services.`, sent = [];
+  const cvs = [["a", "Python"], ["b", "Java"], ["twin", "Python"]].map(([key, l]) => ({ key, cv: mk(key + " Person", l) }));
+  const model = async (p, stage) => { sent.push(p); return JSON.stringify(stage === "assess"
+    ? { cvs: ["A1", "A2"].map((cv) => ({ cv, claims: claim(["Wrote Python services."]) })) } : { checks: [{ id: "A1.M1", proved: true, proof: ["Wrote Python services."] }, { id: "A2.M1", proved: true, proof: ["Wrote Python services."] }] }); };
+  const r = await screenMany({ reqs: R, cvs, model, asOf });
+  assert.deepEqual(r.map((x) => [x.key, x.results[0].after, x.results[0].check]), [["a", "proven", "passed"], ["b", "not_proven", "quote"], ["twin", "proven", "passed"]]);
+  assert.equal(sent.length, 2); assert.ok(!sent.join().includes("Person"));
+  const skip = await screenMany({ reqs: R, cvs, asOf, model: async () => '{"cvs":[]}' }); assert.ok(skip.every((x) => /skipped/.test(x.error)));
+});
+test("a bare list or extra text around JSON is still read", () => {
+  assert.deepEqual(parseJSON('[{"id":"M1"},{"id":"M2"}]', "checks").checks.length, 2); assert.deepEqual(parseJSON('[{"checks":[{"id":"M1"}]},{"checks":[{"id":"M2"}]}]', "checks").checks.length, 2);
+  assert.equal(parseJSON('Here: {"checks":[]} ok', "checks").checks.length, 0); assert.throws(() => parseJSON("sorry", "checks"), /not readable/);
 });

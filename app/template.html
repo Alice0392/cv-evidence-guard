@@ -67,10 +67,10 @@ label.small{font-weight:400;color:var(--soft)}.in{border:0;margin:6px 0 0}.warn{
     <div class="drop"><input type="file" id="jdFile" accept=".pdf,.docx,.txt,.md"><label for="jdFile" class="pick">Choose a file</label><span class="small soft" id="jdNote">PDF, Word or text</span></div>
     <label for="jd" class="small">or paste it</label><textarea id="jd" placeholder="Must have: at least 3 years of professional Python..."></textarea>
   </section>
-  <section class="step"><h2>2. CV</h2>
-    <div class="drop"><input type="file" id="cvFile" accept=".pdf,.docx,.txt,.md"><label for="cvFile" class="pick">Choose a file</label><span class="small soft" id="cvNote">PDF, Word or text</span></div>
-    <label for="cv" class="small">or paste it</label><textarea id="cv"></textarea>
-    <details class="in"><summary>Add LinkedIn work history (optional)</summary>
+  <section class="step"><h2>2. CV, one or several</h2>
+    <div class="drop"><input type="file" id="cvFile" multiple accept=".pdf,.docx,.txt,.md"><label for="cvFile" class="pick">Choose a file</label><span class="small soft" id="cvNote">PDF, Word or text</span></div>
+    <div id="many" hidden></div><div id="oneCv"><label for="cv" class="small">or paste one</label><textarea id="cv"></textarea></div>
+    <details class="in" id="profBox"><summary>Add LinkedIn work history (optional)</summary>
       <p class="small soft">Paste the jobs and dates the candidate shared. The tool compares them with the CV and does not open LinkedIn.</p>
       <label for="dProf" class="small">Work history</label><textarea id="dProf" placeholder="AI Engineer, Company, Jan 2024 - Present"></textarea></details>
   </section>
@@ -89,7 +89,7 @@ label.small{font-weight:400;color:var(--soft)}.in{border:0;margin:6px 0 0}.warn{
 
 <details id="testers"><summary>For judges: test results and full live run</summary><div id="scores"></div>
   <p style="margin-top:14px"><button id="runAll" style="width:100%">Run all 10 sample CVs live</button></p>
-  <p class="small soft">Uses the Gemini key from step 3. It makes about 19 requests side by side. Most runs should take under a minute, or longer when Gemini limits a free key. When it ends, a link to download <b>live_run.json</b> appears above.</p>
+  <p class="small soft">Uses the Gemini key from step 3. It makes 5 requests, or more when Gemini is busy. When it ends, a link to download <b>live_run.json</b> appears above.</p>
   <p id="runNote" role="status"></p>
 </details>
 </main>
@@ -125,28 +125,42 @@ function card(r) {
   return c;
 }
 let questions = [];
-function copyButton() {
+function copyButton(list) {
   const b = el("button", { textContent: "Copy all questions" });
   b.onclick = async () => {
-    const t = questions.map((q, i) => `${i + 1}. ${q}`).join("\n");
+    const t = list.map((q, i) => `${i + 1}. ${q}`).join("\n");
     try { await navigator.clipboard.writeText(t); b.textContent = "Copied"; } catch { const box = el("textarea", { value: t }); b.after(box); box.select(); }
   };
   return b;
 }
-function show(s) {
-  const met = s.results.filter((r) => r.before === "met"), stopped = met.filter((r) => r.after !== "proven").length;
-  const out = $("out"); out.replaceChildren(
-    el("p", { className: "sum", textContent: !met.length ? "The AI claimed nothing as met." : stopped ? `Guard stopped ${stopped} of ${met.length} "met" claims.` : met.length === 1 ? 'The one "met" claim is backed by the CV.' : `All ${met.length} "met" claims are backed by the CV.` }),
-    el("p", { className: "soft small", textContent: "\u201cNot proven\u201d is a question to ask, not a rejection." }));
-  questions = s.results.filter((r) => r.after !== "proven").map((r) => r.question);
-  if (questions.length) out.append(el("p", {}, copyButton()));
+const summary = (rs) => { const met = rs.filter((r) => r.before === "met"), stopped = met.filter((r) => r.after !== "proven").length;
+  return !met.length ? "The AI claimed nothing as met." : stopped ? `Guard stopped ${stopped} of ${met.length} "met" claims.` : met.length === 1 ? 'The one "met" claim is backed by the CV.' : `All ${met.length} "met" claims are backed by the CV.`; };
+function parts(s) {
+  const out = [];
   for (const [type, title] of [["must", "Must have"], ["nice", "Nice to have"]]) {
-    const rs = s.results.filter((r) => r.type === type); if (rs.length) out.append(el("h2", { textContent: title }), ...rs.map(card));
+    const rs = s.results.filter((r) => r.type === type); if (rs.length) out.push(el("h2", { textContent: title }), ...rs.map(card));
   }
   const removed = [...new Set(s.removed)].join(", ");
-  out.append(el("details", {}, el("summary", { textContent: "The CV the AI saw" }),
+  out.push(el("details", {}, el("summary", { textContent: "The CV the AI saw" }),
     el("p", { className: "small soft", textContent: removed ? `Removed before screening: ${removed}.` : "No labelled personal details were found to remove." }), highlighted(s.cv, s.results.flatMap((r) => r.evidence))));
-  out.append(el("details", {}, el("summary", { textContent: "Steps of this run" }), el("ol", {}, ...s.trace.map((t) => el("li", { textContent: `${t.step} (${t.kind}, ${t.ms} ms): ${Object.entries(t.output).map(([k, v]) => `${k} ${Array.isArray(v) ? v.join(", ") || "none" : v}`).join("; ")}` })))));
+  return out;
+}
+const hint = () => el("p", { className: "soft small", textContent: "\u201cNot proven\u201d is a question to ask, not a rejection." });
+function show(s) {
+  questions = s.results.filter((r) => r.after !== "proven").map((r) => r.question);
+  $("out").replaceChildren(...[el("p", { className: "sum", textContent: summary(s.results) }), hint(), questions.length ? el("p", {}, copyButton(questions)) : null, ...parts(s),
+    el("details", {}, el("summary", { textContent: "Steps of this run" }), el("ol", {}, ...s.trace.map((t) => el("li", { textContent: `${t.step} (${t.kind}, ${t.ms} ms): ${Object.entries(t.output).map(([k, v]) => `${k} ${Array.isArray(v) ? v.join(", ") || "none" : v}`).join("; ")}` }))))].filter(Boolean));
+}
+function showMany(list, reqs, seconds) { // same order as the files: no ranking
+  const must = reqs.filter((r) => r.type === "must").length;
+  $("out").replaceChildren(el("p", { className: "sum", textContent: `${list.filter((x) => x.results).length} of ${list.length} CVs checked in ${seconds} seconds.` }), hint(),
+    el("p", { className: "soft small", textContent: "CVs are in the order you added them. They are not ranked." }),
+    ...list.map((x) => {
+      if (!x.results) return el("article", { className: "req" }, el("b", { textContent: x.key }), el("p", { className: "bad", textContent: `Not checked: ${x.error}` }));
+      const d = checkDates(x.raw, "", today()).notes, qs = [...x.results.filter((r) => r.after !== "proven").map((r) => r.question), ...d.map((n) => n.question)];
+      return el("details", { className: "req" }, el("summary", { textContent: x.key }), el("p", { textContent: `${x.results.filter((r) => r.type === "must" && r.after === "proven").length} of ${must} must-haves proven. ${summary(x.results)}` }), ...(qs.length ? [el("p", {}, copyButton(qs))] : []), ...parts(x),
+        ...(d.length ? [el("h2", { textContent: "Dates" }), ...d.map((n) => el("p", { textContent: n.what }))] : []));
+    }));
 }
 const fail = (m) => $("out").replaceChildren(el("div", { className: "err", textContent: m }));
 
@@ -188,16 +202,26 @@ $("cvPick").append(el("option", { value: "dates", textContent: "Dates that do no
 $("try").onclick = replay; $("cvPick").onchange = replay; $("setPick").onchange = replay;
 $("mine").onclick = () => { $("sampleView").hidden = true; $("formView").hidden = false; clear(); scrollTo(0, 0); };
 
+let many = [];
+const drawMany = () => {
+  const on = many.length > 1; $("many").hidden = !on; $("oneCv").hidden = $("profBox").hidden = $("dRun").hidden = on; $("run").textContent = on ? `Check ${many.length} CVs` : "Check this CV";
+  const clearAll = el("button", { textContent: "Remove all" }); clearAll.onclick = () => { many = []; $("cvNote").textContent = "PDF, Word or text"; drawMany(); };
+  $("many").replaceChildren(el("ul", { className: "small" }, ...many.map((m) => el("li", { textContent: m.key, style: "overflow-wrap:anywhere" }))), clearAll);
+};
 for (const [id, box] of [["jd", "jdFile"], ["cv", "cvFile"]]) {
-  const take = async (file) => {
-    if (!file) return; const n = $(id + "Note"); n.className = "small soft"; n.textContent = "Reading\u2026";
-    try { $(id).value = await readFile(file); n.textContent = `${file.name}: text is below. Check that it looks right.`; }
-    catch (e) { n.className = "small bad"; n.textContent = e.message; }
+  const take = async (files) => {
+    files = [...files]; if (!files.length) return; const n = $(id + "Note"); n.className = "small soft"; n.textContent = "Reading\u2026";
+    if (id === "jd") files = files.slice(0, 1);
+    const good = [], bad = []; for (const f of files.slice(0, 20)) try { good.push({ key: f.name, raw: await readFile(f) }); } catch (e) { bad.push(files.length > 1 ? `${f.name}: ${e.message}` : e.message); }
+    if (files.length > 20) bad.push("Only the first 20 files were read.");
+    if (id === "cv") { many = good.length > 1 ? good : []; drawMany(); }
+    if (good.length === 1) $(id).value = good[0].raw;
+    n.className = "small " + (bad.length ? "bad" : "soft"); n.textContent = [good.length === 1 ? `${good[0].key}: text is below. Check that it looks right.` : good.length ? `${good.length} CVs ready.` : "", ...bad].filter(Boolean).join(" ");
     $(box).value = "";
   };
-  $(box).onchange = () => take($(box).files[0]); const d = $(box).parentNode;
+  $(box).onchange = () => take([...$(box).files]); const d = $(box).parentNode;
   d.ondragover = (e) => { e.preventDefault(); d.classList.add("over"); }; d.ondragleave = () => d.classList.remove("over");
-  d.ondrop = (e) => { e.preventDefault(); d.classList.remove("over"); take(e.dataTransfer.files[0]); };
+  d.ondrop = (e) => { e.preventDefault(); d.classList.remove("over"); take(e.dataTransfer.files); };
 }
 
 const today = () => new Date().toISOString().slice(0, 10), busyUI = (on) => { for (const id of ["run", "runAll", "dRun", "try"]) $(id).disabled = on; };
@@ -222,11 +246,16 @@ function otherModels(again) {
 }
 $("run").onclick = async () => {
   clear(); questions = []; const jd = $("jd").value.trim(), cv = $("cv").value.trim();
-  if (!jd || !cv) { say(!jd ? "Add the job description in step 1 first." : "Add the CV in step 2 first."); return; }
+  if (!jd || !cv && !many.length) { say(!jd ? "Add the job description in step 1 first." : "Add the CV in step 2 first."); return; }
   busyUI(true); let name = null;
   try {
     say("Connecting\u2026"); name = await connect(); setMode(true, name); toResult();
-    show(await screen({ jd, cv, model: liveModel(name), asOf: today(), onStep: (s) => say(s + "\u2026") })); note("This run is finished."); await dates(cv, $("dProf").value, today());
+    if (many.length) {
+      const t0 = Date.now(), model = liveModel(name); say("Reading the job description\u2026"); const { requirements: reqs } = await readJD(jd, model); say(`Checking ${many.length} CVs\u2026`);
+      const r = await screenMany({ reqs, cvs: many.map((m) => ({ key: m.key, cv: m.raw })), model, asOf: today(), onDone: (n) => say(`${n} of ${many.length} CVs done.`) });
+      showMany(r.map((x, i) => ({ ...x, raw: many[i].raw })), reqs, Math.round((Date.now() - t0) / 1000)); note("This run is finished.");
+    } else {
+    show(await screen({ jd, cv, model: liveModel(name), asOf: today(), onStep: (s) => say(s + "\u2026") })); note("This run is finished."); await dates(cv, $("dProf").value, today()); }
   } catch (e) {
     fail((name ? "The check did not finish: " : "") + e.message.replace(/\.?$/, ".") + (name ? " No recorded answers were used instead." : ""));
     if (name) { note("The last run did not finish."); const o = otherModels(() => $("run").click()); if (o) $("out").append(o); }
@@ -237,17 +266,13 @@ $("dRun").onclick = async () => { clear(); questions = []; if (!$("cv").value.tr
 $("runAll").onclick = async () => {
   clear(); let name; busyUI(true); try { name = await connect(); } catch (e) { fail(e.message); busyUI(false); toResult(); return; }
   const inner = liveModel(name), calls = {}, asked = {}, runs = {}, asOf = today(), t0 = Date.now(); let done = 0;
-  // CVs run side by side. Identical prompts (the twin CVs) are sent once.
   const model = (p, stage) => asked[hash(p)] ||= inner(p).then((response) => { calls[hash(p)] = { stage, prompt: p, response }; return response; });
   setMode(true, name); toResult(); let error = null; const ids = Object.keys(D.cvs);
   const secs = () => Math.round((Date.now() - t0) / 1000), tick = setInterval(() => { $("runNote").textContent = `Running: ${done} of ${ids.length} CVs done, ${secs()} seconds.`; }, 500);
   try {
-    say("Reading the job description\u2026"); const { requirements: reqs } = await readJD(D.jd, model); say("Checking 10 CVs side by side\u2026");
-    const ends = await Promise.allSettled(ids.map(async (id) => {
-      const s = await screen({ jd: D.jd, cv: D.cvs[id], model, asOf, reqs }), bad = s.results.find((r) => r.check === "verifier"); if (bad) throw new Error(bad.why);
-      runs[id] = s.results; done++;
-    }));
-    const bad = ends.find((x) => x.status === "rejected"); if (bad) throw bad.reason;
+    say("Reading the job description\u2026"); const { requirements: reqs } = await readJD(D.jd, model); say("Checking 10 CVs\u2026");
+    const list = await screenMany({ reqs, cvs: ids.map((id) => ({ key: id, cv: D.cvs[id] })), model, asOf, onDone: (n) => { done = n; } });
+    for (const x of list) if (x.results && !x.results.some((r) => r.check === "verifier")) runs[x.key] = x.results; else error ||= x.error || x.results.find((r) => r.check === "verifier").why;
   } catch (e) { error = e.message; }
   clearInterval(tick); const seconds = secs(); $("runNote").textContent = error ? "Stopped. See the message above." : `Finished in ${seconds} seconds. The download link is above.`;
   const t = { decisions: 0, not_proven_in_key: 0, false_met_before: 0, false_met_after: 0, correct_met_before: 0, correct_met_blocked: 0, missed_by_ai: 0 };

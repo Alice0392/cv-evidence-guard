@@ -110,6 +110,15 @@ ${reqs.map((r) => `${r.id}: ${r.text}`).join("\n")}
 <cv>
 ${cv}
 </cv>`,
+  assessMany: (reqs, cvs) => `You are a recruiting assistant. Screen each CV against the requirements. The CVs belong to different people: judge each one alone and never use one CV as evidence for another.
+For each CV and each requirement say whether the candidate meets it, and quote the lines of that CV you relied on.
+Return JSON only, in this shape:
+{"cvs":[{"cv":"A1","claims":[{"id":"M1","verdict":"met","quotes":["words copied from the CV"],"reason":"one short sentence"}]}]}
+verdict is "met" or "not_met". Include every CV once and every requirement once per CV.
+<requirements>
+${reqs.map((r) => `${r.id}: ${r.text}`).join("\n")}
+</requirements>
+${cvs.map((c) => `<cv id="${c.id}">\n${c.text}\n</cv>`).join("\n")}`,
   verify: (items) => `You check evidence. Another assistant claimed that a candidate meets some requirements. For each item, decide whether the CV extract alone proves the requirement.
 Rules:
 - Judge what the candidate personally did. Work done by others, plans, attending a course, certificates and lists of keywords do not prove that the candidate did something.
@@ -128,10 +137,16 @@ ${i.extract}
 </item>`).join("\n")}`,
 };
 
-export function parseJSON(raw) {
-  const s = String(raw); const a = s.indexOf("{"), b = s.lastIndexOf("}");
-  if (a < 0 || b < a) throw new Error("The model did not return JSON");
-  return JSON.parse(s.slice(a, b + 1));
+// Models sometimes return a bare list, or wrap JSON in other text. key is the list we expect.
+export function parseJSON(raw, key) {
+  const s = String(raw), tries = [s];
+  for (const [o, c] of [["{", "}"], ["[", "]"]]) { const a = s.indexOf(o), b = s.lastIndexOf(c); if (a >= 0 && b > a) tries.push(s.slice(a, b + 1)); }
+  for (const t of tries) {
+    let v; try { v = JSON.parse(t); } catch { continue; }
+    if (Array.isArray(v) && key) v = { [key]: v.flatMap((x) => Array.isArray(x?.[key]) ? x[key] : [x]) };
+    if (v && typeof v === "object") return v;
+  }
+  throw new Error("The model's answer was not readable");
 }
 
 export function hash(str) { // cyrb53: identifies a prompt in the recordings, not for security
@@ -146,7 +161,7 @@ export function hash(str) { // cyrb53: identifies a prompt in the recordings, no
 }
 
 export async function readJD(jd, model) {
-  const { requirements } = parseJSON(await model(PROMPTS.jd(jd), "jd"));
+  const { requirements } = parseJSON(await model(PROMPTS.jd(jd), "jd"), "requirements");
   const ok = [], dropped = [];
   for (const r of Array.isArray(requirements) ? requirements : []) {
     const good = r && /^[MN]\d+$/.test(r.id) && quoteExists(r.text, jd) && !ok.some((x) => x.id === r.id);
@@ -158,33 +173,37 @@ export async function readJD(jd, model) {
   return { requirements: ok, dropped };
 }
 
+const cleanClaims = (reqs, claims) => reqs.map((r) => {
+  const c = (Array.isArray(claims) ? claims : []).find((x) => x && x.id === r.id) || {};
+  return { id: r.id, verdict: c.verdict === "met" ? "met" : "not_met",
+    quotes: (Array.isArray(c.quotes) ? c.quotes : []).filter((q) => typeof q === "string" && q.trim()), reason: String(c.reason || "") };
+});
 export async function assess(reqs, cv, model) {
-  const { claims } = parseJSON(await model(PROMPTS.assess(reqs, cv), "assess"));
-  return reqs.map((r) => {
-    const c = (Array.isArray(claims) ? claims : []).find((x) => x && x.id === r.id) || {};
-    return { id: r.id, verdict: c.verdict === "met" ? "met" : "not_met",
-      quotes: (Array.isArray(c.quotes) ? c.quotes : []).filter((q) => typeof q === "string" && q.trim()), reason: String(c.reason || "") };
-  });
+  return cleanClaims(reqs, parseJSON(await model(PROMPTS.assess(reqs, cv), "assess"), "claims").claims);
 }
 
 const fallbackQuestion = (r) => `The CV does not show this yet: "${r.text}" Could you describe a specific example, with your own role and the dates?`;
 
+// Step 1 of the guard: which quotes are real, and which part of the CV they come from.
+const prepare = (reqs, claims, cv) => claims.map((c) => {
+  const r = reqs.find((x) => x.id === c.id);
+  const real = c.quotes.filter((q) => quoteExists(q, cv));
+  return { r, c, real, fake: c.quotes.filter((q) => !real.includes(q)),
+    extracts: [...new Set(real.map((q) => blockOf(q, cv)).filter(Boolean))] };
+});
+const toItems = (out, prefix = "") => out.filter((o) => o.c.verdict === "met" && o.extracts.length)
+  .map((o) => ({ id: prefix + o.r.id, requirement: o.r.text, min_years: o.r.min_years, extract: o.extracts.join("\n\n") }));
+async function askChecks(items, model) { // fail closed: unverified claims do not stand
+  if (!items.length) return { checks: [], error: null };
+  try { return { checks: parseJSON(await model(PROMPTS.verify(items), "verify"), "checks").checks || [], error: null }; } catch (e) { return { checks: [], error: e.message }; }
+}
+
 // The guard. It can only downgrade a "met" verdict. It never rejects a candidate and never upgrades a claim.
 export async function guard(reqs, claims, cv, model, { asOf }) {
-  const out = claims.map((c) => {
-    const r = reqs.find((x) => x.id === c.id);
-    const real = c.quotes.filter((q) => quoteExists(q, cv));
-    return { r, c, real, fake: c.quotes.filter((q) => !real.includes(q)),
-      extracts: [...new Set(real.map((q) => blockOf(q, cv)).filter(Boolean))] };
-  });
-  const toCheck = out.filter((o) => o.c.verdict === "met" && o.extracts.length);
-  let checks = [], verifierError = null;
-  if (toCheck.length) {
-    try {
-      const raw = await model(PROMPTS.verify(toCheck.map((o) => ({ id: o.r.id, requirement: o.r.text, min_years: o.r.min_years, extract: o.extracts.join("\n\n") }))), "verify");
-      checks = parseJSON(raw).checks || [];
-    } catch (e) { verifierError = e.message; } // fail closed: unverified claims do not stand
-  }
+  const out = prepare(reqs, claims, cv), { checks, error } = await askChecks(toItems(out), model);
+  return decide(out, checks, error, asOf);
+}
+function decide(out, checks, verifierError, asOf) {
   return out.map(({ r, c, real, fake, extracts }) => {
     const base = { id: r.id, type: r.type, text: r.text, before: c.verdict, reason: c.reason, quotes: real, invented: fake, evidence: [], years: null, question: "" };
     const block = (check, why, question) => ({ ...base, after: "not_proven", check, why, question: question || fallbackQuestion(r) });
@@ -205,6 +224,26 @@ export async function guard(reqs, claims, cv, model, { asOf }) {
     }
     return { ...base, after: "proven", check: "passed", why: r.min_years ? `Evidence found. The dates add up to ${base.years} years.` : "Evidence found in the CV.", evidence: proof };
   });
+}
+
+// Several CVs with few requests, for free keys that allow only some requests a minute.
+// The rules and code checks are the same as for one CV; only the questions to the model are grouped.
+export async function screenMany({ reqs, cvs, model, asOf, size = 5, onDone = () => {} }) {
+  const all = cvs.map((c) => ({ ...c, ...(({ text, removed }) => ({ text, removed }))(redact(c.cv)) }));
+  const unique = [...new Map(all.map((c) => [c.text, c])).values()].map((c, i) => ({ id: `A${i + 1}`, text: c.text })), groups = [], byText = new Map();
+  for (let i = 0; i < unique.length; i += size) groups.push(unique.slice(i, i + size));
+  await Promise.all(groups.map(async (g) => {
+    try {
+      const got = parseJSON(await model(PROMPTS.assessMany(reqs, g), "assess"), "cvs").cvs, prep = g.map((c) => {
+        const mine = (Array.isArray(got) ? got : []).find((x) => x && x.cv === c.id); if (!mine) throw new Error("The model skipped a CV");
+        return { c, out: prepare(reqs, cleanClaims(reqs, mine.claims), c.text) };
+      });
+      const { checks, error } = await askChecks(prep.flatMap(({ c, out }) => toItems(out, c.id + ".")), model);
+      for (const { c, out } of prep) byText.set(c.text, { results: decide(out, checks.filter((k) => k && String(k.id).startsWith(c.id + ".")).map((k) => ({ ...k, id: k.id.slice(c.id.length + 1) })), error, asOf) });
+    } catch (e) { for (const c of g) byText.set(c.text, { error: e.message }); }
+    onDone(all.filter((c) => byText.has(c.text)).length);
+  }));
+  return all.map((c) => ({ key: c.key, cv: c.text, removed: c.removed, ...byText.get(c.text) }));
 }
 
 // Full run with a step-by-step trace.

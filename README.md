@@ -42,7 +42,7 @@ The model proposes and never has the last word. A "met" stands only if its quote
 Open https://alice0392.github.io/cv-evidence-guard/ (or `index.html` from this repo) and tap **Try sample data**. No install and no key are needed. File upload needs the page to be served, for example with `python3 -m http.server`.
 
 - **Try sample data** is replay mode. It uses model answers recorded on 22 December 2026 from Claude Haiku 5.5, and the guard's code checks run on your device. This is not live AI, and the page says so.
-- **Check your own CV** is live mode. Add a job description and a CV as PDF, Word (.docx) or text, or paste them, then add your own Gemini key. The page reads files on your device and sends only the text to Google. The key stays in the page's memory.
+- **Check your own CV** is live mode. Add a job description and one or several CVs (up to 20) as PDF, Word (.docx) or text, or paste them, then add your own Gemini key. The page reads files on your device and sends only the text to Google. The key stays in the page's memory.
 - **Compare dates only** needs no key.
 - **For judges** has the test results and a button that runs all 10 sample CVs live and gives you a results file.
 
@@ -94,7 +94,7 @@ Needs Node 22 or later and Python 3.10 or later.
 python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 python eval/run_eval.py            # replay, no key and no network
-node --test eval/*.test.mjs        # 26 tests of the guard and the date checks
+node --test eval/*.test.mjs        # 28 tests of the guard and the date checks
 node app/build.mjs                 # rebuild index.html
 ```
 
