@@ -64,9 +64,11 @@ All data is fictional. The numbers are must-have decisions.
 | External set, real answers from Claude Haiku 5.5 | 0/15 | 0/15 | 3/24 |
 | External set, naive claims written by Gemini | 9/15 | 0/15 | 4/25 |
 
+**Live, our set, Gemini 3.1 Flash-Lite with a free key, 10 CVs in 19 seconds:** false "met" 1/19 before the guard and 0/19 after, 1/18 correct "met" blocked, 3 of 21 proven requirements missed by the AI. In that run and an earlier one, Gemini gave a CV with 1.8 years of Python a "met" for "at least 3 years"; the guard stopped it. Every live run, including those that stopped, is in `results_live/`.
+
 **Read this honestly**
 
-- The recorded model made no false "met" claims by itself. The guard's benefit shows only on the planted and naive claims.
+- In the recorded runs the model (Claude Haiku 5.5) made no false "met" claims by itself, so the benefit there shows only on planted and naive claims. Live, Gemini made one.
 - On the external set the guard missed our goal of blocking no correct claims. See the version notes below.
 - In each set, the two CVs with the same skills and different personal details get the same result, because their text is identical after step 1.
 
@@ -116,7 +118,7 @@ This is a local run. No Future AGI account, hosted trace or hosted eval has been
 
 - 20 short, fictional CVs, 10 in English and 10 in Vietnamese. This is not evidence of accuracy on real CVs.
 - The recorded model answers came from a sub-agent of a Claude session that read several prompts in one sitting, not from one API call per prompt. It may have seen other context from that session.
-- Live mode has been tested against a stub server. A first try with a real key reached Gemini, which was overloaded, so no live result exists yet.
+- The live numbers come from one full run after the last change. Model answers vary, and the free tier is sometimes overloaded.
 - File reading was tested with PDF and Word files we made. Two-column and heavily designed CVs may come out in the wrong order, so check the text before you run it.
 - The date check reads one job per line with a date range. Its sample is fictional, and it has unit tests but no accuracy test on real CVs.
 - Personal details are removed only on labelled lines and in the first three lines. A name deeper in the text stays.
@@ -138,6 +140,7 @@ The product idea, scope and acceptance rules are Ngoc's. The code, our fictional
 | `data/`, `eval/gold.json` | Fictional job description, CVs and answer key |
 | `data/external/` | External test set written by Gemini, unchanged |
 | `eval/stress.json`, `eval/invented.json` | Planted wrong claims |
+| `results_live/` | Live runs with Gemini |
 | `recordings/recordings.json` | Every recorded prompt and answer |
 | `demo/` | Draft video and script |
 
