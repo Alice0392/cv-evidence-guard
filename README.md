@@ -96,7 +96,7 @@ Needs Node 22 or later and Python 3.10 or later.
 python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 python eval/run_eval.py            # replay, no key and no network
-node --test eval/*.test.mjs        # 28 tests of the guard and the date checks
+node --test eval/*.test.mjs        # 29 tests of the guard and the date checks
 node app/build.mjs                 # rebuild index.html
 ```
 

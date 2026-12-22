@@ -87,3 +87,8 @@ test("a bare list or extra text around JSON is still read", () => {
   assert.deepEqual(parseJSON('[{"id":"M1"},{"id":"M2"}]', "checks").checks.length, 2); assert.deepEqual(parseJSON('[{"checks":[{"id":"M1"}]},{"checks":[{"id":"M2"}]}]', "checks").checks.length, 2);
   assert.equal(parseJSON('Here: {"checks":[]} ok', "checks").checks.length, 0); assert.throws(() => parseJSON("sorry", "checks"), /not readable/);
 });
+test("a blank line after the job line keeps its dates", async () => {
+  const cv = "Dev, A, Mar 2025 - present\n\n- Wrote Python services.\n\nJava Dev, B, Dec 2020 - Feb 2025\n\nWrote Java.\n\nSkills\nJava";
+  assert.equal(blocks(cv).length, 3);
+  assert.match((await guard(R, claim(["Wrote Python services."]), cv, says({ proved: true, proof: ["Wrote Python services."] }), { asOf }))[0].why, /add up to 1.8 years/);
+});
