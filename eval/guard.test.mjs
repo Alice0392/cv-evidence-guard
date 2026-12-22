@@ -51,7 +51,7 @@ test("busy errors are retried on the same model, then reported", async () => {
   const good = { ok: true, json: async () => ({ candidates: [{ content: { parts: [{ text: "{}" }] } }] }) };
   assert.equal(await geminiModel("k", "m", async (u) => { urls.add(u); return ++n < 3 ? busy : good; }, { sleep })("p"), "{}");
   assert.equal(n, 3); assert.equal(urls.size, 1);
-  n = 0; await assert.rejects(geminiModel("k", "m", async () => { n++; return busy; }, { sleep })("p"), /Tried 5 times/); assert.equal(n, 5);
+  n = 0; await assert.rejects(geminiModel("k", "m", async () => { n++; return busy; }, { sleep })("p"), /Tried 4 times/); assert.equal(n, 4);
   const quota = (details) => ({ ok: false, status: 429, json: async () => ({ error: { message: "Quota.", details } }) });
   n = 0; await assert.rejects(geminiModel("k", "m", async () => { n++; return quota([{ quotaId: "RequestsPerDay" }, { retryDelay: "20s" }]); }, { sleep })("p"), /Quota/); assert.equal(n, 1);
   n = 0; await geminiModel("k", "m", async () => ++n < 2 ? quota([{ retryDelay: "20s" }]) : good, { sleep })("p"); assert.equal(n, 2);
@@ -65,4 +65,8 @@ test("a name alone on the first line, email, phone and LinkedIn are removed", ()
   const r = redact("NGUYỄN VĂN AN\nann@example.com | 0900 000 000 | linkedin.com/in/ann\nDev, A, 2020 - 2024\n- Served 120 000 users");
   assert.ok(!/NGUY|example|0900|linkedin/i.test(r.text)); assert.match(r.text, /2020 - 2024\n- Served 120 000 users/);
   assert.equal(redact("Senior Engineer\nDev").text, "Senior Engineer\nDev");
+});
+test("a model that never answers is stopped", async () => {
+  let n = 0; const hang = (u, o) => { n++; return new Promise((ok, no) => o.signal.addEventListener("abort", () => no(new Error("aborted")))); };
+  await assert.rejects(geminiModel("k", "m", hang, { timeout: 20 })("p"), /did not answer/); assert.equal(n, 2);
 });

@@ -89,7 +89,8 @@ label.small{font-weight:400;color:var(--soft)}.in{border:0;margin:6px 0 0}.warn{
 
 <details id="testers"><summary>For judges: test results and full live run</summary><div id="scores"></div>
   <p style="margin-top:14px"><button id="runAll" style="width:100%">Run all 10 sample CVs live</button></p>
-  <p class="small soft">Uses the Gemini key from step 3. It makes about 19 requests and takes 3 to 6 minutes. When it ends, a link to download <b>live_run.json</b> appears above.</p>
+  <p class="small soft">Uses the Gemini key from step 3. It makes about 19 requests side by side. Most runs should take under a minute, or longer when Gemini limits a free key. When it ends, a link to download <b>live_run.json</b> appears above.</p>
+  <p id="runNote" role="status"></p>
 </details>
 </main>
 <script type="application/json" id="data">/*DATA*/</script>
@@ -202,13 +203,13 @@ for (const [id, box] of [["jd", "jdFile"], ["cv", "cvFile"]]) {
 const today = () => new Date().toISOString().slice(0, 10), busyUI = (on) => { for (const id of ["run", "runAll", "dRun", "try"]) $(id).disabled = on; };
 const say = (t) => { $("live").textContent = t; if (t && !$("mode").hidden) note(t); };
 const toResult = () => $("result").scrollIntoView({ behavior: "smooth" });
-const liveModel = (name) => geminiModel($("key").value.trim(), name, undefined, { onWait: (s, n) => say(`Gemini is busy. Trying again in ${s} seconds (retry ${n}).`) });
+const liveModel = (name) => geminiModel($("key").value.trim(), name, undefined, { onWait: (s, n) => say(s ? `Gemini asked us to wait. Trying again in ${s} seconds.` : "No answer from Gemini yet. Asking again.") });
 let modelsFor = null;
 async function connect() { // loads the model list once per key and returns the chosen model
   const key = $("key").value.trim(); if (!key) throw new Error("Add your Gemini API key in step 3 first.");
   if (modelsFor !== key) {
     const names = await geminiModels(key); if (!names.length) throw new Error("This key has no text models.");
-    $("model").replaceChildren(...names.map((n) => el("option", { textContent: n }))); $("model").value = names.find((n) => /flash/.test(n) && !/lite|preview/.test(n)) || names[0];
+    $("model").replaceChildren(...names.map((n) => el("option", { textContent: n }))); $("model").value = defaultModel(names);
     $("modelBox").hidden = false; modelsFor = key;
   }
   return $("model").value;
@@ -235,31 +236,29 @@ $("run").onclick = async () => {
 $("dRun").onclick = async () => { clear(); questions = []; if (!$("cv").value.trim()) { say("Add the CV in step 2 first."); return; } $("live").textContent = ""; await dates($("cv").value, $("dProf").value, today()); toResult(); };
 $("runAll").onclick = async () => {
   clear(); let name; busyUI(true); try { name = await connect(); } catch (e) { fail(e.message); busyUI(false); toResult(); return; }
-  const inner = liveModel(name), calls = {}, runs = {}, asOf = today(); let last = 0;
-  // Identical prompts (the twin CVs) are sent once. Requests are spaced out for the free tier.
-  const model = async (p, stage) => {
-    if (calls[hash(p)]) return calls[hash(p)].response;
-    const w = last + D.gap - Date.now(); if (w > 0) await new Promise((r) => setTimeout(r, w)); last = Date.now();
-    const response = await inner(p); calls[hash(p)] = { stage, prompt: p, response }; return response;
-  };
+  const inner = liveModel(name), calls = {}, asked = {}, runs = {}, asOf = today(), t0 = Date.now(); let done = 0;
+  // CVs run side by side. Identical prompts (the twin CVs) are sent once.
+  const model = (p, stage) => asked[hash(p)] ||= inner(p).then((response) => { calls[hash(p)] = { stage, prompt: p, response }; return response; });
   setMode(true, name); toResult(); let error = null; const ids = Object.keys(D.cvs);
+  const secs = () => Math.round((Date.now() - t0) / 1000), tick = setInterval(() => { $("runNote").textContent = `Running: ${done} of ${ids.length} CVs done, ${secs()} seconds.`; }, 500);
   try {
-    say("Reading the job description\u2026"); const { requirements: reqs } = await readJD(D.jd, model);
-    for (const [i, id] of ids.entries()) {
-      say(`CV ${i + 1} of ${ids.length}\u2026`); const s = await screen({ jd: D.jd, cv: D.cvs[id], model, asOf, reqs });
-      const bad = s.results.find((r) => r.check === "verifier"); if (bad) throw new Error(bad.why);
-      runs[id] = s.results;
-    }
+    say("Reading the job description\u2026"); const { requirements: reqs } = await readJD(D.jd, model); say("Checking 10 CVs side by side\u2026");
+    const ends = await Promise.allSettled(ids.map(async (id) => {
+      const s = await screen({ jd: D.jd, cv: D.cvs[id], model, asOf, reqs }), bad = s.results.find((r) => r.check === "verifier"); if (bad) throw new Error(bad.why);
+      runs[id] = s.results; done++;
+    }));
+    const bad = ends.find((x) => x.status === "rejected"); if (bad) throw bad.reason;
   } catch (e) { error = e.message; }
+  clearInterval(tick); const seconds = secs(); $("runNote").textContent = error ? "Stopped. See the message above." : `Finished in ${seconds} seconds. The download link is above.`;
   const t = { decisions: 0, not_proven_in_key: 0, false_met_before: 0, false_met_after: 0, correct_met_before: 0, correct_met_blocked: 0, missed_by_ai: 0 };
   for (const [id, rs] of Object.entries(runs)) for (const [m, truth] of Object.entries(D.gold[id])) {
     const r = rs.find((x) => x.id === m), b = r?.before === "met", a = r?.after === "proven";
     t.decisions++; t.not_proven_in_key += !truth; t.false_met_before += b && !truth; t.false_met_after += a && !truth;
     t.correct_met_before += b && truth; t.correct_met_blocked += b && truth && !a; t.missed_by_ai += truth && !b;
   }
-  const file = { mode: "live", guard_version: GUARD_VERSION, model: name, finished: !error, error, started_on: asOf, saved_at: new Date().toISOString(), cvs_done: Object.keys(runs).length, totals: t, runs, calls };
+  const file = { mode: "live", guard_version: GUARD_VERSION, model: name, finished: !error, error, seconds, started_on: asOf, saved_at: new Date().toISOString(), cvs_done: Object.keys(runs).length, totals: t, runs, calls };
   const url = URL.createObjectURL(new Blob([JSON.stringify(file, null, 1)], { type: "application/json" }));
-  $("out").replaceChildren(el("p", { className: "sum", textContent: error ? `Stopped after ${file.cvs_done} of ${ids.length} CVs.` : "Live run finished: 10 CVs." }),
+  $("out").replaceChildren(el("p", { className: "sum", textContent: error ? `Stopped after ${file.cvs_done} of ${ids.length} CVs.` : `Live run finished: 10 CVs in ${seconds} seconds.` }),
     ...(error ? [el("div", { className: "err", textContent: error }), otherModels(() => $("runAll").click())].filter(Boolean) : []),
     el("table", {}, el("tbody", {}, ...[["Model", name], ["Wrong \u201cmet\u201d before guard", `${t.false_met_before}/${t.not_proven_in_key}`], ["Wrong \u201cmet\u201d after guard", `${t.false_met_after}/${t.not_proven_in_key}`], ["Right \u201cmet\u201d blocked", `${t.correct_met_blocked}/${t.correct_met_before}`], ["Missed by the AI itself", String(t.missed_by_ai)]].map((r) => el("tr", {}, ...r.map((x) => el("td", { textContent: x })))))),
     el("p", { style: "margin-top:14px" }, el("a", { href: url, download: "live_run.json", textContent: "Download live_run.json" })),

@@ -232,14 +232,22 @@ export function replayModel(recordings) {
 const API = "https://generativelanguage.googleapis.com/v1beta";
 const BUSY = [500, 502, 503, 504];
 // Busy errors are retried on the same model. The model is never switched without the user choosing it.
-export function geminiModel(key, name, fetchFn = fetch, { waits = [4000, 10000, 20000, 30000], onWait = () => {}, sleep = (ms) => new Promise((r) => setTimeout(r, ms)) } = {}) {
+export function geminiModel(key, name, fetchFn = fetch, { timeout = 30000, waits = [2000, 5000, 10000], onWait = () => {}, sleep = (ms) => new Promise((r) => setTimeout(r, ms)) } = {}) {
   return async (prompt) => {
     for (let attempt = 0; ; attempt++) {
-      const res = await fetchFn(`${API}/models/${encodeURIComponent(name)}:generateContent`, {
+      const stop = new AbortController(), timer = setTimeout(() => stop.abort(), timeout);
+      let res, body;
+      try {
+       res = await fetchFn(`${API}/models/${encodeURIComponent(name)}:generateContent`, { signal: stop.signal,
         method: "POST", headers: { "content-type": "application/json", "x-goog-api-key": key },
         body: JSON.stringify({ contents: [{ role: "user", parts: [{ text: prompt }] }], generationConfig: { temperature: 0, responseMimeType: "application/json" } }),
-      });
-      const body = await res.json().catch(() => ({}));
+       });
+       body = await res.json().catch((e) => { if (stop.signal.aborted) throw e; return {}; });
+      } catch (e) {
+        if (!stop.signal.aborted) throw e;
+        if (attempt < 1) { onWait(0, attempt + 1); continue; }
+        throw new Error(`${name} did not answer within ${Math.round(timeout / 1000)} seconds, twice. Choose another model and run again.`);
+      } finally { clearTimeout(timer); }
       if (!res.ok) {
         // 429 is retried only when Google names a short wait. A used-up daily quota is not retried.
         const asked = res.status === 429 && parseFloat(((body?.error?.details || []).find((d) => d.retryDelay) || {}).retryDelay) * 1000;
@@ -254,10 +262,12 @@ export function geminiModel(key, name, fetchFn = fetch, { waits = [4000, 10000, 
     }
   };
 }
+// Fast models first: a short, literal task does not need a large model.
+export const defaultModel = (names) => names.find((n) => n === "gemini-flash-lite-latest") || names.find((n) => /flash-lite/.test(n) && !/preview/.test(n)) || names.find((n) => /flash/.test(n) && !/preview/.test(n)) || names[0];
 export async function geminiModels(key, fetchFn = fetch) {
   const res = await fetchFn(`${API}/models?pageSize=200`, { headers: { "x-goog-api-key": key } });
   const body = await res.json().catch(() => ({}));
   if (!res.ok) throw new Error(body?.error?.message || `Gemini returned HTTP ${res.status}`);
   return (body.models || []).filter((m) => (m.supportedGenerationMethods || []).includes("generateContent"))
-    .map((m) => m.name.replace(/^models\//, "")).filter((n) => /^gemini/.test(n) && !/image|tts|audio|live|embed|robotics|computer/.test(n));
+    .map((m) => m.name.replace(/^models\//, "")).filter((n) => /^gemini/.test(n) && !/image|tts|audio|live|embed|robotics|computer|banana|omni|transcribe|customtools/.test(n));
 }

@@ -46,7 +46,7 @@ Open https://alice0392.github.io/cv-evidence-guard/ (or `index.html` from this r
 - **Compare dates only** needs no key.
 - **For judges** has the test results and a button that runs all 10 sample CVs live and gives you a results file.
 
-Scanned PDFs and old .doc files are not supported; the page says so and asks for pasted text. Busy errors are retried on the same model, and the page then offers other models as a choice. If a live run fails, the page shows the error and never swaps in recorded answers.
+Scanned PDFs and old .doc files are not supported; the page says so and asks for pasted text. Requests that hang are stopped after 30 seconds. Busy errors are retried on the same model, and the page then offers other models as a choice. If a live run fails, the page shows the error and never swaps in recorded answers.
 
 ## Test results
 
@@ -94,7 +94,7 @@ Needs Node 22 or later and Python 3.10 or later.
 python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 python eval/run_eval.py            # replay, no key and no network
-node --test eval/*.test.mjs        # 25 tests of the guard and the date checks
+node --test eval/*.test.mjs        # 26 tests of the guard and the date checks
 node app/build.mjs                 # rebuild index.html
 ```
 
