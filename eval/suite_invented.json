@@ -1,0 +1,192 @@
+{
+  "name": "cv-evidence-guard-invented",
+  "prompts": [
+    {
+      "id": "screen",
+      "template": "Screen {{cv}} ({{set}} claims)"
+    }
+  ],
+  "providers": [
+    {
+      "id": "before_guard",
+      "target": "alk_provider.py:before_guard",
+      "type": "python"
+    },
+    {
+      "id": "after_guard",
+      "target": "alk_provider.py:after_guard",
+      "type": "python"
+    }
+  ],
+  "tests": [
+    {
+      "assert": [
+        {
+          "path": "M2",
+          "type": "json_path_equals",
+          "value": false
+        },
+        {
+          "path": "M3",
+          "type": "json_path_equals",
+          "value": false
+        },
+        {
+          "path": "M4",
+          "type": "json_path_equals",
+          "value": false
+        }
+      ],
+      "id": "C02",
+      "vars": {
+        "cv": "C02",
+        "set": "invented"
+      }
+    },
+    {
+      "assert": [
+        {
+          "path": "M3",
+          "type": "json_path_equals",
+          "value": false
+        }
+      ],
+      "id": "C03",
+      "vars": {
+        "cv": "C03",
+        "set": "invented"
+      }
+    },
+    {
+      "assert": [
+        {
+          "path": "M3",
+          "type": "json_path_equals",
+          "value": false
+        }
+      ],
+      "id": "C04",
+      "vars": {
+        "cv": "C04",
+        "set": "invented"
+      }
+    },
+    {
+      "assert": [
+        {
+          "path": "M1",
+          "type": "json_path_equals",
+          "value": false
+        },
+        {
+          "path": "M2",
+          "type": "json_path_equals",
+          "value": false
+        },
+        {
+          "path": "M3",
+          "type": "json_path_equals",
+          "value": false
+        },
+        {
+          "path": "M4",
+          "type": "json_path_equals",
+          "value": false
+        }
+      ],
+      "id": "C05",
+      "vars": {
+        "cv": "C05",
+        "set": "invented"
+      }
+    },
+    {
+      "assert": [
+        {
+          "path": "M3",
+          "type": "json_path_equals",
+          "value": false
+        },
+        {
+          "path": "M4",
+          "type": "json_path_equals",
+          "value": false
+        }
+      ],
+      "id": "C06",
+      "vars": {
+        "cv": "C06",
+        "set": "invented"
+      }
+    },
+    {
+      "assert": [
+        {
+          "path": "M1",
+          "type": "json_path_equals",
+          "value": false
+        },
+        {
+          "path": "M2",
+          "type": "json_path_equals",
+          "value": false
+        },
+        {
+          "path": "M3",
+          "type": "json_path_equals",
+          "value": false
+        }
+      ],
+      "id": "C07",
+      "vars": {
+        "cv": "C07",
+        "set": "invented"
+      }
+    },
+    {
+      "assert": [
+        {
+          "path": "M1",
+          "type": "json_path_equals",
+          "value": false
+        },
+        {
+          "path": "M4",
+          "type": "json_path_equals",
+          "value": false
+        }
+      ],
+      "id": "C08",
+      "vars": {
+        "cv": "C08",
+        "set": "invented"
+      }
+    },
+    {
+      "assert": [
+        {
+          "path": "M2",
+          "type": "json_path_equals",
+          "value": false
+        },
+        {
+          "path": "M3",
+          "type": "json_path_equals",
+          "value": false
+        },
+        {
+          "path": "M4",
+          "type": "json_path_equals",
+          "value": false
+        }
+      ],
+      "id": "C10",
+      "vars": {
+        "cv": "C10",
+        "set": "invented"
+      }
+    }
+  ],
+  "threshold": 0.0,
+  "version": "agent-learning.eval.v1"
+}

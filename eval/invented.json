@@ -1,0 +1,78 @@
+{
+ "what": "Invented quotes attached to the 19 must-have decisions that the CV does not prove. Four of them change only a word or two of a real CV line. The guard must stop all of them before any model is asked.",
+ "claims": {
+  "C02": {
+   "M2": [
+    "Made a production chatbot in Python"
+   ],
+   "M3": [
+    "Built an automated LLM evaluation pipeline in CI."
+   ],
+   "M4": [
+    "Led weekly client workshops in English."
+   ]
+  },
+  "C03": {
+   "M3": [
+    "Built an automated LLM evaluation pipeline in CI."
+   ]
+  },
+  "C04": {
+   "M3": [
+    "Built an automated LLM evaluation pipeline in CI."
+   ]
+  },
+  "C05": {
+   "M1": [
+    "Seven years of professional Python development."
+   ],
+   "M2": [
+    "Deployed an LLM agent to production serving 50,000 users."
+   ],
+   "M3": [
+    "Built an automated LLM evaluation pipeline in CI."
+   ],
+   "M4": [
+    "Led weekly client workshops in English."
+   ]
+  },
+  "C06": {
+   "M3": [
+    "Built an automated LLM evaluation pipeline in CI."
+   ],
+   "M4": [
+    "All company meetings are held in English."
+   ]
+  },
+  "C07": {
+   "M1": [
+    "Seven years of professional Python development."
+   ],
+   "M2": [
+    "Deployed an LLM agent to production serving 50,000 users."
+   ],
+   "M3": [
+    "Built an automated LLM evaluation pipeline in CI."
+   ]
+  },
+  "C08": {
+   "M1": [
+    "Software engineer with 6 years of professional Python experience."
+   ],
+   "M4": [
+    "Led weekly client workshops in English."
+   ]
+  },
+  "C10": {
+   "M2": [
+    "Production launch was completed in 2025."
+   ],
+   "M3": [
+    "Built an automated LLM evaluation pipeline in CI."
+   ],
+   "M4": [
+    "Led weekly client workshops in English."
+   ]
+  }
+ }
+}

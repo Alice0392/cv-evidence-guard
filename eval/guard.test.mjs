@@ -1,0 +1,42 @@
+import test from "node:test"; import assert from "node:assert/strict";
+import { redact, quoteExists, dateRanges, totalYears, guard, readJD, geminiModel, screen } from "../app/engine.js";
+const asOf = "2026-12-22", R = [{ id: "M1", type: "must", text: "At least 3 years of Python.", skill: "Python", min_years: 3 }];
+const cv = "Dev, A, Jan 2020 - Jun 2024\n- Wrote Python services.\n\nDev, B, Jan 2023 - present\n- Wrote Java services.";
+const claim = (quotes, verdict = "met") => [{ id: "M1", verdict, quotes, reason: "" }];
+const says = (o) => async () => JSON.stringify({ checks: [{ id: "M1", ...o }] });
+const run = async (c, m) => (await guard(R, c, cv, m, { asOf }))[0];
+
+test("personal lines are removed", () => assert.deepEqual(redact("Name: A B\nAge: 30\nSchool: X\nDev").text, "Dev"));
+test("quotes must exist, on word boundaries", () => {
+  assert.ok(quoteExists("wrote  Python services", cv)); assert.ok(!quoteExists("Wrote Rust services", cv));
+  assert.ok(!quoteExists("led the team", "- Handled the team")); assert.ok(!quoteExists("", cv));
+});
+test("overlapping jobs count once", () => {
+  assert.equal(totalYears(dateRanges("Jan 2020 - Dec 2022\nJan 2021 - Dec 2023", asOf)), 4);
+});
+test("proven claim passes", async () => assert.equal((await run(claim(["Wrote Python services."]), says({ proved: true, proof: ["Wrote Python services."] }))).after, "proven"));
+test("invented quote is stopped without asking a model", async () => {
+  const r = await run(claim(["Ten years of Python."]), async () => { throw new Error("must not be called"); });
+  assert.equal(r.check, "quote"); assert.equal(r.after, "not_proven");
+});
+test("checker cannot invent proof", async () => assert.equal((await run(claim(["Wrote Python services."]), says({ proved: true, proof: ["Shipped Python for ten years"] }))).check, "proof"));
+test("time in another job does not count", async () => {
+  const r = (await guard(R, claim(["Wrote Java services."]), cv.replace("Jan 2023 - present", "Jan 2025 - present"), says({ proved: true, proof: ["Wrote Java services."] }), { asOf }))[0];
+  assert.equal(r.check, "years");
+});
+test("fails closed when the checker breaks", async () => {
+  for (const m of [async () => "sorry", async () => { throw new Error("429"); }, async () => '{"checks":[]}']) assert.equal((await run(claim(["Wrote Python services."]), m)).after, "not_proven");
+});
+test("never upgrades a not_met verdict", async () => assert.equal((await run(claim(["Wrote Python services."], "not_met"), says({ proved: true, proof: ["Wrote Python services."] }))).after, "not_proven"));
+test("requirements not in the job description are dropped", async () => {
+  const j = await readJD("Must have\n- 3 years of Python", async () => JSON.stringify({ requirements: [{ id: "M1", text: "3 years of Python", min_years: 9 }, { id: "M2", text: "A PhD" }] }));
+  assert.equal(j.requirements.length, 1); assert.equal(j.requirements[0].min_years, 3);
+});
+test("live path: request shape and full run against a stub server", async () => {
+  const sent = [];
+  const answers = [{ requirements: [{ id: "M1", type: "must", text: "At least 3 years of Python.", skill: "Python" }] }, { claims: claim(["Wrote Python services."]) }, { checks: [{ id: "M1", proved: true, proof: ["Wrote Python services."] }] }];
+  const stub = async (url, o) => { sent.push({ url, ...o }); return { ok: true, json: async () => ({ candidates: [{ content: { parts: [{ text: JSON.stringify(answers[sent.length - 1]) }] } }] }) }; };
+  const s = await screen({ jd: "- At least 3 years of Python.", cv: "Name: Zed\n\n" + cv, model: geminiModel("k", "gemini-x", stub), asOf });
+  assert.equal(s.results[0].after, "proven"); assert.equal(sent.length, 3);
+  assert.ok(sent.every((x) => !x.url.includes("key=") && !x.body.includes("Zed")));
+});

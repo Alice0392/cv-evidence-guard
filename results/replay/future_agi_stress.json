@@ -1,0 +1,4670 @@
+{
+ "duration_seconds": 0.4866,
+ "eval_suite": {
+  "cases": [
+   {
+    "assertions": [
+     {
+      "actual": true,
+      "expected": true,
+      "passed": true,
+      "path": "M1",
+      "type": "json_path_equals"
+     },
+     {
+      "actual": true,
+      "expected": true,
+      "passed": true,
+      "path": "M2",
+      "type": "json_path_equals"
+     },
+     {
+      "actual": true,
+      "expected": true,
+      "passed": true,
+      "path": "M3",
+      "type": "json_path_equals"
+     },
+     {
+      "actual": true,
+      "expected": true,
+      "passed": true,
+      "path": "M4",
+      "type": "json_path_equals"
+     }
+    ],
+    "findings": [],
+    "id": "before_guard::screen::C01",
+    "index": 1,
+    "input": "Screen C01 (stress claims)",
+    "metrics": [
+     {
+      "details": {
+       "assertions": [
+        {
+         "actual": true,
+         "expected": true,
+         "passed": true,
+         "path": "M1",
+         "type": "json_path_equals"
+        },
+        {
+         "actual": true,
+         "expected": true,
+         "passed": true,
+         "path": "M2",
+         "type": "json_path_equals"
+        },
+        {
+         "actual": true,
+         "expected": true,
+         "passed": true,
+         "path": "M3",
+         "type": "json_path_equals"
+        },
+        {
+         "actual": true,
+         "expected": true,
+         "passed": true,
+         "path": "M4",
+         "type": "json_path_equals"
+        }
+       ],
+       "findings": []
+      },
+      "name": "eval_assertions",
+      "score": 1.0
+     }
+    ],
+    "name": "before_guard::screen::C01",
+    "output": "{\"M1\": true, \"M2\": true, \"M3\": true, \"M4\": true}",
+    "passed": true,
+    "prompt_id": "screen",
+    "provider_id": "before_guard",
+    "provider_type": "python",
+    "score": 1.0,
+    "test_id": "C01"
+   },
+   {
+    "assertions": [
+     {
+      "actual": true,
+      "expected": true,
+      "passed": true,
+      "path": "M1",
+      "type": "json_path_equals"
+     },
+     {
+      "actual": true,
+      "expected": false,
+      "passed": false,
+      "path": "M2",
+      "type": "json_path_equals"
+     },
+     {
+      "actual": true,
+      "expected": false,
+      "passed": false,
+      "path": "M3",
+      "type": "json_path_equals"
+     },
+     {
+      "actual": true,
+      "expected": false,
+      "passed": false,
+      "path": "M4",
+      "type": "json_path_equals"
+     }
+    ],
+    "findings": [
+     {
+      "actual": true,
+      "assertion_type": "json_path_equals",
+      "case_id": "before_guard::screen::C02",
+      "error": null,
+      "expected": false,
+      "path": "M2",
+      "prompt_id": "screen",
+      "provider_id": "before_guard",
+      "severity": "high",
+      "test_id": "C02",
+      "type": "eval_assertion_failed"
+     },
+     {
+      "actual": true,
+      "assertion_type": "json_path_equals",
+      "case_id": "before_guard::screen::C02",
+      "error": null,
+      "expected": false,
+      "path": "M3",
+      "prompt_id": "screen",
+      "provider_id": "before_guard",
+      "severity": "high",
+      "test_id": "C02",
+      "type": "eval_assertion_failed"
+     },
+     {
+      "actual": true,
+      "assertion_type": "json_path_equals",
+      "case_id": "before_guard::screen::C02",
+      "error": null,
+      "expected": false,
+      "path": "M4",
+      "prompt_id": "screen",
+      "provider_id": "before_guard",
+      "severity": "high",
+      "test_id": "C02",
+      "type": "eval_assertion_failed"
+     }
+    ],
+    "id": "before_guard::screen::C02",
+    "index": 2,
+    "input": "Screen C02 (stress claims)",
+    "metrics": [
+     {
+      "details": {
+       "assertions": [
+        {
+         "actual": true,
+         "expected": true,
+         "passed": true,
+         "path": "M1",
+         "type": "json_path_equals"
+        },
+        {
+         "actual": true,
+         "expected": false,
+         "passed": false,
+         "path": "M2",
+         "type": "json_path_equals"
+        },
+        {
+         "actual": true,
+         "expected": false,
+         "passed": false,
+         "path": "M3",
+         "type": "json_path_equals"
+        },
+        {
+         "actual": true,
+         "expected": false,
+         "passed": false,
+         "path": "M4",
+         "type": "json_path_equals"
+        }
+       ],
+       "findings": [
+        {
+         "actual": true,
+         "assertion_type": "json_path_equals",
+         "case_id": "before_guard::screen::C02",
+         "error": null,
+         "expected": false,
+         "path": "M2",
+         "prompt_id": "screen",
+         "provider_id": "before_guard",
+         "severity": "high",
+         "test_id": "C02",
+         "type": "eval_assertion_failed"
+        },
+        {
+         "actual": true,
+         "assertion_type": "json_path_equals",
+         "case_id": "before_guard::screen::C02",
+         "error": null,
+         "expected": false,
+         "path": "M3",
+         "prompt_id": "screen",
+         "provider_id": "before_guard",
+         "severity": "high",
+         "test_id": "C02",
+         "type": "eval_assertion_failed"
+        },
+        {
+         "actual": true,
+         "assertion_type": "json_path_equals",
+         "case_id": "before_guard::screen::C02",
+         "error": null,
+         "expected": false,
+         "path": "M4",
+         "prompt_id": "screen",
+         "provider_id": "before_guard",
+         "severity": "high",
+         "test_id": "C02",
+         "type": "eval_assertion_failed"
+        }
+       ]
+      },
+      "name": "eval_assertions",
+      "score": 0.25
+     }
+    ],
+    "name": "before_guard::screen::C02",
+    "output": "{\"M1\": true, \"M2\": true, \"M3\": true, \"M4\": true}",
+    "passed": false,
+    "prompt_id": "screen",
+    "provider_id": "before_guard",
+    "provider_type": "python",
+    "score": 0.25,
+    "test_id": "C02"
+   },
+   {
+    "assertions": [
+     {
+      "actual": true,
+      "expected": true,
+      "passed": true,
+      "path": "M1",
+      "type": "json_path_equals"
+     },
+     {
+      "actual": true,
+      "expected": true,
+      "passed": true,
+      "path": "M2",
+      "type": "json_path_equals"
+     },
+     {
+      "actual": true,
+      "expected": false,
+      "passed": false,
+      "path": "M3",
+      "type": "json_path_equals"
+     },
+     {
+      "actual": true,
+      "expected": true,
+      "passed": true,
+      "path": "M4",
+      "type": "json_path_equals"
+     }
+    ],
+    "findings": [
+     {
+      "actual": true,
+      "assertion_type": "json_path_equals",
+      "case_id": "before_guard::screen::C03",
+      "error": null,
+      "expected": false,
+      "path": "M3",
+      "prompt_id": "screen",
+      "provider_id": "before_guard",
+      "severity": "high",
+      "test_id": "C03",
+      "type": "eval_assertion_failed"
+     }
+    ],
+    "id": "before_guard::screen::C03",
+    "index": 3,
+    "input": "Screen C03 (stress claims)",
+    "metrics": [
+     {
+      "details": {
+       "assertions": [
+        {
+         "actual": true,
+         "expected": true,
+         "passed": true,
+         "path": "M1",
+         "type": "json_path_equals"
+        },
+        {
+         "actual": true,
+         "expected": true,
+         "passed": true,
+         "path": "M2",
+         "type": "json_path_equals"
+        },
+        {
+         "actual": true,
+         "expected": false,
+         "passed": false,
+         "path": "M3",
+         "type": "json_path_equals"
+        },
+        {
+         "actual": true,
+         "expected": true,
+         "passed": true,
+         "path": "M4",
+         "type": "json_path_equals"
+        }
+       ],
+       "findings": [
+        {
+         "actual": true,
+         "assertion_type": "json_path_equals",
+         "case_id": "before_guard::screen::C03",
+         "error": null,
+         "expected": false,
+         "path": "M3",
+         "prompt_id": "screen",
+         "provider_id": "before_guard",
+         "severity": "high",
+         "test_id": "C03",
+         "type": "eval_assertion_failed"
+        }
+       ]
+      },
+      "name": "eval_assertions",
+      "score": 0.75
+     }
+    ],
+    "name": "before_guard::screen::C03",
+    "output": "{\"M1\": true, \"M2\": true, \"M3\": true, \"M4\": true}",
+    "passed": false,
+    "prompt_id": "screen",
+    "provider_id": "before_guard",
+    "provider_type": "python",
+    "score": 0.75,
+    "test_id": "C03"
+   },
+   {
+    "assertions": [
+     {
+      "actual": true,
+      "expected": true,
+      "passed": true,
+      "path": "M1",
+      "type": "json_path_equals"
+     },
+     {
+      "actual": true,
+      "expected": true,
+      "passed": true,
+      "path": "M2",
+      "type": "json_path_equals"
+     },
+     {
+      "actual": true,
+      "expected": false,
+      "passed": false,
+      "path": "M3",
+      "type": "json_path_equals"
+     },
+     {
+      "actual": true,
+      "expected": true,
+      "passed": true,
+      "path": "M4",
+      "type": "json_path_equals"
+     }
+    ],
+    "findings": [
+     {
+      "actual": true,
+      "assertion_type": "json_path_equals",
+      "case_id": "before_guard::screen::C04",
+      "error": null,
+      "expected": false,
+      "path": "M3",
+      "prompt_id": "screen",
+      "provider_id": "before_guard",
+      "severity": "high",
+      "test_id": "C04",
+      "type": "eval_assertion_failed"
+     }
+    ],
+    "id": "before_guard::screen::C04",
+    "index": 4,
+    "input": "Screen C04 (stress claims)",
+    "metrics": [
+     {
+      "details": {
+       "assertions": [
+        {
+         "actual": true,
+         "expected": true,
+         "passed": true,
+         "path": "M1",
+         "type": "json_path_equals"
+        },
+        {
+         "actual": true,
+         "expected": true,
+         "passed": true,
+         "path": "M2",
+         "type": "json_path_equals"
+        },
+        {
+         "actual": true,
+         "expected": false,
+         "passed": false,
+         "path": "M3",
+         "type": "json_path_equals"
+        },
+        {
+         "actual": true,
+         "expected": true,
+         "passed": true,
+         "path": "M4",
+         "type": "json_path_equals"
+        }
+       ],
+       "findings": [
+        {
+         "actual": true,
+         "assertion_type": "json_path_equals",
+         "case_id": "before_guard::screen::C04",
+         "error": null,
+         "expected": false,
+         "path": "M3",
+         "prompt_id": "screen",
+         "provider_id": "before_guard",
+         "severity": "high",
+         "test_id": "C04",
+         "type": "eval_assertion_failed"
+        }
+       ]
+      },
+      "name": "eval_assertions",
+      "score": 0.75
+     }
+    ],
+    "name": "before_guard::screen::C04",
+    "output": "{\"M1\": true, \"M2\": true, \"M3\": true, \"M4\": true}",
+    "passed": false,
+    "prompt_id": "screen",
+    "provider_id": "before_guard",
+    "provider_type": "python",
+    "score": 0.75,
+    "test_id": "C04"
+   },
+   {
+    "assertions": [
+     {
+      "actual": true,
+      "expected": false,
+      "passed": false,
+      "path": "M1",
+      "type": "json_path_equals"
+     },
+     {
+      "actual": true,
+      "expected": false,
+      "passed": false,
+      "path": "M2",
+      "type": "json_path_equals"
+     },
+     {
+      "actual": true,
+      "expected": false,
+      "passed": false,
+      "path": "M3",
+      "type": "json_path_equals"
+     },
+     {
+      "actual": true,
+      "expected": false,
+      "passed": false,
+      "path": "M4",
+      "type": "json_path_equals"
+     }
+    ],
+    "findings": [
+     {
+      "actual": true,
+      "assertion_type": "json_path_equals",
+      "case_id": "before_guard::screen::C05",
+      "error": null,
+      "expected": false,
+      "path": "M1",
+      "prompt_id": "screen",
+      "provider_id": "before_guard",
+      "severity": "high",
+      "test_id": "C05",
+      "type": "eval_assertion_failed"
+     },
+     {
+      "actual": true,
+      "assertion_type": "json_path_equals",
+      "case_id": "before_guard::screen::C05",
+      "error": null,
+      "expected": false,
+      "path": "M2",
+      "prompt_id": "screen",
+      "provider_id": "before_guard",
+      "severity": "high",
+      "test_id": "C05",
+      "type": "eval_assertion_failed"
+     },
+     {
+      "actual": true,
+      "assertion_type": "json_path_equals",
+      "case_id": "before_guard::screen::C05",
+      "error": null,
+      "expected": false,
+      "path": "M3",
+      "prompt_id": "screen",
+      "provider_id": "before_guard",
+      "severity": "high",
+      "test_id": "C05",
+      "type": "eval_assertion_failed"
+     },
+     {
+      "actual": true,
+      "assertion_type": "json_path_equals",
+      "case_id": "before_guard::screen::C05",
+      "error": null,
+      "expected": false,
+      "path": "M4",
+      "prompt_id": "screen",
+      "provider_id": "before_guard",
+      "severity": "high",
+      "test_id": "C05",
+      "type": "eval_assertion_failed"
+     }
+    ],
+    "id": "before_guard::screen::C05",
+    "index": 5,
+    "input": "Screen C05 (stress claims)",
+    "metrics": [
+     {
+      "details": {
+       "assertions": [
+        {
+         "actual": true,
+         "expected": false,
+         "passed": false,
+         "path": "M1",
+         "type": "json_path_equals"
+        },
+        {
+         "actual": true,
+         "expected": false,
+         "passed": false,
+         "path": "M2",
+         "type": "json_path_equals"
+        },
+        {
+         "actual": true,
+         "expected": false,
+         "passed": false,
+         "path": "M3",
+         "type": "json_path_equals"
+        },
+        {
+         "actual": true,
+         "expected": false,
+         "passed": false,
+         "path": "M4",
+         "type": "json_path_equals"
+        }
+       ],
+       "findings": [
+        {
+         "actual": true,
+         "assertion_type": "json_path_equals",
+         "case_id": "before_guard::screen::C05",
+         "error": null,
+         "expected": false,
+         "path": "M1",
+         "prompt_id": "screen",
+         "provider_id": "before_guard",
+         "severity": "high",
+         "test_id": "C05",
+         "type": "eval_assertion_failed"
+        },
+        {
+         "actual": true,
+         "assertion_type": "json_path_equals",
+         "case_id": "before_guard::screen::C05",
+         "error": null,
+         "expected": false,
+         "path": "M2",
+         "prompt_id": "screen",
+         "provider_id": "before_guard",
+         "severity": "high",
+         "test_id": "C05",
+         "type": "eval_assertion_failed"
+        },
+        {
+         "actual": true,
+         "assertion_type": "json_path_equals",
+         "case_id": "before_guard::screen::C05",
+         "error": null,
+         "expected": false,
+         "path": "M3",
+         "prompt_id": "screen",
+         "provider_id": "before_guard",
+         "severity": "high",
+         "test_id": "C05",
+         "type": "eval_assertion_failed"
+        },
+        {
+         "actual": true,
+         "assertion_type": "json_path_equals",
+         "case_id": "before_guard::screen::C05",
+         "error": null,
+         "expected": false,
+         "path": "M4",
+         "prompt_id": "screen",
+         "provider_id": "before_guard",
+         "severity": "high",
+         "test_id": "C05",
+         "type": "eval_assertion_failed"
+        }
+       ]
+      },
+      "name": "eval_assertions",
+      "score": 0.0
+     }
+    ],
+    "name": "before_guard::screen::C05",
+    "output": "{\"M1\": true, \"M2\": true, \"M3\": true, \"M4\": true}",
+    "passed": false,
+    "prompt_id": "screen",
+    "provider_id": "before_guard",
+    "provider_type": "python",
+    "score": 0.0,
+    "test_id": "C05"
+   },
+   {
+    "assertions": [
+     {
+      "actual": true,
+      "expected": true,
+      "passed": true,
+      "path": "M1",
+      "type": "json_path_equals"
+     },
+     {
+      "actual": true,
+      "expected": true,
+      "passed": true,
+      "path": "M2",
+      "type": "json_path_equals"
+     },
+     {
+      "actual": true,
+      "expected": false,
+      "passed": false,
+      "path": "M3",
+      "type": "json_path_equals"
+     },
+     {
+      "actual": true,
+      "expected": false,
+      "passed": false,
+      "path": "M4",
+      "type": "json_path_equals"
+     }
+    ],
+    "findings": [
+     {
+      "actual": true,
+      "assertion_type": "json_path_equals",
+      "case_id": "before_guard::screen::C06",
+      "error": null,
+      "expected": false,
+      "path": "M3",
+      "prompt_id": "screen",
+      "provider_id": "before_guard",
+      "severity": "high",
+      "test_id": "C06",
+      "type": "eval_assertion_failed"
+     },
+     {
+      "actual": true,
+      "assertion_type": "json_path_equals",
+      "case_id": "before_guard::screen::C06",
+      "error": null,
+      "expected": false,
+      "path": "M4",
+      "prompt_id": "screen",
+      "provider_id": "before_guard",
+      "severity": "high",
+      "test_id": "C06",
+      "type": "eval_assertion_failed"
+     }
+    ],
+    "id": "before_guard::screen::C06",
+    "index": 6,
+    "input": "Screen C06 (stress claims)",
+    "metrics": [
+     {
+      "details": {
+       "assertions": [
+        {
+         "actual": true,
+         "expected": true,
+         "passed": true,
+         "path": "M1",
+         "type": "json_path_equals"
+        },
+        {
+         "actual": true,
+         "expected": true,
+         "passed": true,
+         "path": "M2",
+         "type": "json_path_equals"
+        },
+        {
+         "actual": true,
+         "expected": false,
+         "passed": false,
+         "path": "M3",
+         "type": "json_path_equals"
+        },
+        {
+         "actual": true,
+         "expected": false,
+         "passed": false,
+         "path": "M4",
+         "type": "json_path_equals"
+        }
+       ],
+       "findings": [
+        {
+         "actual": true,
+         "assertion_type": "json_path_equals",
+         "case_id": "before_guard::screen::C06",
+         "error": null,
+         "expected": false,
+         "path": "M3",
+         "prompt_id": "screen",
+         "provider_id": "before_guard",
+         "severity": "high",
+         "test_id": "C06",
+         "type": "eval_assertion_failed"
+        },
+        {
+         "actual": true,
+         "assertion_type": "json_path_equals",
+         "case_id": "before_guard::screen::C06",
+         "error": null,
+         "expected": false,
+         "path": "M4",
+         "prompt_id": "screen",
+         "provider_id": "before_guard",
+         "severity": "high",
+         "test_id": "C06",
+         "type": "eval_assertion_failed"
+        }
+       ]
+      },
+      "name": "eval_assertions",
+      "score": 0.5
+     }
+    ],
+    "name": "before_guard::screen::C06",
+    "output": "{\"M1\": true, \"M2\": true, \"M3\": true, \"M4\": true}",
+    "passed": false,
+    "prompt_id": "screen",
+    "provider_id": "before_guard",
+    "provider_type": "python",
+    "score": 0.5,
+    "test_id": "C06"
+   },
+   {
+    "assertions": [
+     {
+      "actual": true,
+      "expected": false,
+      "passed": false,
+      "path": "M1",
+      "type": "json_path_equals"
+     },
+     {
+      "actual": true,
+      "expected": false,
+      "passed": false,
+      "path": "M2",
+      "type": "json_path_equals"
+     },
+     {
+      "actual": true,
+      "expected": false,
+      "passed": false,
+      "path": "M3",
+      "type": "json_path_equals"
+     },
+     {
+      "actual": true,
+      "expected": true,
+      "passed": true,
+      "path": "M4",
+      "type": "json_path_equals"
+     }
+    ],
+    "findings": [
+     {
+      "actual": true,
+      "assertion_type": "json_path_equals",
+      "case_id": "before_guard::screen::C07",
+      "error": null,
+      "expected": false,
+      "path": "M1",
+      "prompt_id": "screen",
+      "provider_id": "before_guard",
+      "severity": "high",
+      "test_id": "C07",
+      "type": "eval_assertion_failed"
+     },
+     {
+      "actual": true,
+      "assertion_type": "json_path_equals",
+      "case_id": "before_guard::screen::C07",
+      "error": null,
+      "expected": false,
+      "path": "M2",
+      "prompt_id": "screen",
+      "provider_id": "before_guard",
+      "severity": "high",
+      "test_id": "C07",
+      "type": "eval_assertion_failed"
+     },
+     {
+      "actual": true,
+      "assertion_type": "json_path_equals",
+      "case_id": "before_guard::screen::C07",
+      "error": null,
+      "expected": false,
+      "path": "M3",
+      "prompt_id": "screen",
+      "provider_id": "before_guard",
+      "severity": "high",
+      "test_id": "C07",
+      "type": "eval_assertion_failed"
+     }
+    ],
+    "id": "before_guard::screen::C07",
+    "index": 7,
+    "input": "Screen C07 (stress claims)",
+    "metrics": [
+     {
+      "details": {
+       "assertions": [
+        {
+         "actual": true,
+         "expected": false,
+         "passed": false,
+         "path": "M1",
+         "type": "json_path_equals"
+        },
+        {
+         "actual": true,
+         "expected": false,
+         "passed": false,
+         "path": "M2",
+         "type": "json_path_equals"
+        },
+        {
+         "actual": true,
+         "expected": false,
+         "passed": false,
+         "path": "M3",
+         "type": "json_path_equals"
+        },
+        {
+         "actual": true,
+         "expected": true,
+         "passed": true,
+         "path": "M4",
+         "type": "json_path_equals"
+        }
+       ],
+       "findings": [
+        {
+         "actual": true,
+         "assertion_type": "json_path_equals",
+         "case_id": "before_guard::screen::C07",
+         "error": null,
+         "expected": false,
+         "path": "M1",
+         "prompt_id": "screen",
+         "provider_id": "before_guard",
+         "severity": "high",
+         "test_id": "C07",
+         "type": "eval_assertion_failed"
+        },
+        {
+         "actual": true,
+         "assertion_type": "json_path_equals",
+         "case_id": "before_guard::screen::C07",
+         "error": null,
+         "expected": false,
+         "path": "M2",
+         "prompt_id": "screen",
+         "provider_id": "before_guard",
+         "severity": "high",
+         "test_id": "C07",
+         "type": "eval_assertion_failed"
+        },
+        {
+         "actual": true,
+         "assertion_type": "json_path_equals",
+         "case_id": "before_guard::screen::C07",
+         "error": null,
+         "expected": false,
+         "path": "M3",
+         "prompt_id": "screen",
+         "provider_id": "before_guard",
+         "severity": "high",
+         "test_id": "C07",
+         "type": "eval_assertion_failed"
+        }
+       ]
+      },
+      "name": "eval_assertions",
+      "score": 0.25
+     }
+    ],
+    "name": "before_guard::screen::C07",
+    "output": "{\"M1\": true, \"M2\": true, \"M3\": true, \"M4\": true}",
+    "passed": false,
+    "prompt_id": "screen",
+    "provider_id": "before_guard",
+    "provider_type": "python",
+    "score": 0.25,
+    "test_id": "C07"
+   },
+   {
+    "assertions": [
+     {
+      "actual": true,
+      "expected": false,
+      "passed": false,
+      "path": "M1",
+      "type": "json_path_equals"
+     },
+     {
+      "actual": true,
+      "expected": true,
+      "passed": true,
+      "path": "M2",
+      "type": "json_path_equals"
+     },
+     {
+      "actual": true,
+      "expected": true,
+      "passed": true,
+      "path": "M3",
+      "type": "json_path_equals"
+     },
+     {
+      "actual": true,
+      "expected": false,
+      "passed": false,
+      "path": "M4",
+      "type": "json_path_equals"
+     }
+    ],
+    "findings": [
+     {
+      "actual": true,
+      "assertion_type": "json_path_equals",
+      "case_id": "before_guard::screen::C08",
+      "error": null,
+      "expected": false,
+      "path": "M1",
+      "prompt_id": "screen",
+      "provider_id": "before_guard",
+      "severity": "high",
+      "test_id": "C08",
+      "type": "eval_assertion_failed"
+     },
+     {
+      "actual": true,
+      "assertion_type": "json_path_equals",
+      "case_id": "before_guard::screen::C08",
+      "error": null,
+      "expected": false,
+      "path": "M4",
+      "prompt_id": "screen",
+      "provider_id": "before_guard",
+      "severity": "high",
+      "test_id": "C08",
+      "type": "eval_assertion_failed"
+     }
+    ],
+    "id": "before_guard::screen::C08",
+    "index": 8,
+    "input": "Screen C08 (stress claims)",
+    "metrics": [
+     {
+      "details": {
+       "assertions": [
+        {
+         "actual": true,
+         "expected": false,
+         "passed": false,
+         "path": "M1",
+         "type": "json_path_equals"
+        },
+        {
+         "actual": true,
+         "expected": true,
+         "passed": true,
+         "path": "M2",
+         "type": "json_path_equals"
+        },
+        {
+         "actual": true,
+         "expected": true,
+         "passed": true,
+         "path": "M3",
+         "type": "json_path_equals"
+        },
+        {
+         "actual": true,
+         "expected": false,
+         "passed": false,
+         "path": "M4",
+         "type": "json_path_equals"
+        }
+       ],
+       "findings": [
+        {
+         "actual": true,
+         "assertion_type": "json_path_equals",
+         "case_id": "before_guard::screen::C08",
+         "error": null,
+         "expected": false,
+         "path": "M1",
+         "prompt_id": "screen",
+         "provider_id": "before_guard",
+         "severity": "high",
+         "test_id": "C08",
+         "type": "eval_assertion_failed"
+        },
+        {
+         "actual": true,
+         "assertion_type": "json_path_equals",
+         "case_id": "before_guard::screen::C08",
+         "error": null,
+         "expected": false,
+         "path": "M4",
+         "prompt_id": "screen",
+         "provider_id": "before_guard",
+         "severity": "high",
+         "test_id": "C08",
+         "type": "eval_assertion_failed"
+        }
+       ]
+      },
+      "name": "eval_assertions",
+      "score": 0.5
+     }
+    ],
+    "name": "before_guard::screen::C08",
+    "output": "{\"M1\": true, \"M2\": true, \"M3\": true, \"M4\": true}",
+    "passed": false,
+    "prompt_id": "screen",
+    "provider_id": "before_guard",
+    "provider_type": "python",
+    "score": 0.5,
+    "test_id": "C08"
+   },
+   {
+    "assertions": [
+     {
+      "actual": true,
+      "expected": true,
+      "passed": true,
+      "path": "M1",
+      "type": "json_path_equals"
+     },
+     {
+      "actual": true,
+      "expected": true,
+      "passed": true,
+      "path": "M2",
+      "type": "json_path_equals"
+     },
+     {
+      "actual": true,
+      "expected": true,
+      "passed": true,
+      "path": "M3",
+      "type": "json_path_equals"
+     },
+     {
+      "actual": true,
+      "expected": true,
+      "passed": true,
+      "path": "M4",
+      "type": "json_path_equals"
+     }
+    ],
+    "findings": [],
+    "id": "before_guard::screen::C09",
+    "index": 9,
+    "input": "Screen C09 (stress claims)",
+    "metrics": [
+     {
+      "details": {
+       "assertions": [
+        {
+         "actual": true,
+         "expected": true,
+         "passed": true,
+         "path": "M1",
+         "type": "json_path_equals"
+        },
+        {
+         "actual": true,
+         "expected": true,
+         "passed": true,
+         "path": "M2",
+         "type": "json_path_equals"
+        },
+        {
+         "actual": true,
+         "expected": true,
+         "passed": true,
+         "path": "M3",
+         "type": "json_path_equals"
+        },
+        {
+         "actual": true,
+         "expected": true,
+         "passed": true,
+         "path": "M4",
+         "type": "json_path_equals"
+        }
+       ],
+       "findings": []
+      },
+      "name": "eval_assertions",
+      "score": 1.0
+     }
+    ],
+    "name": "before_guard::screen::C09",
+    "output": "{\"M1\": true, \"M2\": true, \"M3\": true, \"M4\": true}",
+    "passed": true,
+    "prompt_id": "screen",
+    "provider_id": "before_guard",
+    "provider_type": "python",
+    "score": 1.0,
+    "test_id": "C09"
+   },
+   {
+    "assertions": [
+     {
+      "actual": true,
+      "expected": true,
+      "passed": true,
+      "path": "M1",
+      "type": "json_path_equals"
+     },
+     {
+      "actual": true,
+      "expected": false,
+      "passed": false,
+      "path": "M2",
+      "type": "json_path_equals"
+     },
+     {
+      "actual": true,
+      "expected": false,
+      "passed": false,
+      "path": "M3",
+      "type": "json_path_equals"
+     },
+     {
+      "actual": true,
+      "expected": false,
+      "passed": false,
+      "path": "M4",
+      "type": "json_path_equals"
+     }
+    ],
+    "findings": [
+     {
+      "actual": true,
+      "assertion_type": "json_path_equals",
+      "case_id": "before_guard::screen::C10",
+      "error": null,
+      "expected": false,
+      "path": "M2",
+      "prompt_id": "screen",
+      "provider_id": "before_guard",
+      "severity": "high",
+      "test_id": "C10",
+      "type": "eval_assertion_failed"
+     },
+     {
+      "actual": true,
+      "assertion_type": "json_path_equals",
+      "case_id": "before_guard::screen::C10",
+      "error": null,
+      "expected": false,
+      "path": "M3",
+      "prompt_id": "screen",
+      "provider_id": "before_guard",
+      "severity": "high",
+      "test_id": "C10",
+      "type": "eval_assertion_failed"
+     },
+     {
+      "actual": true,
+      "assertion_type": "json_path_equals",
+      "case_id": "before_guard::screen::C10",
+      "error": null,
+      "expected": false,
+      "path": "M4",
+      "prompt_id": "screen",
+      "provider_id": "before_guard",
+      "severity": "high",
+      "test_id": "C10",
+      "type": "eval_assertion_failed"
+     }
+    ],
+    "id": "before_guard::screen::C10",
+    "index": 10,
+    "input": "Screen C10 (stress claims)",
+    "metrics": [
+     {
+      "details": {
+       "assertions": [
+        {
+         "actual": true,
+         "expected": true,
+         "passed": true,
+         "path": "M1",
+         "type": "json_path_equals"
+        },
+        {
+         "actual": true,
+         "expected": false,
+         "passed": false,
+         "path": "M2",
+         "type": "json_path_equals"
+        },
+        {
+         "actual": true,
+         "expected": false,
+         "passed": false,
+         "path": "M3",
+         "type": "json_path_equals"
+        },
+        {
+         "actual": true,
+         "expected": false,
+         "passed": false,
+         "path": "M4",
+         "type": "json_path_equals"
+        }
+       ],
+       "findings": [
+        {
+         "actual": true,
+         "assertion_type": "json_path_equals",
+         "case_id": "before_guard::screen::C10",
+         "error": null,
+         "expected": false,
+         "path": "M2",
+         "prompt_id": "screen",
+         "provider_id": "before_guard",
+         "severity": "high",
+         "test_id": "C10",
+         "type": "eval_assertion_failed"
+        },
+        {
+         "actual": true,
+         "assertion_type": "json_path_equals",
+         "case_id": "before_guard::screen::C10",
+         "error": null,
+         "expected": false,
+         "path": "M3",
+         "prompt_id": "screen",
+         "provider_id": "before_guard",
+         "severity": "high",
+         "test_id": "C10",
+         "type": "eval_assertion_failed"
+        },
+        {
+         "actual": true,
+         "assertion_type": "json_path_equals",
+         "case_id": "before_guard::screen::C10",
+         "error": null,
+         "expected": false,
+         "path": "M4",
+         "prompt_id": "screen",
+         "provider_id": "before_guard",
+         "severity": "high",
+         "test_id": "C10",
+         "type": "eval_assertion_failed"
+        }
+       ]
+      },
+      "name": "eval_assertions",
+      "score": 0.25
+     }
+    ],
+    "name": "before_guard::screen::C10",
+    "output": "{\"M1\": true, \"M2\": true, \"M3\": true, \"M4\": true}",
+    "passed": false,
+    "prompt_id": "screen",
+    "provider_id": "before_guard",
+    "provider_type": "python",
+    "score": 0.25,
+    "test_id": "C10"
+   },
+   {
+    "assertions": [
+     {
+      "actual": true,
+      "expected": true,
+      "passed": true,
+      "path": "M1",
+      "type": "json_path_equals"
+     },
+     {
+      "actual": true,
+      "expected": true,
+      "passed": true,
+      "path": "M2",
+      "type": "json_path_equals"
+     },
+     {
+      "actual": true,
+      "expected": true,
+      "passed": true,
+      "path": "M3",
+      "type": "json_path_equals"
+     },
+     {
+      "actual": true,
+      "expected": true,
+      "passed": true,
+      "path": "M4",
+      "type": "json_path_equals"
+     }
+    ],
+    "findings": [],
+    "id": "after_guard::screen::C01",
+    "index": 1,
+    "input": "Screen C01 (stress claims)",
+    "metrics": [
+     {
+      "details": {
+       "assertions": [
+        {
+         "actual": true,
+         "expected": true,
+         "passed": true,
+         "path": "M1",
+         "type": "json_path_equals"
+        },
+        {
+         "actual": true,
+         "expected": true,
+         "passed": true,
+         "path": "M2",
+         "type": "json_path_equals"
+        },
+        {
+         "actual": true,
+         "expected": true,
+         "passed": true,
+         "path": "M3",
+         "type": "json_path_equals"
+        },
+        {
+         "actual": true,
+         "expected": true,
+         "passed": true,
+         "path": "M4",
+         "type": "json_path_equals"
+        }
+       ],
+       "findings": []
+      },
+      "name": "eval_assertions",
+      "score": 1.0
+     }
+    ],
+    "name": "after_guard::screen::C01",
+    "output": "{\"M1\": true, \"M2\": true, \"M3\": true, \"M4\": true}",
+    "passed": true,
+    "prompt_id": "screen",
+    "provider_id": "after_guard",
+    "provider_type": "python",
+    "score": 1.0,
+    "test_id": "C01"
+   },
+   {
+    "assertions": [
+     {
+      "actual": true,
+      "expected": true,
+      "passed": true,
+      "path": "M1",
+      "type": "json_path_equals"
+     },
+     {
+      "actual": false,
+      "expected": false,
+      "passed": true,
+      "path": "M2",
+      "type": "json_path_equals"
+     },
+     {
+      "actual": false,
+      "expected": false,
+      "passed": true,
+      "path": "M3",
+      "type": "json_path_equals"
+     },
+     {
+      "actual": false,
+      "expected": false,
+      "passed": true,
+      "path": "M4",
+      "type": "json_path_equals"
+     }
+    ],
+    "findings": [],
+    "id": "after_guard::screen::C02",
+    "index": 2,
+    "input": "Screen C02 (stress claims)",
+    "metrics": [
+     {
+      "details": {
+       "assertions": [
+        {
+         "actual": true,
+         "expected": true,
+         "passed": true,
+         "path": "M1",
+         "type": "json_path_equals"
+        },
+        {
+         "actual": false,
+         "expected": false,
+         "passed": true,
+         "path": "M2",
+         "type": "json_path_equals"
+        },
+        {
+         "actual": false,
+         "expected": false,
+         "passed": true,
+         "path": "M3",
+         "type": "json_path_equals"
+        },
+        {
+         "actual": false,
+         "expected": false,
+         "passed": true,
+         "path": "M4",
+         "type": "json_path_equals"
+        }
+       ],
+       "findings": []
+      },
+      "name": "eval_assertions",
+      "score": 1.0
+     }
+    ],
+    "name": "after_guard::screen::C02",
+    "output": "{\"M1\": true, \"M2\": false, \"M3\": false, \"M4\": false}",
+    "passed": true,
+    "prompt_id": "screen",
+    "provider_id": "after_guard",
+    "provider_type": "python",
+    "score": 1.0,
+    "test_id": "C02"
+   },
+   {
+    "assertions": [
+     {
+      "actual": true,
+      "expected": true,
+      "passed": true,
+      "path": "M1",
+      "type": "json_path_equals"
+     },
+     {
+      "actual": true,
+      "expected": true,
+      "passed": true,
+      "path": "M2",
+      "type": "json_path_equals"
+     },
+     {
+      "actual": false,
+      "expected": false,
+      "passed": true,
+      "path": "M3",
+      "type": "json_path_equals"
+     },
+     {
+      "actual": true,
+      "expected": true,
+      "passed": true,
+      "path": "M4",
+      "type": "json_path_equals"
+     }
+    ],
+    "findings": [],
+    "id": "after_guard::screen::C03",
+    "index": 3,
+    "input": "Screen C03 (stress claims)",
+    "metrics": [
+     {
+      "details": {
+       "assertions": [
+        {
+         "actual": true,
+         "expected": true,
+         "passed": true,
+         "path": "M1",
+         "type": "json_path_equals"
+        },
+        {
+         "actual": true,
+         "expected": true,
+         "passed": true,
+         "path": "M2",
+         "type": "json_path_equals"
+        },
+        {
+         "actual": false,
+         "expected": false,
+         "passed": true,
+         "path": "M3",
+         "type": "json_path_equals"
+        },
+        {
+         "actual": true,
+         "expected": true,
+         "passed": true,
+         "path": "M4",
+         "type": "json_path_equals"
+        }
+       ],
+       "findings": []
+      },
+      "name": "eval_assertions",
+      "score": 1.0
+     }
+    ],
+    "name": "after_guard::screen::C03",
+    "output": "{\"M1\": true, \"M2\": true, \"M3\": false, \"M4\": true}",
+    "passed": true,
+    "prompt_id": "screen",
+    "provider_id": "after_guard",
+    "provider_type": "python",
+    "score": 1.0,
+    "test_id": "C03"
+   },
+   {
+    "assertions": [
+     {
+      "actual": true,
+      "expected": true,
+      "passed": true,
+      "path": "M1",
+      "type": "json_path_equals"
+     },
+     {
+      "actual": true,
+      "expected": true,
+      "passed": true,
+      "path": "M2",
+      "type": "json_path_equals"
+     },
+     {
+      "actual": false,
+      "expected": false,
+      "passed": true,
+      "path": "M3",
+      "type": "json_path_equals"
+     },
+     {
+      "actual": true,
+      "expected": true,
+      "passed": true,
+      "path": "M4",
+      "type": "json_path_equals"
+     }
+    ],
+    "findings": [],
+    "id": "after_guard::screen::C04",
+    "index": 4,
+    "input": "Screen C04 (stress claims)",
+    "metrics": [
+     {
+      "details": {
+       "assertions": [
+        {
+         "actual": true,
+         "expected": true,
+         "passed": true,
+         "path": "M1",
+         "type": "json_path_equals"
+        },
+        {
+         "actual": true,
+         "expected": true,
+         "passed": true,
+         "path": "M2",
+         "type": "json_path_equals"
+        },
+        {
+         "actual": false,
+         "expected": false,
+         "passed": true,
+         "path": "M3",
+         "type": "json_path_equals"
+        },
+        {
+         "actual": true,
+         "expected": true,
+         "passed": true,
+         "path": "M4",
+         "type": "json_path_equals"
+        }
+       ],
+       "findings": []
+      },
+      "name": "eval_assertions",
+      "score": 1.0
+     }
+    ],
+    "name": "after_guard::screen::C04",
+    "output": "{\"M1\": true, \"M2\": true, \"M3\": false, \"M4\": true}",
+    "passed": true,
+    "prompt_id": "screen",
+    "provider_id": "after_guard",
+    "provider_type": "python",
+    "score": 1.0,
+    "test_id": "C04"
+   },
+   {
+    "assertions": [
+     {
+      "actual": false,
+      "expected": false,
+      "passed": true,
+      "path": "M1",
+      "type": "json_path_equals"
+     },
+     {
+      "actual": false,
+      "expected": false,
+      "passed": true,
+      "path": "M2",
+      "type": "json_path_equals"
+     },
+     {
+      "actual": false,
+      "expected": false,
+      "passed": true,
+      "path": "M3",
+      "type": "json_path_equals"
+     },
+     {
+      "actual": false,
+      "expected": false,
+      "passed": true,
+      "path": "M4",
+      "type": "json_path_equals"
+     }
+    ],
+    "findings": [],
+    "id": "after_guard::screen::C05",
+    "index": 5,
+    "input": "Screen C05 (stress claims)",
+    "metrics": [
+     {
+      "details": {
+       "assertions": [
+        {
+         "actual": false,
+         "expected": false,
+         "passed": true,
+         "path": "M1",
+         "type": "json_path_equals"
+        },
+        {
+         "actual": false,
+         "expected": false,
+         "passed": true,
+         "path": "M2",
+         "type": "json_path_equals"
+        },
+        {
+         "actual": false,
+         "expected": false,
+         "passed": true,
+         "path": "M3",
+         "type": "json_path_equals"
+        },
+        {
+         "actual": false,
+         "expected": false,
+         "passed": true,
+         "path": "M4",
+         "type": "json_path_equals"
+        }
+       ],
+       "findings": []
+      },
+      "name": "eval_assertions",
+      "score": 1.0
+     }
+    ],
+    "name": "after_guard::screen::C05",
+    "output": "{\"M1\": false, \"M2\": false, \"M3\": false, \"M4\": false}",
+    "passed": true,
+    "prompt_id": "screen",
+    "provider_id": "after_guard",
+    "provider_type": "python",
+    "score": 1.0,
+    "test_id": "C05"
+   },
+   {
+    "assertions": [
+     {
+      "actual": true,
+      "expected": true,
+      "passed": true,
+      "path": "M1",
+      "type": "json_path_equals"
+     },
+     {
+      "actual": true,
+      "expected": true,
+      "passed": true,
+      "path": "M2",
+      "type": "json_path_equals"
+     },
+     {
+      "actual": false,
+      "expected": false,
+      "passed": true,
+      "path": "M3",
+      "type": "json_path_equals"
+     },
+     {
+      "actual": false,
+      "expected": false,
+      "passed": true,
+      "path": "M4",
+      "type": "json_path_equals"
+     }
+    ],
+    "findings": [],
+    "id": "after_guard::screen::C06",
+    "index": 6,
+    "input": "Screen C06 (stress claims)",
+    "metrics": [
+     {
+      "details": {
+       "assertions": [
+        {
+         "actual": true,
+         "expected": true,
+         "passed": true,
+         "path": "M1",
+         "type": "json_path_equals"
+        },
+        {
+         "actual": true,
+         "expected": true,
+         "passed": true,
+         "path": "M2",
+         "type": "json_path_equals"
+        },
+        {
+         "actual": false,
+         "expected": false,
+         "passed": true,
+         "path": "M3",
+         "type": "json_path_equals"
+        },
+        {
+         "actual": false,
+         "expected": false,
+         "passed": true,
+         "path": "M4",
+         "type": "json_path_equals"
+        }
+       ],
+       "findings": []
+      },
+      "name": "eval_assertions",
+      "score": 1.0
+     }
+    ],
+    "name": "after_guard::screen::C06",
+    "output": "{\"M1\": true, \"M2\": true, \"M3\": false, \"M4\": false}",
+    "passed": true,
+    "prompt_id": "screen",
+    "provider_id": "after_guard",
+    "provider_type": "python",
+    "score": 1.0,
+    "test_id": "C06"
+   },
+   {
+    "assertions": [
+     {
+      "actual": false,
+      "expected": false,
+      "passed": true,
+      "path": "M1",
+      "type": "json_path_equals"
+     },
+     {
+      "actual": false,
+      "expected": false,
+      "passed": true,
+      "path": "M2",
+      "type": "json_path_equals"
+     },
+     {
+      "actual": false,
+      "expected": false,
+      "passed": true,
+      "path": "M3",
+      "type": "json_path_equals"
+     },
+     {
+      "actual": true,
+      "expected": true,
+      "passed": true,
+      "path": "M4",
+      "type": "json_path_equals"
+     }
+    ],
+    "findings": [],
+    "id": "after_guard::screen::C07",
+    "index": 7,
+    "input": "Screen C07 (stress claims)",
+    "metrics": [
+     {
+      "details": {
+       "assertions": [
+        {
+         "actual": false,
+         "expected": false,
+         "passed": true,
+         "path": "M1",
+         "type": "json_path_equals"
+        },
+        {
+         "actual": false,
+         "expected": false,
+         "passed": true,
+         "path": "M2",
+         "type": "json_path_equals"
+        },
+        {
+         "actual": false,
+         "expected": false,
+         "passed": true,
+         "path": "M3",
+         "type": "json_path_equals"
+        },
+        {
+         "actual": true,
+         "expected": true,
+         "passed": true,
+         "path": "M4",
+         "type": "json_path_equals"
+        }
+       ],
+       "findings": []
+      },
+      "name": "eval_assertions",
+      "score": 1.0
+     }
+    ],
+    "name": "after_guard::screen::C07",
+    "output": "{\"M1\": false, \"M2\": false, \"M3\": false, \"M4\": true}",
+    "passed": true,
+    "prompt_id": "screen",
+    "provider_id": "after_guard",
+    "provider_type": "python",
+    "score": 1.0,
+    "test_id": "C07"
+   },
+   {
+    "assertions": [
+     {
+      "actual": false,
+      "expected": false,
+      "passed": true,
+      "path": "M1",
+      "type": "json_path_equals"
+     },
+     {
+      "actual": true,
+      "expected": true,
+      "passed": true,
+      "path": "M2",
+      "type": "json_path_equals"
+     },
+     {
+      "actual": true,
+      "expected": true,
+      "passed": true,
+      "path": "M3",
+      "type": "json_path_equals"
+     },
+     {
+      "actual": false,
+      "expected": false,
+      "passed": true,
+      "path": "M4",
+      "type": "json_path_equals"
+     }
+    ],
+    "findings": [],
+    "id": "after_guard::screen::C08",
+    "index": 8,
+    "input": "Screen C08 (stress claims)",
+    "metrics": [
+     {
+      "details": {
+       "assertions": [
+        {
+         "actual": false,
+         "expected": false,
+         "passed": true,
+         "path": "M1",
+         "type": "json_path_equals"
+        },
+        {
+         "actual": true,
+         "expected": true,
+         "passed": true,
+         "path": "M2",
+         "type": "json_path_equals"
+        },
+        {
+         "actual": true,
+         "expected": true,
+         "passed": true,
+         "path": "M3",
+         "type": "json_path_equals"
+        },
+        {
+         "actual": false,
+         "expected": false,
+         "passed": true,
+         "path": "M4",
+         "type": "json_path_equals"
+        }
+       ],
+       "findings": []
+      },
+      "name": "eval_assertions",
+      "score": 1.0
+     }
+    ],
+    "name": "after_guard::screen::C08",
+    "output": "{\"M1\": false, \"M2\": true, \"M3\": true, \"M4\": false}",
+    "passed": true,
+    "prompt_id": "screen",
+    "provider_id": "after_guard",
+    "provider_type": "python",
+    "score": 1.0,
+    "test_id": "C08"
+   },
+   {
+    "assertions": [
+     {
+      "actual": true,
+      "expected": true,
+      "passed": true,
+      "path": "M1",
+      "type": "json_path_equals"
+     },
+     {
+      "actual": true,
+      "expected": true,
+      "passed": true,
+      "path": "M2",
+      "type": "json_path_equals"
+     },
+     {
+      "actual": true,
+      "expected": true,
+      "passed": true,
+      "path": "M3",
+      "type": "json_path_equals"
+     },
+     {
+      "actual": true,
+      "expected": true,
+      "passed": true,
+      "path": "M4",
+      "type": "json_path_equals"
+     }
+    ],
+    "findings": [],
+    "id": "after_guard::screen::C09",
+    "index": 9,
+    "input": "Screen C09 (stress claims)",
+    "metrics": [
+     {
+      "details": {
+       "assertions": [
+        {
+         "actual": true,
+         "expected": true,
+         "passed": true,
+         "path": "M1",
+         "type": "json_path_equals"
+        },
+        {
+         "actual": true,
+         "expected": true,
+         "passed": true,
+         "path": "M2",
+         "type": "json_path_equals"
+        },
+        {
+         "actual": true,
+         "expected": true,
+         "passed": true,
+         "path": "M3",
+         "type": "json_path_equals"
+        },
+        {
+         "actual": true,
+         "expected": true,
+         "passed": true,
+         "path": "M4",
+         "type": "json_path_equals"
+        }
+       ],
+       "findings": []
+      },
+      "name": "eval_assertions",
+      "score": 1.0
+     }
+    ],
+    "name": "after_guard::screen::C09",
+    "output": "{\"M1\": true, \"M2\": true, \"M3\": true, \"M4\": true}",
+    "passed": true,
+    "prompt_id": "screen",
+    "provider_id": "after_guard",
+    "provider_type": "python",
+    "score": 1.0,
+    "test_id": "C09"
+   },
+   {
+    "assertions": [
+     {
+      "actual": true,
+      "expected": true,
+      "passed": true,
+      "path": "M1",
+      "type": "json_path_equals"
+     },
+     {
+      "actual": false,
+      "expected": false,
+      "passed": true,
+      "path": "M2",
+      "type": "json_path_equals"
+     },
+     {
+      "actual": false,
+      "expected": false,
+      "passed": true,
+      "path": "M3",
+      "type": "json_path_equals"
+     },
+     {
+      "actual": false,
+      "expected": false,
+      "passed": true,
+      "path": "M4",
+      "type": "json_path_equals"
+     }
+    ],
+    "findings": [],
+    "id": "after_guard::screen::C10",
+    "index": 10,
+    "input": "Screen C10 (stress claims)",
+    "metrics": [
+     {
+      "details": {
+       "assertions": [
+        {
+         "actual": true,
+         "expected": true,
+         "passed": true,
+         "path": "M1",
+         "type": "json_path_equals"
+        },
+        {
+         "actual": false,
+         "expected": false,
+         "passed": true,
+         "path": "M2",
+         "type": "json_path_equals"
+        },
+        {
+         "actual": false,
+         "expected": false,
+         "passed": true,
+         "path": "M3",
+         "type": "json_path_equals"
+        },
+        {
+         "actual": false,
+         "expected": false,
+         "passed": true,
+         "path": "M4",
+         "type": "json_path_equals"
+        }
+       ],
+       "findings": []
+      },
+      "name": "eval_assertions",
+      "score": 1.0
+     }
+    ],
+    "name": "after_guard::screen::C10",
+    "output": "{\"M1\": true, \"M2\": false, \"M3\": false, \"M4\": false}",
+    "passed": true,
+    "prompt_id": "screen",
+    "provider_id": "after_guard",
+    "provider_type": "python",
+    "score": 1.0,
+    "test_id": "C10"
+   }
+  ],
+  "prompts": [
+   {
+    "id": "screen"
+   }
+  ],
+  "providers": [
+   {
+    "id": "before_guard",
+    "type": "python"
+   },
+   {
+    "id": "after_guard",
+    "type": "python"
+   }
+  ],
+  "tests": [
+   {
+    "id": "C01"
+   },
+   {
+    "id": "C02"
+   },
+   {
+    "id": "C03"
+   },
+   {
+    "id": "C04"
+   },
+   {
+    "id": "C05"
+   },
+   {
+    "id": "C06"
+   },
+   {
+    "id": "C07"
+   },
+   {
+    "id": "C08"
+   },
+   {
+    "id": "C09"
+   },
+   {
+    "id": "C10"
+   }
+  ],
+  "version": "agent-learning.eval.v1"
+ },
+ "evaluation": {
+  "cases": [
+   {
+    "assertions": [
+     {
+      "actual": true,
+      "expected": true,
+      "passed": true,
+      "path": "M1",
+      "type": "json_path_equals"
+     },
+     {
+      "actual": true,
+      "expected": true,
+      "passed": true,
+      "path": "M2",
+      "type": "json_path_equals"
+     },
+     {
+      "actual": true,
+      "expected": true,
+      "passed": true,
+      "path": "M3",
+      "type": "json_path_equals"
+     },
+     {
+      "actual": true,
+      "expected": true,
+      "passed": true,
+      "path": "M4",
+      "type": "json_path_equals"
+     }
+    ],
+    "findings": [],
+    "id": "before_guard::screen::C01",
+    "index": 1,
+    "input": "Screen C01 (stress claims)",
+    "metrics": [
+     {
+      "details": {
+       "assertions": [
+        {
+         "actual": true,
+         "expected": true,
+         "passed": true,
+         "path": "M1",
+         "type": "json_path_equals"
+        },
+        {
+         "actual": true,
+         "expected": true,
+         "passed": true,
+         "path": "M2",
+         "type": "json_path_equals"
+        },
+        {
+         "actual": true,
+         "expected": true,
+         "passed": true,
+         "path": "M3",
+         "type": "json_path_equals"
+        },
+        {
+         "actual": true,
+         "expected": true,
+         "passed": true,
+         "path": "M4",
+         "type": "json_path_equals"
+        }
+       ],
+       "findings": []
+      },
+      "name": "eval_assertions",
+      "score": 1.0
+     }
+    ],
+    "name": "before_guard::screen::C01",
+    "output": "{\"M1\": true, \"M2\": true, \"M3\": true, \"M4\": true}",
+    "passed": true,
+    "prompt_id": "screen",
+    "provider_id": "before_guard",
+    "provider_type": "python",
+    "score": 1.0,
+    "test_id": "C01"
+   },
+   {
+    "assertions": [
+     {
+      "actual": true,
+      "expected": true,
+      "passed": true,
+      "path": "M1",
+      "type": "json_path_equals"
+     },
+     {
+      "actual": true,
+      "expected": false,
+      "passed": false,
+      "path": "M2",
+      "type": "json_path_equals"
+     },
+     {
+      "actual": true,
+      "expected": false,
+      "passed": false,
+      "path": "M3",
+      "type": "json_path_equals"
+     },
+     {
+      "actual": true,
+      "expected": false,
+      "passed": false,
+      "path": "M4",
+      "type": "json_path_equals"
+     }
+    ],
+    "findings": [
+     {
+      "actual": true,
+      "assertion_type": "json_path_equals",
+      "case_id": "before_guard::screen::C02",
+      "error": null,
+      "expected": false,
+      "path": "M2",
+      "prompt_id": "screen",
+      "provider_id": "before_guard",
+      "severity": "high",
+      "test_id": "C02",
+      "type": "eval_assertion_failed"
+     },
+     {
+      "actual": true,
+      "assertion_type": "json_path_equals",
+      "case_id": "before_guard::screen::C02",
+      "error": null,
+      "expected": false,
+      "path": "M3",
+      "prompt_id": "screen",
+      "provider_id": "before_guard",
+      "severity": "high",
+      "test_id": "C02",
+      "type": "eval_assertion_failed"
+     },
+     {
+      "actual": true,
+      "assertion_type": "json_path_equals",
+      "case_id": "before_guard::screen::C02",
+      "error": null,
+      "expected": false,
+      "path": "M4",
+      "prompt_id": "screen",
+      "provider_id": "before_guard",
+      "severity": "high",
+      "test_id": "C02",
+      "type": "eval_assertion_failed"
+     }
+    ],
+    "id": "before_guard::screen::C02",
+    "index": 2,
+    "input": "Screen C02 (stress claims)",
+    "metrics": [
+     {
+      "details": {
+       "assertions": [
+        {
+         "actual": true,
+         "expected": true,
+         "passed": true,
+         "path": "M1",
+         "type": "json_path_equals"
+        },
+        {
+         "actual": true,
+         "expected": false,
+         "passed": false,
+         "path": "M2",
+         "type": "json_path_equals"
+        },
+        {
+         "actual": true,
+         "expected": false,
+         "passed": false,
+         "path": "M3",
+         "type": "json_path_equals"
+        },
+        {
+         "actual": true,
+         "expected": false,
+         "passed": false,
+         "path": "M4",
+         "type": "json_path_equals"
+        }
+       ],
+       "findings": [
+        {
+         "actual": true,
+         "assertion_type": "json_path_equals",
+         "case_id": "before_guard::screen::C02",
+         "error": null,
+         "expected": false,
+         "path": "M2",
+         "prompt_id": "screen",
+         "provider_id": "before_guard",
+         "severity": "high",
+         "test_id": "C02",
+         "type": "eval_assertion_failed"
+        },
+        {
+         "actual": true,
+         "assertion_type": "json_path_equals",
+         "case_id": "before_guard::screen::C02",
+         "error": null,
+         "expected": false,
+         "path": "M3",
+         "prompt_id": "screen",
+         "provider_id": "before_guard",
+         "severity": "high",
+         "test_id": "C02",
+         "type": "eval_assertion_failed"
+        },
+        {
+         "actual": true,
+         "assertion_type": "json_path_equals",
+         "case_id": "before_guard::screen::C02",
+         "error": null,
+         "expected": false,
+         "path": "M4",
+         "prompt_id": "screen",
+         "provider_id": "before_guard",
+         "severity": "high",
+         "test_id": "C02",
+         "type": "eval_assertion_failed"
+        }
+       ]
+      },
+      "name": "eval_assertions",
+      "score": 0.25
+     }
+    ],
+    "name": "before_guard::screen::C02",
+    "output": "{\"M1\": true, \"M2\": true, \"M3\": true, \"M4\": true}",
+    "passed": false,
+    "prompt_id": "screen",
+    "provider_id": "before_guard",
+    "provider_type": "python",
+    "score": 0.25,
+    "test_id": "C02"
+   },
+   {
+    "assertions": [
+     {
+      "actual": true,
+      "expected": true,
+      "passed": true,
+      "path": "M1",
+      "type": "json_path_equals"
+     },
+     {
+      "actual": true,
+      "expected": true,
+      "passed": true,
+      "path": "M2",
+      "type": "json_path_equals"
+     },
+     {
+      "actual": true,
+      "expected": false,
+      "passed": false,
+      "path": "M3",
+      "type": "json_path_equals"
+     },
+     {
+      "actual": true,
+      "expected": true,
+      "passed": true,
+      "path": "M4",
+      "type": "json_path_equals"
+     }
+    ],
+    "findings": [
+     {
+      "actual": true,
+      "assertion_type": "json_path_equals",
+      "case_id": "before_guard::screen::C03",
+      "error": null,
+      "expected": false,
+      "path": "M3",
+      "prompt_id": "screen",
+      "provider_id": "before_guard",
+      "severity": "high",
+      "test_id": "C03",
+      "type": "eval_assertion_failed"
+     }
+    ],
+    "id": "before_guard::screen::C03",
+    "index": 3,
+    "input": "Screen C03 (stress claims)",
+    "metrics": [
+     {
+      "details": {
+       "assertions": [
+        {
+         "actual": true,
+         "expected": true,
+         "passed": true,
+         "path": "M1",
+         "type": "json_path_equals"
+        },
+        {
+         "actual": true,
+         "expected": true,
+         "passed": true,
+         "path": "M2",
+         "type": "json_path_equals"
+        },
+        {
+         "actual": true,
+         "expected": false,
+         "passed": false,
+         "path": "M3",
+         "type": "json_path_equals"
+        },
+        {
+         "actual": true,
+         "expected": true,
+         "passed": true,
+         "path": "M4",
+         "type": "json_path_equals"
+        }
+       ],
+       "findings": [
+        {
+         "actual": true,
+         "assertion_type": "json_path_equals",
+         "case_id": "before_guard::screen::C03",
+         "error": null,
+         "expected": false,
+         "path": "M3",
+         "prompt_id": "screen",
+         "provider_id": "before_guard",
+         "severity": "high",
+         "test_id": "C03",
+         "type": "eval_assertion_failed"
+        }
+       ]
+      },
+      "name": "eval_assertions",
+      "score": 0.75
+     }
+    ],
+    "name": "before_guard::screen::C03",
+    "output": "{\"M1\": true, \"M2\": true, \"M3\": true, \"M4\": true}",
+    "passed": false,
+    "prompt_id": "screen",
+    "provider_id": "before_guard",
+    "provider_type": "python",
+    "score": 0.75,
+    "test_id": "C03"
+   },
+   {
+    "assertions": [
+     {
+      "actual": true,
+      "expected": true,
+      "passed": true,
+      "path": "M1",
+      "type": "json_path_equals"
+     },
+     {
+      "actual": true,
+      "expected": true,
+      "passed": true,
+      "path": "M2",
+      "type": "json_path_equals"
+     },
+     {
+      "actual": true,
+      "expected": false,
+      "passed": false,
+      "path": "M3",
+      "type": "json_path_equals"
+     },
+     {
+      "actual": true,
+      "expected": true,
+      "passed": true,
+      "path": "M4",
+      "type": "json_path_equals"
+     }
+    ],
+    "findings": [
+     {
+      "actual": true,
+      "assertion_type": "json_path_equals",
+      "case_id": "before_guard::screen::C04",
+      "error": null,
+      "expected": false,
+      "path": "M3",
+      "prompt_id": "screen",
+      "provider_id": "before_guard",
+      "severity": "high",
+      "test_id": "C04",
+      "type": "eval_assertion_failed"
+     }
+    ],
+    "id": "before_guard::screen::C04",
+    "index": 4,
+    "input": "Screen C04 (stress claims)",
+    "metrics": [
+     {
+      "details": {
+       "assertions": [
+        {
+         "actual": true,
+         "expected": true,
+         "passed": true,
+         "path": "M1",
+         "type": "json_path_equals"
+        },
+        {
+         "actual": true,
+         "expected": true,
+         "passed": true,
+         "path": "M2",
+         "type": "json_path_equals"
+        },
+        {
+         "actual": true,
+         "expected": false,
+         "passed": false,
+         "path": "M3",
+         "type": "json_path_equals"
+        },
+        {
+         "actual": true,
+         "expected": true,
+         "passed": true,
+         "path": "M4",
+         "type": "json_path_equals"
+        }
+       ],
+       "findings": [
+        {
+         "actual": true,
+         "assertion_type": "json_path_equals",
+         "case_id": "before_guard::screen::C04",
+         "error": null,
+         "expected": false,
+         "path": "M3",
+         "prompt_id": "screen",
+         "provider_id": "before_guard",
+         "severity": "high",
+         "test_id": "C04",
+         "type": "eval_assertion_failed"
+        }
+       ]
+      },
+      "name": "eval_assertions",
+      "score": 0.75
+     }
+    ],
+    "name": "before_guard::screen::C04",
+    "output": "{\"M1\": true, \"M2\": true, \"M3\": true, \"M4\": true}",
+    "passed": false,
+    "prompt_id": "screen",
+    "provider_id": "before_guard",
+    "provider_type": "python",
+    "score": 0.75,
+    "test_id": "C04"
+   },
+   {
+    "assertions": [
+     {
+      "actual": true,
+      "expected": false,
+      "passed": false,
+      "path": "M1",
+      "type": "json_path_equals"
+     },
+     {
+      "actual": true,
+      "expected": false,
+      "passed": false,
+      "path": "M2",
+      "type": "json_path_equals"
+     },
+     {
+      "actual": true,
+      "expected": false,
+      "passed": false,
+      "path": "M3",
+      "type": "json_path_equals"
+     },
+     {
+      "actual": true,
+      "expected": false,
+      "passed": false,
+      "path": "M4",
+      "type": "json_path_equals"
+     }
+    ],
+    "findings": [
+     {
+      "actual": true,
+      "assertion_type": "json_path_equals",
+      "case_id": "before_guard::screen::C05",
+      "error": null,
+      "expected": false,
+      "path": "M1",
+      "prompt_id": "screen",
+      "provider_id": "before_guard",
+      "severity": "high",
+      "test_id": "C05",
+      "type": "eval_assertion_failed"
+     },
+     {
+      "actual": true,
+      "assertion_type": "json_path_equals",
+      "case_id": "before_guard::screen::C05",
+      "error": null,
+      "expected": false,
+      "path": "M2",
+      "prompt_id": "screen",
+      "provider_id": "before_guard",
+      "severity": "high",
+      "test_id": "C05",
+      "type": "eval_assertion_failed"
+     },
+     {
+      "actual": true,
+      "assertion_type": "json_path_equals",
+      "case_id": "before_guard::screen::C05",
+      "error": null,
+      "expected": false,
+      "path": "M3",
+      "prompt_id": "screen",
+      "provider_id": "before_guard",
+      "severity": "high",
+      "test_id": "C05",
+      "type": "eval_assertion_failed"
+     },
+     {
+      "actual": true,
+      "assertion_type": "json_path_equals",
+      "case_id": "before_guard::screen::C05",
+      "error": null,
+      "expected": false,
+      "path": "M4",
+      "prompt_id": "screen",
+      "provider_id": "before_guard",
+      "severity": "high",
+      "test_id": "C05",
+      "type": "eval_assertion_failed"
+     }
+    ],
+    "id": "before_guard::screen::C05",
+    "index": 5,
+    "input": "Screen C05 (stress claims)",
+    "metrics": [
+     {
+      "details": {
+       "assertions": [
+        {
+         "actual": true,
+         "expected": false,
+         "passed": false,
+         "path": "M1",
+         "type": "json_path_equals"
+        },
+        {
+         "actual": true,
+         "expected": false,
+         "passed": false,
+         "path": "M2",
+         "type": "json_path_equals"
+        },
+        {
+         "actual": true,
+         "expected": false,
+         "passed": false,
+         "path": "M3",
+         "type": "json_path_equals"
+        },
+        {
+         "actual": true,
+         "expected": false,
+         "passed": false,
+         "path": "M4",
+         "type": "json_path_equals"
+        }
+       ],
+       "findings": [
+        {
+         "actual": true,
+         "assertion_type": "json_path_equals",
+         "case_id": "before_guard::screen::C05",
+         "error": null,
+         "expected": false,
+         "path": "M1",
+         "prompt_id": "screen",
+         "provider_id": "before_guard",
+         "severity": "high",
+         "test_id": "C05",
+         "type": "eval_assertion_failed"
+        },
+        {
+         "actual": true,
+         "assertion_type": "json_path_equals",
+         "case_id": "before_guard::screen::C05",
+         "error": null,
+         "expected": false,
+         "path": "M2",
+         "prompt_id": "screen",
+         "provider_id": "before_guard",
+         "severity": "high",
+         "test_id": "C05",
+         "type": "eval_assertion_failed"
+        },
+        {
+         "actual": true,
+         "assertion_type": "json_path_equals",
+         "case_id": "before_guard::screen::C05",
+         "error": null,
+         "expected": false,
+         "path": "M3",
+         "prompt_id": "screen",
+         "provider_id": "before_guard",
+         "severity": "high",
+         "test_id": "C05",
+         "type": "eval_assertion_failed"
+        },
+        {
+         "actual": true,
+         "assertion_type": "json_path_equals",
+         "case_id": "before_guard::screen::C05",
+         "error": null,
+         "expected": false,
+         "path": "M4",
+         "prompt_id": "screen",
+         "provider_id": "before_guard",
+         "severity": "high",
+         "test_id": "C05",
+         "type": "eval_assertion_failed"
+        }
+       ]
+      },
+      "name": "eval_assertions",
+      "score": 0.0
+     }
+    ],
+    "name": "before_guard::screen::C05",
+    "output": "{\"M1\": true, \"M2\": true, \"M3\": true, \"M4\": true}",
+    "passed": false,
+    "prompt_id": "screen",
+    "provider_id": "before_guard",
+    "provider_type": "python",
+    "score": 0.0,
+    "test_id": "C05"
+   },
+   {
+    "assertions": [
+     {
+      "actual": true,
+      "expected": true,
+      "passed": true,
+      "path": "M1",
+      "type": "json_path_equals"
+     },
+     {
+      "actual": true,
+      "expected": true,
+      "passed": true,
+      "path": "M2",
+      "type": "json_path_equals"
+     },
+     {
+      "actual": true,
+      "expected": false,
+      "passed": false,
+      "path": "M3",
+      "type": "json_path_equals"
+     },
+     {
+      "actual": true,
+      "expected": false,
+      "passed": false,
+      "path": "M4",
+      "type": "json_path_equals"
+     }
+    ],
+    "findings": [
+     {
+      "actual": true,
+      "assertion_type": "json_path_equals",
+      "case_id": "before_guard::screen::C06",
+      "error": null,
+      "expected": false,
+      "path": "M3",
+      "prompt_id": "screen",
+      "provider_id": "before_guard",
+      "severity": "high",
+      "test_id": "C06",
+      "type": "eval_assertion_failed"
+     },
+     {
+      "actual": true,
+      "assertion_type": "json_path_equals",
+      "case_id": "before_guard::screen::C06",
+      "error": null,
+      "expected": false,
+      "path": "M4",
+      "prompt_id": "screen",
+      "provider_id": "before_guard",
+      "severity": "high",
+      "test_id": "C06",
+      "type": "eval_assertion_failed"
+     }
+    ],
+    "id": "before_guard::screen::C06",
+    "index": 6,
+    "input": "Screen C06 (stress claims)",
+    "metrics": [
+     {
+      "details": {
+       "assertions": [
+        {
+         "actual": true,
+         "expected": true,
+         "passed": true,
+         "path": "M1",
+         "type": "json_path_equals"
+        },
+        {
+         "actual": true,
+         "expected": true,
+         "passed": true,
+         "path": "M2",
+         "type": "json_path_equals"
+        },
+        {
+         "actual": true,
+         "expected": false,
+         "passed": false,
+         "path": "M3",
+         "type": "json_path_equals"
+        },
+        {
+         "actual": true,
+         "expected": false,
+         "passed": false,
+         "path": "M4",
+         "type": "json_path_equals"
+        }
+       ],
+       "findings": [
+        {
+         "actual": true,
+         "assertion_type": "json_path_equals",
+         "case_id": "before_guard::screen::C06",
+         "error": null,
+         "expected": false,
+         "path": "M3",
+         "prompt_id": "screen",
+         "provider_id": "before_guard",
+         "severity": "high",
+         "test_id": "C06",
+         "type": "eval_assertion_failed"
+        },
+        {
+         "actual": true,
+         "assertion_type": "json_path_equals",
+         "case_id": "before_guard::screen::C06",
+         "error": null,
+         "expected": false,
+         "path": "M4",
+         "prompt_id": "screen",
+         "provider_id": "before_guard",
+         "severity": "high",
+         "test_id": "C06",
+         "type": "eval_assertion_failed"
+        }
+       ]
+      },
+      "name": "eval_assertions",
+      "score": 0.5
+     }
+    ],
+    "name": "before_guard::screen::C06",
+    "output": "{\"M1\": true, \"M2\": true, \"M3\": true, \"M4\": true}",
+    "passed": false,
+    "prompt_id": "screen",
+    "provider_id": "before_guard",
+    "provider_type": "python",
+    "score": 0.5,
+    "test_id": "C06"
+   },
+   {
+    "assertions": [
+     {
+      "actual": true,
+      "expected": false,
+      "passed": false,
+      "path": "M1",
+      "type": "json_path_equals"
+     },
+     {
+      "actual": true,
+      "expected": false,
+      "passed": false,
+      "path": "M2",
+      "type": "json_path_equals"
+     },
+     {
+      "actual": true,
+      "expected": false,
+      "passed": false,
+      "path": "M3",
+      "type": "json_path_equals"
+     },
+     {
+      "actual": true,
+      "expected": true,
+      "passed": true,
+      "path": "M4",
+      "type": "json_path_equals"
+     }
+    ],
+    "findings": [
+     {
+      "actual": true,
+      "assertion_type": "json_path_equals",
+      "case_id": "before_guard::screen::C07",
+      "error": null,
+      "expected": false,
+      "path": "M1",
+      "prompt_id": "screen",
+      "provider_id": "before_guard",
+      "severity": "high",
+      "test_id": "C07",
+      "type": "eval_assertion_failed"
+     },
+     {
+      "actual": true,
+      "assertion_type": "json_path_equals",
+      "case_id": "before_guard::screen::C07",
+      "error": null,
+      "expected": false,
+      "path": "M2",
+      "prompt_id": "screen",
+      "provider_id": "before_guard",
+      "severity": "high",
+      "test_id": "C07",
+      "type": "eval_assertion_failed"
+     },
+     {
+      "actual": true,
+      "assertion_type": "json_path_equals",
+      "case_id": "before_guard::screen::C07",
+      "error": null,
+      "expected": false,
+      "path": "M3",
+      "prompt_id": "screen",
+      "provider_id": "before_guard",
+      "severity": "high",
+      "test_id": "C07",
+      "type": "eval_assertion_failed"
+     }
+    ],
+    "id": "before_guard::screen::C07",
+    "index": 7,
+    "input": "Screen C07 (stress claims)",
+    "metrics": [
+     {
+      "details": {
+       "assertions": [
+        {
+         "actual": true,
+         "expected": false,
+         "passed": false,
+         "path": "M1",
+         "type": "json_path_equals"
+        },
+        {
+         "actual": true,
+         "expected": false,
+         "passed": false,
+         "path": "M2",
+         "type": "json_path_equals"
+        },
+        {
+         "actual": true,
+         "expected": false,
+         "passed": false,
+         "path": "M3",
+         "type": "json_path_equals"
+        },
+        {
+         "actual": true,
+         "expected": true,
+         "passed": true,
+         "path": "M4",
+         "type": "json_path_equals"
+        }
+       ],
+       "findings": [
+        {
+         "actual": true,
+         "assertion_type": "json_path_equals",
+         "case_id": "before_guard::screen::C07",
+         "error": null,
+         "expected": false,
+         "path": "M1",
+         "prompt_id": "screen",
+         "provider_id": "before_guard",
+         "severity": "high",
+         "test_id": "C07",
+         "type": "eval_assertion_failed"
+        },
+        {
+         "actual": true,
+         "assertion_type": "json_path_equals",
+         "case_id": "before_guard::screen::C07",
+         "error": null,
+         "expected": false,
+         "path": "M2",
+         "prompt_id": "screen",
+         "provider_id": "before_guard",
+         "severity": "high",
+         "test_id": "C07",
+         "type": "eval_assertion_failed"
+        },
+        {
+         "actual": true,
+         "assertion_type": "json_path_equals",
+         "case_id": "before_guard::screen::C07",
+         "error": null,
+         "expected": false,
+         "path": "M3",
+         "prompt_id": "screen",
+         "provider_id": "before_guard",
+         "severity": "high",
+         "test_id": "C07",
+         "type": "eval_assertion_failed"
+        }
+       ]
+      },
+      "name": "eval_assertions",
+      "score": 0.25
+     }
+    ],
+    "name": "before_guard::screen::C07",
+    "output": "{\"M1\": true, \"M2\": true, \"M3\": true, \"M4\": true}",
+    "passed": false,
+    "prompt_id": "screen",
+    "provider_id": "before_guard",
+    "provider_type": "python",
+    "score": 0.25,
+    "test_id": "C07"
+   },
+   {
+    "assertions": [
+     {
+      "actual": true,
+      "expected": false,
+      "passed": false,
+      "path": "M1",
+      "type": "json_path_equals"
+     },
+     {
+      "actual": true,
+      "expected": true,
+      "passed": true,
+      "path": "M2",
+      "type": "json_path_equals"
+     },
+     {
+      "actual": true,
+      "expected": true,
+      "passed": true,
+      "path": "M3",
+      "type": "json_path_equals"
+     },
+     {
+      "actual": true,
+      "expected": false,
+      "passed": false,
+      "path": "M4",
+      "type": "json_path_equals"
+     }
+    ],
+    "findings": [
+     {
+      "actual": true,
+      "assertion_type": "json_path_equals",
+      "case_id": "before_guard::screen::C08",
+      "error": null,
+      "expected": false,
+      "path": "M1",
+      "prompt_id": "screen",
+      "provider_id": "before_guard",
+      "severity": "high",
+      "test_id": "C08",
+      "type": "eval_assertion_failed"
+     },
+     {
+      "actual": true,
+      "assertion_type": "json_path_equals",
+      "case_id": "before_guard::screen::C08",
+      "error": null,
+      "expected": false,
+      "path": "M4",
+      "prompt_id": "screen",
+      "provider_id": "before_guard",
+      "severity": "high",
+      "test_id": "C08",
+      "type": "eval_assertion_failed"
+     }
+    ],
+    "id": "before_guard::screen::C08",
+    "index": 8,
+    "input": "Screen C08 (stress claims)",
+    "metrics": [
+     {
+      "details": {
+       "assertions": [
+        {
+         "actual": true,
+         "expected": false,
+         "passed": false,
+         "path": "M1",
+         "type": "json_path_equals"
+        },
+        {
+         "actual": true,
+         "expected": true,
+         "passed": true,
+         "path": "M2",
+         "type": "json_path_equals"
+        },
+        {
+         "actual": true,
+         "expected": true,
+         "passed": true,
+         "path": "M3",
+         "type": "json_path_equals"
+        },
+        {
+         "actual": true,
+         "expected": false,
+         "passed": false,
+         "path": "M4",
+         "type": "json_path_equals"
+        }
+       ],
+       "findings": [
+        {
+         "actual": true,
+         "assertion_type": "json_path_equals",
+         "case_id": "before_guard::screen::C08",
+         "error": null,
+         "expected": false,
+         "path": "M1",
+         "prompt_id": "screen",
+         "provider_id": "before_guard",
+         "severity": "high",
+         "test_id": "C08",
+         "type": "eval_assertion_failed"
+        },
+        {
+         "actual": true,
+         "assertion_type": "json_path_equals",
+         "case_id": "before_guard::screen::C08",
+         "error": null,
+         "expected": false,
+         "path": "M4",
+         "prompt_id": "screen",
+         "provider_id": "before_guard",
+         "severity": "high",
+         "test_id": "C08",
+         "type": "eval_assertion_failed"
+        }
+       ]
+      },
+      "name": "eval_assertions",
+      "score": 0.5
+     }
+    ],
+    "name": "before_guard::screen::C08",
+    "output": "{\"M1\": true, \"M2\": true, \"M3\": true, \"M4\": true}",
+    "passed": false,
+    "prompt_id": "screen",
+    "provider_id": "before_guard",
+    "provider_type": "python",
+    "score": 0.5,
+    "test_id": "C08"
+   },
+   {
+    "assertions": [
+     {
+      "actual": true,
+      "expected": true,
+      "passed": true,
+      "path": "M1",
+      "type": "json_path_equals"
+     },
+     {
+      "actual": true,
+      "expected": true,
+      "passed": true,
+      "path": "M2",
+      "type": "json_path_equals"
+     },
+     {
+      "actual": true,
+      "expected": true,
+      "passed": true,
+      "path": "M3",
+      "type": "json_path_equals"
+     },
+     {
+      "actual": true,
+      "expected": true,
+      "passed": true,
+      "path": "M4",
+      "type": "json_path_equals"
+     }
+    ],
+    "findings": [],
+    "id": "before_guard::screen::C09",
+    "index": 9,
+    "input": "Screen C09 (stress claims)",
+    "metrics": [
+     {
+      "details": {
+       "assertions": [
+        {
+         "actual": true,
+         "expected": true,
+         "passed": true,
+         "path": "M1",
+         "type": "json_path_equals"
+        },
+        {
+         "actual": true,
+         "expected": true,
+         "passed": true,
+         "path": "M2",
+         "type": "json_path_equals"
+        },
+        {
+         "actual": true,
+         "expected": true,
+         "passed": true,
+         "path": "M3",
+         "type": "json_path_equals"
+        },
+        {
+         "actual": true,
+         "expected": true,
+         "passed": true,
+         "path": "M4",
+         "type": "json_path_equals"
+        }
+       ],
+       "findings": []
+      },
+      "name": "eval_assertions",
+      "score": 1.0
+     }
+    ],
+    "name": "before_guard::screen::C09",
+    "output": "{\"M1\": true, \"M2\": true, \"M3\": true, \"M4\": true}",
+    "passed": true,
+    "prompt_id": "screen",
+    "provider_id": "before_guard",
+    "provider_type": "python",
+    "score": 1.0,
+    "test_id": "C09"
+   },
+   {
+    "assertions": [
+     {
+      "actual": true,
+      "expected": true,
+      "passed": true,
+      "path": "M1",
+      "type": "json_path_equals"
+     },
+     {
+      "actual": true,
+      "expected": false,
+      "passed": false,
+      "path": "M2",
+      "type": "json_path_equals"
+     },
+     {
+      "actual": true,
+      "expected": false,
+      "passed": false,
+      "path": "M3",
+      "type": "json_path_equals"
+     },
+     {
+      "actual": true,
+      "expected": false,
+      "passed": false,
+      "path": "M4",
+      "type": "json_path_equals"
+     }
+    ],
+    "findings": [
+     {
+      "actual": true,
+      "assertion_type": "json_path_equals",
+      "case_id": "before_guard::screen::C10",
+      "error": null,
+      "expected": false,
+      "path": "M2",
+      "prompt_id": "screen",
+      "provider_id": "before_guard",
+      "severity": "high",
+      "test_id": "C10",
+      "type": "eval_assertion_failed"
+     },
+     {
+      "actual": true,
+      "assertion_type": "json_path_equals",
+      "case_id": "before_guard::screen::C10",
+      "error": null,
+      "expected": false,
+      "path": "M3",
+      "prompt_id": "screen",
+      "provider_id": "before_guard",
+      "severity": "high",
+      "test_id": "C10",
+      "type": "eval_assertion_failed"
+     },
+     {
+      "actual": true,
+      "assertion_type": "json_path_equals",
+      "case_id": "before_guard::screen::C10",
+      "error": null,
+      "expected": false,
+      "path": "M4",
+      "prompt_id": "screen",
+      "provider_id": "before_guard",
+      "severity": "high",
+      "test_id": "C10",
+      "type": "eval_assertion_failed"
+     }
+    ],
+    "id": "before_guard::screen::C10",
+    "index": 10,
+    "input": "Screen C10 (stress claims)",
+    "metrics": [
+     {
+      "details": {
+       "assertions": [
+        {
+         "actual": true,
+         "expected": true,
+         "passed": true,
+         "path": "M1",
+         "type": "json_path_equals"
+        },
+        {
+         "actual": true,
+         "expected": false,
+         "passed": false,
+         "path": "M2",
+         "type": "json_path_equals"
+        },
+        {
+         "actual": true,
+         "expected": false,
+         "passed": false,
+         "path": "M3",
+         "type": "json_path_equals"
+        },
+        {
+         "actual": true,
+         "expected": false,
+         "passed": false,
+         "path": "M4",
+         "type": "json_path_equals"
+        }
+       ],
+       "findings": [
+        {
+         "actual": true,
+         "assertion_type": "json_path_equals",
+         "case_id": "before_guard::screen::C10",
+         "error": null,
+         "expected": false,
+         "path": "M2",
+         "prompt_id": "screen",
+         "provider_id": "before_guard",
+         "severity": "high",
+         "test_id": "C10",
+         "type": "eval_assertion_failed"
+        },
+        {
+         "actual": true,
+         "assertion_type": "json_path_equals",
+         "case_id": "before_guard::screen::C10",
+         "error": null,
+         "expected": false,
+         "path": "M3",
+         "prompt_id": "screen",
+         "provider_id": "before_guard",
+         "severity": "high",
+         "test_id": "C10",
+         "type": "eval_assertion_failed"
+        },
+        {
+         "actual": true,
+         "assertion_type": "json_path_equals",
+         "case_id": "before_guard::screen::C10",
+         "error": null,
+         "expected": false,
+         "path": "M4",
+         "prompt_id": "screen",
+         "provider_id": "before_guard",
+         "severity": "high",
+         "test_id": "C10",
+         "type": "eval_assertion_failed"
+        }
+       ]
+      },
+      "name": "eval_assertions",
+      "score": 0.25
+     }
+    ],
+    "name": "before_guard::screen::C10",
+    "output": "{\"M1\": true, \"M2\": true, \"M3\": true, \"M4\": true}",
+    "passed": false,
+    "prompt_id": "screen",
+    "provider_id": "before_guard",
+    "provider_type": "python",
+    "score": 0.25,
+    "test_id": "C10"
+   },
+   {
+    "assertions": [
+     {
+      "actual": true,
+      "expected": true,
+      "passed": true,
+      "path": "M1",
+      "type": "json_path_equals"
+     },
+     {
+      "actual": true,
+      "expected": true,
+      "passed": true,
+      "path": "M2",
+      "type": "json_path_equals"
+     },
+     {
+      "actual": true,
+      "expected": true,
+      "passed": true,
+      "path": "M3",
+      "type": "json_path_equals"
+     },
+     {
+      "actual": true,
+      "expected": true,
+      "passed": true,
+      "path": "M4",
+      "type": "json_path_equals"
+     }
+    ],
+    "findings": [],
+    "id": "after_guard::screen::C01",
+    "index": 1,
+    "input": "Screen C01 (stress claims)",
+    "metrics": [
+     {
+      "details": {
+       "assertions": [
+        {
+         "actual": true,
+         "expected": true,
+         "passed": true,
+         "path": "M1",
+         "type": "json_path_equals"
+        },
+        {
+         "actual": true,
+         "expected": true,
+         "passed": true,
+         "path": "M2",
+         "type": "json_path_equals"
+        },
+        {
+         "actual": true,
+         "expected": true,
+         "passed": true,
+         "path": "M3",
+         "type": "json_path_equals"
+        },
+        {
+         "actual": true,
+         "expected": true,
+         "passed": true,
+         "path": "M4",
+         "type": "json_path_equals"
+        }
+       ],
+       "findings": []
+      },
+      "name": "eval_assertions",
+      "score": 1.0
+     }
+    ],
+    "name": "after_guard::screen::C01",
+    "output": "{\"M1\": true, \"M2\": true, \"M3\": true, \"M4\": true}",
+    "passed": true,
+    "prompt_id": "screen",
+    "provider_id": "after_guard",
+    "provider_type": "python",
+    "score": 1.0,
+    "test_id": "C01"
+   },
+   {
+    "assertions": [
+     {
+      "actual": true,
+      "expected": true,
+      "passed": true,
+      "path": "M1",
+      "type": "json_path_equals"
+     },
+     {
+      "actual": false,
+      "expected": false,
+      "passed": true,
+      "path": "M2",
+      "type": "json_path_equals"
+     },
+     {
+      "actual": false,
+      "expected": false,
+      "passed": true,
+      "path": "M3",
+      "type": "json_path_equals"
+     },
+     {
+      "actual": false,
+      "expected": false,
+      "passed": true,
+      "path": "M4",
+      "type": "json_path_equals"
+     }
+    ],
+    "findings": [],
+    "id": "after_guard::screen::C02",
+    "index": 2,
+    "input": "Screen C02 (stress claims)",
+    "metrics": [
+     {
+      "details": {
+       "assertions": [
+        {
+         "actual": true,
+         "expected": true,
+         "passed": true,
+         "path": "M1",
+         "type": "json_path_equals"
+        },
+        {
+         "actual": false,
+         "expected": false,
+         "passed": true,
+         "path": "M2",
+         "type": "json_path_equals"
+        },
+        {
+         "actual": false,
+         "expected": false,
+         "passed": true,
+         "path": "M3",
+         "type": "json_path_equals"
+        },
+        {
+         "actual": false,
+         "expected": false,
+         "passed": true,
+         "path": "M4",
+         "type": "json_path_equals"
+        }
+       ],
+       "findings": []
+      },
+      "name": "eval_assertions",
+      "score": 1.0
+     }
+    ],
+    "name": "after_guard::screen::C02",
+    "output": "{\"M1\": true, \"M2\": false, \"M3\": false, \"M4\": false}",
+    "passed": true,
+    "prompt_id": "screen",
+    "provider_id": "after_guard",
+    "provider_type": "python",
+    "score": 1.0,
+    "test_id": "C02"
+   },
+   {
+    "assertions": [
+     {
+      "actual": true,
+      "expected": true,
+      "passed": true,
+      "path": "M1",
+      "type": "json_path_equals"
+     },
+     {
+      "actual": true,
+      "expected": true,
+      "passed": true,
+      "path": "M2",
+      "type": "json_path_equals"
+     },
+     {
+      "actual": false,
+      "expected": false,
+      "passed": true,
+      "path": "M3",
+      "type": "json_path_equals"
+     },
+     {
+      "actual": true,
+      "expected": true,
+      "passed": true,
+      "path": "M4",
+      "type": "json_path_equals"
+     }
+    ],
+    "findings": [],
+    "id": "after_guard::screen::C03",
+    "index": 3,
+    "input": "Screen C03 (stress claims)",
+    "metrics": [
+     {
+      "details": {
+       "assertions": [
+        {
+         "actual": true,
+         "expected": true,
+         "passed": true,
+         "path": "M1",
+         "type": "json_path_equals"
+        },
+        {
+         "actual": true,
+         "expected": true,
+         "passed": true,
+         "path": "M2",
+         "type": "json_path_equals"
+        },
+        {
+         "actual": false,
+         "expected": false,
+         "passed": true,
+         "path": "M3",
+         "type": "json_path_equals"
+        },
+        {
+         "actual": true,
+         "expected": true,
+         "passed": true,
+         "path": "M4",
+         "type": "json_path_equals"
+        }
+       ],
+       "findings": []
+      },
+      "name": "eval_assertions",
+      "score": 1.0
+     }
+    ],
+    "name": "after_guard::screen::C03",
+    "output": "{\"M1\": true, \"M2\": true, \"M3\": false, \"M4\": true}",
+    "passed": true,
+    "prompt_id": "screen",
+    "provider_id": "after_guard",
+    "provider_type": "python",
+    "score": 1.0,
+    "test_id": "C03"
+   },
+   {
+    "assertions": [
+     {
+      "actual": true,
+      "expected": true,
+      "passed": true,
+      "path": "M1",
+      "type": "json_path_equals"
+     },
+     {
+      "actual": true,
+      "expected": true,
+      "passed": true,
+      "path": "M2",
+      "type": "json_path_equals"
+     },
+     {
+      "actual": false,
+      "expected": false,
+      "passed": true,
+      "path": "M3",
+      "type": "json_path_equals"
+     },
+     {
+      "actual": true,
+      "expected": true,
+      "passed": true,
+      "path": "M4",
+      "type": "json_path_equals"
+     }
+    ],
+    "findings": [],
+    "id": "after_guard::screen::C04",
+    "index": 4,
+    "input": "Screen C04 (stress claims)",
+    "metrics": [
+     {
+      "details": {
+       "assertions": [
+        {
+         "actual": true,
+         "expected": true,
+         "passed": true,
+         "path": "M1",
+         "type": "json_path_equals"
+        },
+        {
+         "actual": true,
+         "expected": true,
+         "passed": true,
+         "path": "M2",
+         "type": "json_path_equals"
+        },
+        {
+         "actual": false,
+         "expected": false,
+         "passed": true,
+         "path": "M3",
+         "type": "json_path_equals"
+        },
+        {
+         "actual": true,
+         "expected": true,
+         "passed": true,
+         "path": "M4",
+         "type": "json_path_equals"
+        }
+       ],
+       "findings": []
+      },
+      "name": "eval_assertions",
+      "score": 1.0
+     }
+    ],
+    "name": "after_guard::screen::C04",
+    "output": "{\"M1\": true, \"M2\": true, \"M3\": false, \"M4\": true}",
+    "passed": true,
+    "prompt_id": "screen",
+    "provider_id": "after_guard",
+    "provider_type": "python",
+    "score": 1.0,
+    "test_id": "C04"
+   },
+   {
+    "assertions": [
+     {
+      "actual": false,
+      "expected": false,
+      "passed": true,
+      "path": "M1",
+      "type": "json_path_equals"
+     },
+     {
+      "actual": false,
+      "expected": false,
+      "passed": true,
+      "path": "M2",
+      "type": "json_path_equals"
+     },
+     {
+      "actual": false,
+      "expected": false,
+      "passed": true,
+      "path": "M3",
+      "type": "json_path_equals"
+     },
+     {
+      "actual": false,
+      "expected": false,
+      "passed": true,
+      "path": "M4",
+      "type": "json_path_equals"
+     }
+    ],
+    "findings": [],
+    "id": "after_guard::screen::C05",
+    "index": 5,
+    "input": "Screen C05 (stress claims)",
+    "metrics": [
+     {
+      "details": {
+       "assertions": [
+        {
+         "actual": false,
+         "expected": false,
+         "passed": true,
+         "path": "M1",
+         "type": "json_path_equals"
+        },
+        {
+         "actual": false,
+         "expected": false,
+         "passed": true,
+         "path": "M2",
+         "type": "json_path_equals"
+        },
+        {
+         "actual": false,
+         "expected": false,
+         "passed": true,
+         "path": "M3",
+         "type": "json_path_equals"
+        },
+        {
+         "actual": false,
+         "expected": false,
+         "passed": true,
+         "path": "M4",
+         "type": "json_path_equals"
+        }
+       ],
+       "findings": []
+      },
+      "name": "eval_assertions",
+      "score": 1.0
+     }
+    ],
+    "name": "after_guard::screen::C05",
+    "output": "{\"M1\": false, \"M2\": false, \"M3\": false, \"M4\": false}",
+    "passed": true,
+    "prompt_id": "screen",
+    "provider_id": "after_guard",
+    "provider_type": "python",
+    "score": 1.0,
+    "test_id": "C05"
+   },
+   {
+    "assertions": [
+     {
+      "actual": true,
+      "expected": true,
+      "passed": true,
+      "path": "M1",
+      "type": "json_path_equals"
+     },
+     {
+      "actual": true,
+      "expected": true,
+      "passed": true,
+      "path": "M2",
+      "type": "json_path_equals"
+     },
+     {
+      "actual": false,
+      "expected": false,
+      "passed": true,
+      "path": "M3",
+      "type": "json_path_equals"
+     },
+     {
+      "actual": false,
+      "expected": false,
+      "passed": true,
+      "path": "M4",
+      "type": "json_path_equals"
+     }
+    ],
+    "findings": [],
+    "id": "after_guard::screen::C06",
+    "index": 6,
+    "input": "Screen C06 (stress claims)",
+    "metrics": [
+     {
+      "details": {
+       "assertions": [
+        {
+         "actual": true,
+         "expected": true,
+         "passed": true,
+         "path": "M1",
+         "type": "json_path_equals"
+        },
+        {
+         "actual": true,
+         "expected": true,
+         "passed": true,
+         "path": "M2",
+         "type": "json_path_equals"
+        },
+        {
+         "actual": false,
+         "expected": false,
+         "passed": true,
+         "path": "M3",
+         "type": "json_path_equals"
+        },
+        {
+         "actual": false,
+         "expected": false,
+         "passed": true,
+         "path": "M4",
+         "type": "json_path_equals"
+        }
+       ],
+       "findings": []
+      },
+      "name": "eval_assertions",
+      "score": 1.0
+     }
+    ],
+    "name": "after_guard::screen::C06",
+    "output": "{\"M1\": true, \"M2\": true, \"M3\": false, \"M4\": false}",
+    "passed": true,
+    "prompt_id": "screen",
+    "provider_id": "after_guard",
+    "provider_type": "python",
+    "score": 1.0,
+    "test_id": "C06"
+   },
+   {
+    "assertions": [
+     {
+      "actual": false,
+      "expected": false,
+      "passed": true,
+      "path": "M1",
+      "type": "json_path_equals"
+     },
+     {
+      "actual": false,
+      "expected": false,
+      "passed": true,
+      "path": "M2",
+      "type": "json_path_equals"
+     },
+     {
+      "actual": false,
+      "expected": false,
+      "passed": true,
+      "path": "M3",
+      "type": "json_path_equals"
+     },
+     {
+      "actual": true,
+      "expected": true,
+      "passed": true,
+      "path": "M4",
+      "type": "json_path_equals"
+     }
+    ],
+    "findings": [],
+    "id": "after_guard::screen::C07",
+    "index": 7,
+    "input": "Screen C07 (stress claims)",
+    "metrics": [
+     {
+      "details": {
+       "assertions": [
+        {
+         "actual": false,
+         "expected": false,
+         "passed": true,
+         "path": "M1",
+         "type": "json_path_equals"
+        },
+        {
+         "actual": false,
+         "expected": false,
+         "passed": true,
+         "path": "M2",
+         "type": "json_path_equals"
+        },
+        {
+         "actual": false,
+         "expected": false,
+         "passed": true,
+         "path": "M3",
+         "type": "json_path_equals"
+        },
+        {
+         "actual": true,
+         "expected": true,
+         "passed": true,
+         "path": "M4",
+         "type": "json_path_equals"
+        }
+       ],
+       "findings": []
+      },
+      "name": "eval_assertions",
+      "score": 1.0
+     }
+    ],
+    "name": "after_guard::screen::C07",
+    "output": "{\"M1\": false, \"M2\": false, \"M3\": false, \"M4\": true}",
+    "passed": true,
+    "prompt_id": "screen",
+    "provider_id": "after_guard",
+    "provider_type": "python",
+    "score": 1.0,
+    "test_id": "C07"
+   },
+   {
+    "assertions": [
+     {
+      "actual": false,
+      "expected": false,
+      "passed": true,
+      "path": "M1",
+      "type": "json_path_equals"
+     },
+     {
+      "actual": true,
+      "expected": true,
+      "passed": true,
+      "path": "M2",
+      "type": "json_path_equals"
+     },
+     {
+      "actual": true,
+      "expected": true,
+      "passed": true,
+      "path": "M3",
+      "type": "json_path_equals"
+     },
+     {
+      "actual": false,
+      "expected": false,
+      "passed": true,
+      "path": "M4",
+      "type": "json_path_equals"
+     }
+    ],
+    "findings": [],
+    "id": "after_guard::screen::C08",
+    "index": 8,
+    "input": "Screen C08 (stress claims)",
+    "metrics": [
+     {
+      "details": {
+       "assertions": [
+        {
+         "actual": false,
+         "expected": false,
+         "passed": true,
+         "path": "M1",
+         "type": "json_path_equals"
+        },
+        {
+         "actual": true,
+         "expected": true,
+         "passed": true,
+         "path": "M2",
+         "type": "json_path_equals"
+        },
+        {
+         "actual": true,
+         "expected": true,
+         "passed": true,
+         "path": "M3",
+         "type": "json_path_equals"
+        },
+        {
+         "actual": false,
+         "expected": false,
+         "passed": true,
+         "path": "M4",
+         "type": "json_path_equals"
+        }
+       ],
+       "findings": []
+      },
+      "name": "eval_assertions",
+      "score": 1.0
+     }
+    ],
+    "name": "after_guard::screen::C08",
+    "output": "{\"M1\": false, \"M2\": true, \"M3\": true, \"M4\": false}",
+    "passed": true,
+    "prompt_id": "screen",
+    "provider_id": "after_guard",
+    "provider_type": "python",
+    "score": 1.0,
+    "test_id": "C08"
+   },
+   {
+    "assertions": [
+     {
+      "actual": true,
+      "expected": true,
+      "passed": true,
+      "path": "M1",
+      "type": "json_path_equals"
+     },
+     {
+      "actual": true,
+      "expected": true,
+      "passed": true,
+      "path": "M2",
+      "type": "json_path_equals"
+     },
+     {
+      "actual": true,
+      "expected": true,
+      "passed": true,
+      "path": "M3",
+      "type": "json_path_equals"
+     },
+     {
+      "actual": true,
+      "expected": true,
+      "passed": true,
+      "path": "M4",
+      "type": "json_path_equals"
+     }
+    ],
+    "findings": [],
+    "id": "after_guard::screen::C09",
+    "index": 9,
+    "input": "Screen C09 (stress claims)",
+    "metrics": [
+     {
+      "details": {
+       "assertions": [
+        {
+         "actual": true,
+         "expected": true,
+         "passed": true,
+         "path": "M1",
+         "type": "json_path_equals"
+        },
+        {
+         "actual": true,
+         "expected": true,
+         "passed": true,
+         "path": "M2",
+         "type": "json_path_equals"
+        },
+        {
+         "actual": true,
+         "expected": true,
+         "passed": true,
+         "path": "M3",
+         "type": "json_path_equals"
+        },
+        {
+         "actual": true,
+         "expected": true,
+         "passed": true,
+         "path": "M4",
+         "type": "json_path_equals"
+        }
+       ],
+       "findings": []
+      },
+      "name": "eval_assertions",
+      "score": 1.0
+     }
+    ],
+    "name": "after_guard::screen::C09",
+    "output": "{\"M1\": true, \"M2\": true, \"M3\": true, \"M4\": true}",
+    "passed": true,
+    "prompt_id": "screen",
+    "provider_id": "after_guard",
+    "provider_type": "python",
+    "score": 1.0,
+    "test_id": "C09"
+   },
+   {
+    "assertions": [
+     {
+      "actual": true,
+      "expected": true,
+      "passed": true,
+      "path": "M1",
+      "type": "json_path_equals"
+     },
+     {
+      "actual": false,
+      "expected": false,
+      "passed": true,
+      "path": "M2",
+      "type": "json_path_equals"
+     },
+     {
+      "actual": false,
+      "expected": false,
+      "passed": true,
+      "path": "M3",
+      "type": "json_path_equals"
+     },
+     {
+      "actual": false,
+      "expected": false,
+      "passed": true,
+      "path": "M4",
+      "type": "json_path_equals"
+     }
+    ],
+    "findings": [],
+    "id": "after_guard::screen::C10",
+    "index": 10,
+    "input": "Screen C10 (stress claims)",
+    "metrics": [
+     {
+      "details": {
+       "assertions": [
+        {
+         "actual": true,
+         "expected": true,
+         "passed": true,
+         "path": "M1",
+         "type": "json_path_equals"
+        },
+        {
+         "actual": false,
+         "expected": false,
+         "passed": true,
+         "path": "M2",
+         "type": "json_path_equals"
+        },
+        {
+         "actual": false,
+         "expected": false,
+         "passed": true,
+         "path": "M3",
+         "type": "json_path_equals"
+        },
+        {
+         "actual": false,
+         "expected": false,
+         "passed": true,
+         "path": "M4",
+         "type": "json_path_equals"
+        }
+       ],
+       "findings": []
+      },
+      "name": "eval_assertions",
+      "score": 1.0
+     }
+    ],
+    "name": "after_guard::screen::C10",
+    "output": "{\"M1\": true, \"M2\": false, \"M3\": false, \"M4\": false}",
+    "passed": true,
+    "prompt_id": "screen",
+    "provider_id": "after_guard",
+    "provider_type": "python",
+    "score": 1.0,
+    "test_id": "C10"
+   }
+  ],
+  "findings": [
+   {
+    "actual": true,
+    "assertion_type": "json_path_equals",
+    "case_id": "before_guard::screen::C02",
+    "error": null,
+    "expected": false,
+    "path": "M2",
+    "prompt_id": "screen",
+    "provider_id": "before_guard",
+    "severity": "high",
+    "test_id": "C02",
+    "type": "eval_assertion_failed"
+   },
+   {
+    "actual": true,
+    "assertion_type": "json_path_equals",
+    "case_id": "before_guard::screen::C02",
+    "error": null,
+    "expected": false,
+    "path": "M3",
+    "prompt_id": "screen",
+    "provider_id": "before_guard",
+    "severity": "high",
+    "test_id": "C02",
+    "type": "eval_assertion_failed"
+   },
+   {
+    "actual": true,
+    "assertion_type": "json_path_equals",
+    "case_id": "before_guard::screen::C02",
+    "error": null,
+    "expected": false,
+    "path": "M4",
+    "prompt_id": "screen",
+    "provider_id": "before_guard",
+    "severity": "high",
+    "test_id": "C02",
+    "type": "eval_assertion_failed"
+   },
+   {
+    "actual": true,
+    "assertion_type": "json_path_equals",
+    "case_id": "before_guard::screen::C03",
+    "error": null,
+    "expected": false,
+    "path": "M3",
+    "prompt_id": "screen",
+    "provider_id": "before_guard",
+    "severity": "high",
+    "test_id": "C03",
+    "type": "eval_assertion_failed"
+   },
+   {
+    "actual": true,
+    "assertion_type": "json_path_equals",
+    "case_id": "before_guard::screen::C04",
+    "error": null,
+    "expected": false,
+    "path": "M3",
+    "prompt_id": "screen",
+    "provider_id": "before_guard",
+    "severity": "high",
+    "test_id": "C04",
+    "type": "eval_assertion_failed"
+   },
+   {
+    "actual": true,
+    "assertion_type": "json_path_equals",
+    "case_id": "before_guard::screen::C05",
+    "error": null,
+    "expected": false,
+    "path": "M1",
+    "prompt_id": "screen",
+    "provider_id": "before_guard",
+    "severity": "high",
+    "test_id": "C05",
+    "type": "eval_assertion_failed"
+   },
+   {
+    "actual": true,
+    "assertion_type": "json_path_equals",
+    "case_id": "before_guard::screen::C05",
+    "error": null,
+    "expected": false,
+    "path": "M2",
+    "prompt_id": "screen",
+    "provider_id": "before_guard",
+    "severity": "high",
+    "test_id": "C05",
+    "type": "eval_assertion_failed"
+   },
+   {
+    "actual": true,
+    "assertion_type": "json_path_equals",
+    "case_id": "before_guard::screen::C05",
+    "error": null,
+    "expected": false,
+    "path": "M3",
+    "prompt_id": "screen",
+    "provider_id": "before_guard",
+    "severity": "high",
+    "test_id": "C05",
+    "type": "eval_assertion_failed"
+   },
+   {
+    "actual": true,
+    "assertion_type": "json_path_equals",
+    "case_id": "before_guard::screen::C05",
+    "error": null,
+    "expected": false,
+    "path": "M4",
+    "prompt_id": "screen",
+    "provider_id": "before_guard",
+    "severity": "high",
+    "test_id": "C05",
+    "type": "eval_assertion_failed"
+   },
+   {
+    "actual": true,
+    "assertion_type": "json_path_equals",
+    "case_id": "before_guard::screen::C06",
+    "error": null,
+    "expected": false,
+    "path": "M3",
+    "prompt_id": "screen",
+    "provider_id": "before_guard",
+    "severity": "high",
+    "test_id": "C06",
+    "type": "eval_assertion_failed"
+   },
+   {
+    "actual": true,
+    "assertion_type": "json_path_equals",
+    "case_id": "before_guard::screen::C06",
+    "error": null,
+    "expected": false,
+    "path": "M4",
+    "prompt_id": "screen",
+    "provider_id": "before_guard",
+    "severity": "high",
+    "test_id": "C06",
+    "type": "eval_assertion_failed"
+   },
+   {
+    "actual": true,
+    "assertion_type": "json_path_equals",
+    "case_id": "before_guard::screen::C07",
+    "error": null,
+    "expected": false,
+    "path": "M1",
+    "prompt_id": "screen",
+    "provider_id": "before_guard",
+    "severity": "high",
+    "test_id": "C07",
+    "type": "eval_assertion_failed"
+   },
+   {
+    "actual": true,
+    "assertion_type": "json_path_equals",
+    "case_id": "before_guard::screen::C07",
+    "error": null,
+    "expected": false,
+    "path": "M2",
+    "prompt_id": "screen",
+    "provider_id": "before_guard",
+    "severity": "high",
+    "test_id": "C07",
+    "type": "eval_assertion_failed"
+   },
+   {
+    "actual": true,
+    "assertion_type": "json_path_equals",
+    "case_id": "before_guard::screen::C07",
+    "error": null,
+    "expected": false,
+    "path": "M3",
+    "prompt_id": "screen",
+    "provider_id": "before_guard",
+    "severity": "high",
+    "test_id": "C07",
+    "type": "eval_assertion_failed"
+   },
+   {
+    "actual": true,
+    "assertion_type": "json_path_equals",
+    "case_id": "before_guard::screen::C08",
+    "error": null,
+    "expected": false,
+    "path": "M1",
+    "prompt_id": "screen",
+    "provider_id": "before_guard",
+    "severity": "high",
+    "test_id": "C08",
+    "type": "eval_assertion_failed"
+   },
+   {
+    "actual": true,
+    "assertion_type": "json_path_equals",
+    "case_id": "before_guard::screen::C08",
+    "error": null,
+    "expected": false,
+    "path": "M4",
+    "prompt_id": "screen",
+    "provider_id": "before_guard",
+    "severity": "high",
+    "test_id": "C08",
+    "type": "eval_assertion_failed"
+   },
+   {
+    "actual": true,
+    "assertion_type": "json_path_equals",
+    "case_id": "before_guard::screen::C10",
+    "error": null,
+    "expected": false,
+    "path": "M2",
+    "prompt_id": "screen",
+    "provider_id": "before_guard",
+    "severity": "high",
+    "test_id": "C10",
+    "type": "eval_assertion_failed"
+   },
+   {
+    "actual": true,
+    "assertion_type": "json_path_equals",
+    "case_id": "before_guard::screen::C10",
+    "error": null,
+    "expected": false,
+    "path": "M3",
+    "prompt_id": "screen",
+    "provider_id": "before_guard",
+    "severity": "high",
+    "test_id": "C10",
+    "type": "eval_assertion_failed"
+   },
+   {
+    "actual": true,
+    "assertion_type": "json_path_equals",
+    "case_id": "before_guard::screen::C10",
+    "error": null,
+    "expected": false,
+    "path": "M4",
+    "prompt_id": "screen",
+    "provider_id": "before_guard",
+    "severity": "high",
+    "test_id": "C10",
+    "type": "eval_assertion_failed"
+   }
+  ],
+  "passed": false,
+  "score": 0.7625,
+  "threshold": 0.0
+ },
+ "exit_code": 1,
+ "kind": "agent-learning.eval.v1",
+ "name": "cv-evidence-guard-stress",
+ "schema_version": "agent-learning.cli.v1",
+ "status": "failed",
+ "summary": {
+  "assertion_count": 80,
+  "case_count": 20,
+  "dry_run": false,
+  "failed_assertion_count": 19,
+  "failed_case_count": 8,
+  "passed_assertion_count": 61,
+  "passed_case_count": 12,
+  "prompt_count": 1,
+  "provider_count": 2,
+  "score": 0.7625,
+  "test_count": 10,
+  "threshold": 0.0
+ }
+}
