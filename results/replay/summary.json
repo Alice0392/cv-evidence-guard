@@ -46,9 +46,9 @@
    "correct_met_blocked": 3,
    "missed_by_ai": 1,
    "errors_after": [
-    "CV03 M3: key=True ai=True guard=False",
     "CV04 M3: key=True ai=True guard=False",
     "CV04 M4: key=True ai=False guard=False",
+    "CV06 M3: key=True ai=True guard=False",
     "CV08 M4: key=True ai=True guard=False"
    ]
   },
@@ -62,9 +62,9 @@
    "correct_met_blocked": 4,
    "missed_by_ai": 0,
    "errors_after": [
-    "CV03 M3: key=True ai=True guard=False",
     "CV04 M3: key=True ai=True guard=False",
     "CV04 M4: key=True ai=True guard=False",
+    "CV06 M3: key=True ai=True guard=False",
     "CV08 M4: key=True ai=True guard=False"
    ]
   }

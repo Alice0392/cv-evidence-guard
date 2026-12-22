@@ -1,9 +1,12 @@
 // CV Evidence Guard: agent + guard. One file, no dependencies, runs in the browser and in Node.
 // The model proposes. The guard decides which "met" verdicts may stand.
 
+export const GUARD_VERSION = 2; // 2: no hidden "must be company work" condition
+
 export const PERSONAL_LABELS = ["name", "gender", "sex", "pronouns", "date of birth", "dob", "age", "photo", "address",
   "marital status", "nationality", "religion", "hobbies", "school", "university", "college",
-  "họ tên", "họ và tên", "giới tính", "ngày sinh", "tuổi", "địa chỉ", "tình trạng hôn nhân", "quốc tịch", "tôn giáo", "sở thích", "trường"];
+  "họ tên", "họ và tên", "giới tính", "ngày sinh", "tuổi", "địa chỉ", "tình trạng hôn nhân", "quốc tịch", "tôn giáo", "sở thích", "trường",
+  "email", "e-mail", "phone", "mobile", "điện thoại", "github", "linkedin", "portfolio", "website", "links"];
 const JOB_WORD = /engineer|developer|analyst|manager|specialist|designer|lead|recruiter|kỹ sư|chuyên viên|trưởng/i;
 const PERSONAL_FACTS = [
   ["age", /(^|\s)\d{1,2}\s*(tuổi|years? old)(\s|$)/i], ["gender", /^(nam|nữ|male|female|non-binary)$/i],
@@ -100,7 +103,8 @@ ${cv}
 </cv>`,
   verify: (items) => `You check evidence. Another assistant claimed that a candidate meets some requirements. For each item, decide whether the CV extract alone proves the requirement.
 Rules:
-- Judge what the candidate personally did. Work done by others, plans, courses, certificates, personal experiments and lists of keywords do not prove that something was done at work.
+- Judge what the candidate personally did. Work done by others, plans, attending a course, certificates and lists of keywords do not prove that the candidate did something.
+- Ask for company or paid work only when the requirement says so, for example "professional" or "in production". Otherwise a personal or student project counts for exactly what it shows.
 - Every part of the requirement must be shown. If one part is missing or has to be guessed, proved is false.
 - Different wording is fine when the meaning is the same.
 - If the item says "duration is checked by code", ignore the number of years and judge only whether the activity is the right one.

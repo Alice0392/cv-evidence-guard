@@ -23,6 +23,16 @@ AI screeners match words. "Made an experimental chatbot in Python" can come back
 
 The guard can only take a "met" away. It never adds one, never rejects a candidate and never sends a message. If the second model call fails, the claim stays "not proven".
 
+## Dates, GitHub and companies
+
+A separate section of the page, **Check dates, GitHub and companies**, helps a recruiter compare sources. It is plain code with no AI.
+
+- It compares job dates in the CV with work history the candidate shared, for example text from LinkedIn. It also finds overlapping jobs, end dates before start dates and future start dates.
+- It reads public facts about GitHub repositories, only if the CV links to them: creation date and whether the repository is a fork.
+- It gives search links for each company, for a person to open and judge.
+
+It writes questions and never verdicts. It does not open LinkedIn or search for people, and it does not report gaps between jobs, because gaps often come from parental leave or illness. Finding nothing about a company does not mean it is fake. Results here do not change "proven" or "not proven", and GitHub and LinkedIn lines are removed before a model reads the CV.
+
 ## How it avoids hallucinating
 
 The model proposes and never has the last word. A "met" stands only if its quote exists in the CV, a separate check finds that the quoted part proves the whole requirement, the words given as proof also exist in the CV, and the dates add up. Anything uncertain, including a failed or unreadable model answer, becomes a question for a person.
@@ -40,7 +50,7 @@ All data is fictional. The numbers are must-have decisions.
 
 **Our set:** one job description and 10 CVs, 40 decisions (21 proven, 19 not). The answer key was committed before any model output or guard code.
 
-**External set:** one job description and 10 Vietnamese CVs, 40 decisions (25 proven, 15 not). Gemini wrote it, with its own answer key and hand-written "naive AI" claims, in a separate project for the same owner. The guard's prompts were not changed for it. See `data/external/`.
+**External set:** one job description and 10 Vietnamese CVs, 40 decisions (25 proven, 15 not). Gemini wrote it, with its own answer key and hand-written "naive AI" claims, in a separate project for the same owner. The table shows guard version 2. See `data/external/`.
 
 | Claims | False "met" before guard | False "met" after guard | Correct "met" blocked |
 |---|---|---|---|
@@ -53,10 +63,24 @@ All data is fictional. The numbers are must-have decisions.
 **Read this honestly**
 
 - The recorded model made no false "met" claims by itself. The guard's benefit shows only on the planted and naive claims.
-- On the external set the guard missed our goal of blocking no correct claims. The four cases are CV03 M3 and CV04 M3 (Python with an LLM API, but only in student projects), CV04 M4 (explaining sales reports, not shipping features) and CV08 M4 (onboarding work with engineers and customers). The key accepts them; the guard asks a question instead. We left the prompts alone rather than tune them to this set.
+- On the external set the guard missed our goal of blocking no correct claims. See the version notes below.
 - In each set, the two CVs with the same skills and different personal details get the same result, because their text is identical after step 1.
 
 **What the external set made us fix:** its CVs put name, age, marital status and school in one unlabelled sentence, and our first version left them in. The header check in `redact()` and a test now cover this.
+
+**Version 1 to version 2.** Both versions held back 4 of 25 claims on the external set, but not the same four.
+
+| Case | What the CV shows | Version 1 | Version 2 |
+|---|---|---|---|
+| CV03 M3 | A Flask API that calls an LLM, in a personal project | held back | accepted |
+| CV04 M3 | A script that calls an LLM, as course homework | held back | held back |
+| CV04 M4 | Explaining sales reports to the sales team | held back | held back |
+| CV06 M3 | "Took part in" writing a Python module that calls an LLM | accepted | held back |
+| CV08 M4 | Improving onboarding with engineers and customers | held back | held back |
+
+An outside review (ChatGPT) of version 1 pointed out that the guard demanded company work even when the job description did not. Version 2 removes that hidden condition: personal and student projects now count for what they show, unless the requirement says "professional" or "in production". CV03 M3 was fixed. CV06 M3 is a new miss, and it shows that the model check can change its mind on borderline wording. We did not change the answer key or re-run to get a better number. Version 1 results are in `results_v1/`.
+
+The external set led to this change, so for version 2 it is no longer unseen data.
 
 ### Reproduce
 
@@ -66,7 +90,7 @@ Needs Node 22 or later and Python 3.10 or later.
 python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 python eval/run_eval.py            # replay, no key and no network
-node --test eval/guard.test.mjs    # 13 tests of the guard
+node --test eval/*.test.mjs        # 22 tests of the guard and the date checks
 node app/build.mjs                 # rebuild index.html
 ```
 
@@ -89,19 +113,21 @@ This is a local run. No Future AGI account, hosted trace or hosted eval has been
 - 20 short, fictional CVs, 10 in English and 10 in Vietnamese. This is not evidence of accuracy on real CVs.
 - The recorded model answers came from a sub-agent of a Claude session that read several prompts in one sitting, not from one API call per prompt. It may have seen other context from that session.
 - Live mode has been tested against a stub server. A first try with a real key reached Gemini, which was overloaded, so no live result exists yet.
+- The date check reads one job per line with a date range. Its sample is fictional, and it has unit tests but no accuracy test on real CVs.
 - Personal details are removed only on labelled lines and in the first three lines. A name deeper in the text stays.
 - The meaning check is a model and can be wrong.
 - The phone screenshot is a 430 x 932 browser viewport, not a real iPhone.
 
 ## How this was made
 
-The product idea, scope and acceptance rules are Ngoc's. The code, our fictional data, tests and this text were written with Claude, an AI assistant. The external test set was written with Gemini.
+The product idea, scope and acceptance rules are Ngoc's. The code, our fictional data, tests and this text were written with Claude, an AI assistant. The external test set was written with Gemini. ChatGPT reviewed version 1.
 
 ## Files
 
 | Path | What it is |
 |---|---|
 | `app/engine.js` | Agent, prompts and guard, shared by the page and the tests |
+| `app/consistency.js` | Date, GitHub and company checks |
 | `app/template.html`, `app/build.mjs` | Page source and build |
 | `data/`, `eval/gold.json` | Fictional job description, CVs and answer key |
 | `data/external/` | External test set written by Gemini, unchanged |

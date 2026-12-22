@@ -74,6 +74,15 @@ a{color:var(--blue)}
     <p class="small" id="live" role="status"></p>
   </div>
 </details>
+<details id="dates"><summary>Check dates, GitHub and companies</summary>
+  <p class="small soft">Compares what the candidate gave you and writes questions to ask. It uses code only, no AI. It does not change the results above and never says a CV is false.</p>
+  <p><button id="dSample">Load sample</button></p>
+  <label for="dCv">CV text</label><textarea id="dCv"></textarea>
+  <label for="dProf">Work history from LinkedIn (optional)</label><textarea id="dProf" placeholder="AI Engineer, Company, Jan 2024 - Present"></textarea>
+  <p class="small soft" style="margin-top:6px">Paste only job titles, companies and dates that the candidate shared. The tool does not open LinkedIn.</p>
+  <p><button class="main" id="dRun">Compare</button></p>
+  <div id="dOut" aria-live="polite"></div>
+</details>
 <details><summary>Test results</summary><div id="scores"></div></details>
 </main>
 <script type="application/json" id="data">/*DATA*/</script>
@@ -173,7 +182,7 @@ $("runAll").onclick = async () => {
     t.decisions++; t.not_proven_in_key += !truth; t.false_met_before += b && !truth; t.false_met_after += a && !truth;
     t.correct_met_before += b && truth; t.correct_met_blocked += b && truth && !a; t.missed_by_ai += truth && !b;
   }
-  const file = { mode: "live", model: name, finished: !error, error, started_on: asOf, saved_at: new Date().toISOString(), cvs_done: Object.keys(runs).length, totals: t, runs, calls };
+  const file = { mode: "live", guard_version: GUARD_VERSION, model: name, finished: !error, error, started_on: asOf, saved_at: new Date().toISOString(), cvs_done: Object.keys(runs).length, totals: t, runs, calls };
   const url = URL.createObjectURL(new Blob([JSON.stringify(file, null, 1)], { type: "application/json" }));
   $("out").replaceChildren(el("p", { className: "sum", textContent: error ? `Stopped after ${file.cvs_done} of ${ids.length} CVs.` : "Live run finished: 10 CVs." }),
     ...(error ? [el("div", { className: "err", textContent: error })] : []),
@@ -182,6 +191,23 @@ $("runAll").onclick = async () => {
     el("p", { className: "small soft", textContent: "The file holds every prompt and answer from this run. It does not hold your key." }));
   if (error) failedMode(name); else $("mode").lastChild.textContent = "This run is finished.";
   busyUI(false); say(""); $("mode").scrollIntoView({ behavior: "smooth" });
+};
+let sampleRepos = null;
+$("dSample").onclick = () => { $("dCv").value = D.dates.cv; $("dProf").value = D.dates.profile; sampleRepos = D.dates.repos; $("dRun").click(); };
+$("dCv").oninput = () => { sampleRepos = null; };
+$("dRun").onclick = async () => {
+  const cv = $("dCv").value, out = $("dOut"), repos = sampleRepos, r = checkDates(cv, $("dProf").value, repos ? D.asOf : today()), notes = [...r.notes], info = [];
+  $("dRun").disabled = true;
+  if (repos) { info.push("Sample: the person, companies and GitHub facts are fictional."); for (const x of repos) notes.push(...checkRepo(cv, x)); }
+  else for (const n of repoLinks(cv)) try { notes.push(...checkRepo(cv, await readRepo(n))); info.push(`Read public facts for ${n} from GitHub.`); } catch (e) { info.push(`${n} was not checked. ${e.message}`); }
+  if (r.profileJobs && !r.profileJobs.length) info.push("No job with dates was found in the LinkedIn text, so nothing was compared with it.");
+  out.replaceChildren(el("p", { className: "sum", textContent: !r.jobs.length ? "No job with dates was found in this CV." : notes.length ? `${notes.length} ${notes.length === 1 ? "thing" : "things"} to ask about.` : "No date differences found." }),
+    ...info.map((t) => el("p", { className: "small soft", textContent: t })),
+    ...notes.map((n) => el("article", { className: "req" }, el("p", { style: "margin:0", textContent: n.what }), el("p", { className: "ask" }, el("b", { textContent: "Ask the candidate: " }), n.question))));
+  const names = [...new Set(r.jobs.map((j) => j.company))];
+  if (names.length) out.append(el("h2", { textContent: "Look up the companies yourself" }), el("p", { className: "small soft", textContent: "Finding nothing does not mean a company is fake. It may be small, closed or renamed." }),
+    ...names.map((c) => el("p", { style: "overflow-wrap:anywhere" }, el("b", { textContent: c }), el("br"), ...companyLinks(c).flatMap(([t, u]) => [el("a", { href: u, target: "_blank", rel: "noopener noreferrer", textContent: t, style: "display:inline-block;padding:10px 16px 10px 0" })]))));
+  $("dRun").disabled = false;
 };
 setMode(false);
 const cells = (tag, list) => el("tr", {}, ...list.map((t) => el(tag, { textContent: t })));

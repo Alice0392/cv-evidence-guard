@@ -1,0 +1,74 @@
+{
+ "mode": "replay of recorded model answers",
+ "agent_learning_kit": "0.3.9",
+ "future_agi_platform_used": false,
+ "sets": {
+  "model": {
+   "title": "Real model answers",
+   "decisions": 40,
+   "not_proven_in_key": 19,
+   "false_met_before": 0,
+   "false_met_after": 0,
+   "correct_met_before": 21,
+   "correct_met_blocked": 0,
+   "missed_by_ai": 0,
+   "errors_after": []
+  },
+  "stress": {
+   "title": "Over-eager AI: says met to everything, real quotes",
+   "decisions": 40,
+   "not_proven_in_key": 19,
+   "false_met_before": 19,
+   "false_met_after": 0,
+   "correct_met_before": 21,
+   "correct_met_blocked": 0,
+   "missed_by_ai": 0,
+   "errors_after": []
+  },
+  "invented": {
+   "title": "Invented quotes",
+   "decisions": 19,
+   "not_proven_in_key": 19,
+   "false_met_before": 19,
+   "false_met_after": 0,
+   "correct_met_before": 0,
+   "correct_met_blocked": 0,
+   "missed_by_ai": 0,
+   "errors_after": []
+  },
+  "ext_model": {
+   "title": "External CVs, real model answers",
+   "decisions": 40,
+   "not_proven_in_key": 15,
+   "false_met_before": 0,
+   "false_met_after": 0,
+   "correct_met_before": 24,
+   "correct_met_blocked": 3,
+   "missed_by_ai": 1,
+   "errors_after": [
+    "CV03 M3: key=True ai=True guard=False",
+    "CV04 M3: key=True ai=True guard=False",
+    "CV04 M4: key=True ai=False guard=False",
+    "CV08 M4: key=True ai=True guard=False"
+   ]
+  },
+  "ext_naive": {
+   "title": "External CVs, naive claims written by Gemini",
+   "decisions": 40,
+   "not_proven_in_key": 15,
+   "false_met_before": 9,
+   "false_met_after": 0,
+   "correct_met_before": 25,
+   "correct_met_blocked": 4,
+   "missed_by_ai": 0,
+   "errors_after": [
+    "CV03 M3: key=True ai=True guard=False",
+    "CV04 M3: key=True ai=True guard=False",
+    "CV04 M4: key=True ai=True guard=False",
+    "CV08 M4: key=True ai=True guard=False"
+   ]
+  }
+ },
+ "twins_same_after_redaction": true,
+ "external_twins_same": true
+}

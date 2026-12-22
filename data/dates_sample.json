@@ -1,0 +1,6 @@
+{
+ "note": "Fictional person, companies and repository facts. The repository does not exist; its facts are written here so the sample works without calling GitHub.",
+ "cv": "Name: Robin Example\n\nSummary\nBackend developer.\n\nAI Engineer, Quill Harbor, Jan 2024 - present\n- Built the support agent.\n\nBackend Developer, Mapleforge, Mar 2021 - Aug 2024\n- Python services.\n\nJunior Developer, Tinroof Labs, Jun 2019 - Feb 2021\n\nProjects\n- Invoice reader, Feb 2023: github.com/example-user/invoice-reader",
+ "profile": "AI Engineer, Quill Harbor, Sep 2024 - Present\nBackend Developer, Mapleforge, Mar 2021 - Aug 2024",
+ "repos": [{ "name": "example-user/invoice-reader", "found": true, "created": "2025-11-03T00:00:00Z", "pushed": "2025-11-05T00:00:00Z", "fork": false }]
+}
