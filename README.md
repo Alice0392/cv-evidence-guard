@@ -64,7 +64,7 @@ All data is fictional. The numbers are must-have decisions.
 | External set, real answers from Claude Haiku 5.5 | 0/15 | 0/15 | 3/24 |
 | External set, naive claims written by Gemini | 9/15 | 0/15 | 4/25 |
 
-**Live, our set, Gemini 3.1 Flash-Lite with a free key, 10 CVs in 19 seconds:** false "met" 1/19 before the guard and 0/19 after, 1/18 correct "met" blocked, 3 of 21 proven requirements missed by the AI. A second model, gemini-flash-lite-latest, had 0/19 false "met" before and after, and no correct claim blocked. In several runs Gemini gave a CV with 1.8 years of Python a "met" for "at least 3 years"; the guard stopped it. Every live run, including those that stopped, is in `results_live/`.
+**Live, our set, Gemini 3.1 Flash-Lite with a free key, 10 CVs in 19 seconds:** false "met" 1/19 before the guard and 0/19 after, 1/18 correct "met" blocked, 3 of 21 proven requirements missed by the AI. A second model, gemini-flash-lite-latest, had 0/19 false "met" before and after, and no correct claim blocked. In several runs Gemini gave a CV with 1.8 years of Python a "met" for "at least 3 years"; the guard stopped it. A later run that sent one CV at a time had 1/19 false "met" before and 0/19 after, but the guard blocked 5 of 21 correct claims, so over-blocking varies a lot between runs. Every live run, including those that stopped, is in `results_live/`.
 
 **Read this honestly**
 
@@ -114,7 +114,7 @@ Results go to `results/replay/` or `results/live/`.
 
 This part is a local run and needs no key.
 
-For hosted traces, `eval/trace_run.mjs` runs the agent live and `eval/send_traces.py` sends one trace per CV to Future AGI with `fi-instrumentation-otel`. The workflow `.github/workflows/live-trace.yml` does both. It is started by hand and reads its keys from repository secrets. The "Steps of this run" list in the app is this project's own trace, not a Future AGI trace.
+For hosted traces, `eval/trace_run.mjs` runs the agent live and `eval/send_traces.py` sends one trace per CV to Future AGI with `fi-instrumentation-otel`. The workflow `.github/workflows/live-trace.yml` does both. It is started by hand and reads its keys from repository secrets. No hosted trace has been delivered yet: Future AGI refused the keys and the account is inactive. The "Steps of this run" list in the app is this project's own trace, not a Future AGI trace.
 
 ## Limits
 
