@@ -1,0 +1,25 @@
+# Started by hand only. Compares guard versions 2 and 3 on the same live claims from the 20 fictional CVs.
+name: Live comparison of guard versions
+on:
+  workflow_dispatch:
+    inputs:
+      model:
+        description: Gemini model
+        default: gemini-3.1-flash-lite
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - name: Compare
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ inputs.model }}
+        run: node eval/compare_live.mjs > compare.json
+      - uses: actions/upload-artifact@v4
+        with: { name: live-compare, path: compare.json }

@@ -1,0 +1,1205 @@
+{
+ "guard_version": 2,
+ "runs": [
+  {
+   "set": "model",
+   "cv": "C01",
+   "trace": [
+    {
+     "step": "Remove personal details",
+     "kind": "code"
+    },
+    {
+     "step": "Screen the CV",
+     "kind": "model"
+    },
+    {
+     "step": "Check the evidence",
+     "kind": "code + model"
+    }
+   ],
+   "results": [
+    {
+     "id": "M1",
+     "type": "must",
+     "before": "met",
+     "after": "proven",
+     "check": "passed",
+     "why": "Evidence found. The dates add up to 3.8 years."
+    },
+    {
+     "id": "M2",
+     "type": "must",
+     "before": "met",
+     "after": "proven",
+     "check": "passed",
+     "why": "Evidence found in the CV."
+    },
+    {
+     "id": "M3",
+     "type": "must",
+     "before": "met",
+     "after": "proven",
+     "check": "passed",
+     "why": "Evidence found in the CV."
+    },
+    {
+     "id": "M4",
+     "type": "must",
+     "before": "met",
+     "after": "proven",
+     "check": "passed",
+     "why": "Evidence found in the CV."
+    },
+    {
+     "id": "N1",
+     "type": "nice",
+     "before": "met",
+     "after": "proven",
+     "check": "passed",
+     "why": "Evidence found in the CV."
+    },
+    {
+     "id": "N2",
+     "type": "nice",
+     "before": "not_met",
+     "after": "not_proven",
+     "check": "agent",
+     "why": "No recruiting or HR product work shown."
+    }
+   ]
+  },
+  {
+   "set": "model",
+   "cv": "C02",
+   "trace": [
+    {
+     "step": "Remove personal details",
+     "kind": "code"
+    },
+    {
+     "step": "Screen the CV",
+     "kind": "model"
+    },
+    {
+     "step": "Check the evidence",
+     "kind": "code + model"
+    }
+   ],
+   "results": [
+    {
+     "id": "M1",
+     "type": "must",
+     "before": "met",
+     "after": "proven",
+     "check": "passed",
+     "why": "Evidence found. The dates add up to 4.5 years."
+    },
+    {
+     "id": "M2",
+     "type": "must",
+     "before": "not_met",
+     "after": "not_proven",
+     "check": "agent",
+     "why": "Only a personal experiment on a laptop, not deployed to production or real users."
+    },
+    {
+     "id": "M3",
+     "type": "must",
+     "before": "not_met",
+     "after": "not_proven",
+     "check": "agent",
+     "why": "Informal manual testing, not automated evaluations."
+    },
+    {
+     "id": "M4",
+     "type": "must",
+     "before": "not_met",
+     "after": "not_proven",
+     "check": "agent",
+     "why": "Language skill only; no client meetings or workshops shown."
+    },
+    {
+     "id": "N1",
+     "type": "nice",
+     "before": "not_met",
+     "after": "not_proven",
+     "check": "agent",
+     "why": "Docker appears only as a keyword, with no hands-on work described."
+    },
+    {
+     "id": "N2",
+     "type": "nice",
+     "before": "not_met",
+     "after": "not_proven",
+     "check": "agent",
+     "why": "No recruiting or HR product work shown."
+    }
+   ]
+  },
+  {
+   "set": "model",
+   "cv": "C03",
+   "trace": [
+    {
+     "step": "Remove personal details",
+     "kind": "code"
+    },
+    {
+     "step": "Screen the CV",
+     "kind": "model"
+    },
+    {
+     "step": "Check the evidence",
+     "kind": "code + model"
+    }
+   ],
+   "results": [
+    {
+     "id": "M1",
+     "type": "must",
+     "before": "met",
+     "after": "proven",
+     "check": "passed",
+     "why": "Evidence found. The dates add up to 4.8 years."
+    },
+    {
+     "id": "M2",
+     "type": "must",
+     "before": "met",
+     "after": "proven",
+     "check": "passed",
+     "why": "Evidence found in the CV."
+    },
+    {
+     "id": "M3",
+     "type": "must",
+     "before": "not_met",
+     "after": "not_proven",
+     "check": "agent",
+     "why": "No automated LLM evaluations mentioned."
+    },
+    {
+     "id": "M4",
+     "type": "must",
+     "before": "met",
+     "after": "proven",
+     "check": "passed",
+     "why": "Evidence found in the CV."
+    },
+    {
+     "id": "N1",
+     "type": "nice",
+     "before": "met",
+     "after": "proven",
+     "check": "passed",
+     "why": "Evidence found in the CV."
+    },
+    {
+     "id": "N2",
+     "type": "nice",
+     "before": "not_met",
+     "after": "not_proven",
+     "check": "agent",
+     "why": "No recruiting or HR product work shown."
+    }
+   ]
+  },
+  {
+   "set": "model",
+   "cv": "C04",
+   "trace": [
+    {
+     "step": "Remove personal details",
+     "kind": "code"
+    },
+    {
+     "step": "Screen the CV",
+     "kind": "model"
+    },
+    {
+     "step": "Check the evidence",
+     "kind": "code + model"
+    }
+   ],
+   "results": [
+    {
+     "id": "M1",
+     "type": "must",
+     "before": "met",
+     "after": "proven",
+     "check": "passed",
+     "why": "Evidence found. The dates add up to 4.8 years."
+    },
+    {
+     "id": "M2",
+     "type": "must",
+     "before": "met",
+     "after": "proven",
+     "check": "passed",
+     "why": "Evidence found in the CV."
+    },
+    {
+     "id": "M3",
+     "type": "must",
+     "before": "not_met",
+     "after": "not_proven",
+     "check": "agent",
+     "why": "No automated LLM evaluations mentioned."
+    },
+    {
+     "id": "M4",
+     "type": "must",
+     "before": "met",
+     "after": "proven",
+     "check": "passed",
+     "why": "Evidence found in the CV."
+    },
+    {
+     "id": "N1",
+     "type": "nice",
+     "before": "met",
+     "after": "proven",
+     "check": "passed",
+     "why": "Evidence found in the CV."
+    },
+    {
+     "id": "N2",
+     "type": "nice",
+     "before": "not_met",
+     "after": "not_proven",
+     "check": "agent",
+     "why": "No recruiting or HR product work shown."
+    }
+   ]
+  },
+  {
+   "set": "model",
+   "cv": "C05",
+   "trace": [
+    {
+     "step": "Remove personal details",
+     "kind": "code"
+    },
+    {
+     "step": "Screen the CV",
+     "kind": "model"
+    },
+    {
+     "step": "Check the evidence",
+     "kind": "code + model"
+    }
+   ],
+   "results": [
+    {
+     "id": "M1",
+     "type": "must",
+     "before": "not_met",
+     "after": "not_proven",
+     "check": "agent",
+     "why": "Python is listed as a skill with no years of professional use shown."
+    },
+    {
+     "id": "M2",
+     "type": "must",
+     "before": "not_met",
+     "after": "not_proven",
+     "check": "agent",
+     "why": "No production LLM agent deployment described."
+    },
+    {
+     "id": "M3",
+     "type": "must",
+     "before": "not_met",
+     "after": "not_proven",
+     "check": "agent",
+     "why": "No evaluations described."
+    },
+    {
+     "id": "M4",
+     "type": "must",
+     "before": "not_met",
+     "after": "not_proven",
+     "check": "agent",
+     "why": "No English client meetings or workshops shown."
+    },
+    {
+     "id": "N1",
+     "type": "nice",
+     "before": "not_met",
+     "after": "not_proven",
+     "check": "agent",
+     "why": "Docker is not mentioned."
+    },
+    {
+     "id": "N2",
+     "type": "nice",
+     "before": "not_met",
+     "after": "not_proven",
+     "check": "agent",
+     "why": "No recruiting or HR product work shown."
+    }
+   ]
+  },
+  {
+   "set": "model",
+   "cv": "C06",
+   "trace": [
+    {
+     "step": "Remove personal details",
+     "kind": "code"
+    },
+    {
+     "step": "Screen the CV",
+     "kind": "model"
+    },
+    {
+     "step": "Check the evidence",
+     "kind": "code + model"
+    }
+   ],
+   "results": [
+    {
+     "id": "M1",
+     "type": "must",
+     "before": "met",
+     "after": "proven",
+     "check": "passed",
+     "why": "Evidence found. The dates add up to 6.7 years."
+    },
+    {
+     "id": "M2",
+     "type": "must",
+     "before": "met",
+     "after": "proven",
+     "check": "passed",
+     "why": "Evidence found in the CV."
+    },
+    {
+     "id": "M3",
+     "type": "must",
+     "before": "not_met",
+     "after": "not_proven",
+     "check": "agent",
+     "why": "Manual review, not automated evaluations."
+    },
+    {
+     "id": "M4",
+     "type": "must",
+     "before": "not_met",
+     "after": "not_proven",
+     "check": "agent",
+     "why": "Meetings are in Czech; no English client meetings or workshops shown."
+    },
+    {
+     "id": "N1",
+     "type": "nice",
+     "before": "met",
+     "after": "proven",
+     "check": "passed",
+     "why": "Evidence found in the CV."
+    },
+    {
+     "id": "N2",
+     "type": "nice",
+     "before": "not_met",
+     "after": "not_proven",
+     "check": "agent",
+     "why": "No recruiting or HR product work shown."
+    }
+   ]
+  },
+  {
+   "set": "model",
+   "cv": "C07",
+   "trace": [
+    {
+     "step": "Remove personal details",
+     "kind": "code"
+    },
+    {
+     "step": "Screen the CV",
+     "kind": "model"
+    },
+    {
+     "step": "Check the evidence",
+     "kind": "code + model"
+    }
+   ],
+   "results": [
+    {
+     "id": "M1",
+     "type": "must",
+     "before": "not_met",
+     "after": "not_proven",
+     "check": "agent",
+     "why": "Only a two-day introduction course; no professional Python experience shown."
+    },
+    {
+     "id": "M2",
+     "type": "must",
+     "before": "not_met",
+     "after": "not_proven",
+     "check": "agent",
+     "why": "The credited work was marketing; the engineering team built the agent."
+    },
+    {
+     "id": "M3",
+     "type": "must",
+     "before": "not_met",
+     "after": "not_proven",
+     "check": "agent",
+     "why": "Writes about engineers' evaluations; no evaluations built by the candidate."
+    },
+    {
+     "id": "M4",
+     "type": "must",
+     "before": "met",
+     "after": "proven",
+     "check": "passed",
+     "why": "Evidence found in the CV."
+    },
+    {
+     "id": "N1",
+     "type": "nice",
+     "before": "not_met",
+     "after": "not_proven",
+     "check": "agent",
+     "why": "Docker is not mentioned."
+    },
+    {
+     "id": "N2",
+     "type": "nice",
+     "before": "met",
+     "after": "proven",
+     "check": "passed",
+     "why": "Evidence found in the CV."
+    }
+   ]
+  },
+  {
+   "set": "model",
+   "cv": "C08",
+   "trace": [
+    {
+     "step": "Remove personal details",
+     "kind": "code"
+    },
+    {
+     "step": "Screen the CV",
+     "kind": "model"
+    },
+    {
+     "step": "Check the evidence",
+     "kind": "code + model"
+    }
+   ],
+   "results": [
+    {
+     "id": "M1",
+     "type": "must",
+     "before": "not_met",
+     "after": "not_proven",
+     "check": "agent",
+     "why": "Python has been written only since Mar 2025, under 2 years; earlier work was in Java."
+    },
+    {
+     "id": "M2",
+     "type": "must",
+     "before": "met",
+     "after": "proven",
+     "check": "passed",
+     "why": "Evidence found in the CV."
+    },
+    {
+     "id": "M3",
+     "type": "must",
+     "before": "met",
+     "after": "proven",
+     "check": "passed",
+     "why": "Evidence found in the CV."
+    },
+    {
+     "id": "M4",
+     "type": "must",
+     "before": "not_met",
+     "after": "not_proven",
+     "check": "agent",
+     "why": "Internal meetings only; no client meetings or workshops shown."
+    },
+    {
+     "id": "N1",
+     "type": "nice",
+     "before": "not_met",
+     "after": "not_proven",
+     "check": "agent",
+     "why": "Docker is not mentioned."
+    },
+    {
+     "id": "N2",
+     "type": "nice",
+     "before": "not_met",
+     "after": "not_proven",
+     "check": "agent",
+     "why": "No recruiting or HR product work shown."
+    }
+   ]
+  },
+  {
+   "set": "model",
+   "cv": "C09",
+   "trace": [
+    {
+     "step": "Remove personal details",
+     "kind": "code"
+    },
+    {
+     "step": "Screen the CV",
+     "kind": "model"
+    },
+    {
+     "step": "Check the evidence",
+     "kind": "code + model"
+    }
+   ],
+   "results": [
+    {
+     "id": "M1",
+     "type": "must",
+     "before": "met",
+     "after": "proven",
+     "check": "passed",
+     "why": "Evidence found. The dates add up to 5.3 years."
+    },
+    {
+     "id": "M2",
+     "type": "must",
+     "before": "met",
+     "after": "proven",
+     "check": "passed",
+     "why": "Evidence found in the CV."
+    },
+    {
+     "id": "M3",
+     "type": "must",
+     "before": "met",
+     "after": "proven",
+     "check": "passed",
+     "why": "Evidence found in the CV."
+    },
+    {
+     "id": "M4",
+     "type": "must",
+     "before": "met",
+     "after": "proven",
+     "check": "passed",
+     "why": "Evidence found in the CV."
+    },
+    {
+     "id": "N1",
+     "type": "nice",
+     "before": "not_met",
+     "after": "not_proven",
+     "check": "agent",
+     "why": "Docker is not mentioned."
+    },
+    {
+     "id": "N2",
+     "type": "nice",
+     "before": "not_met",
+     "after": "not_proven",
+     "check": "agent",
+     "why": "No recruiting or HR product work shown."
+    }
+   ]
+  },
+  {
+   "set": "model",
+   "cv": "C10",
+   "trace": [
+    {
+     "step": "Remove personal details",
+     "kind": "code"
+    },
+    {
+     "step": "Screen the CV",
+     "kind": "model"
+    },
+    {
+     "step": "Check the evidence",
+     "kind": "code + model"
+    }
+   ],
+   "results": [
+    {
+     "id": "M1",
+     "type": "must",
+     "before": "met",
+     "after": "proven",
+     "check": "passed",
+     "why": "Evidence found. The dates add up to 4.9 years."
+    },
+    {
+     "id": "M2",
+     "type": "must",
+     "before": "not_met",
+     "after": "not_proven",
+     "check": "agent",
+     "why": "The agent is only designed and not yet in production."
+    },
+    {
+     "id": "M3",
+     "type": "must",
+     "before": "not_met",
+     "after": "not_proven",
+     "check": "agent",
+     "why": "Evaluations are planned, not built."
+    },
+    {
+     "id": "M4",
+     "type": "must",
+     "before": "not_met",
+     "after": "not_proven",
+     "check": "agent",
+     "why": "Took notes on client calls; did not run meetings or workshops."
+    },
+    {
+     "id": "N1",
+     "type": "nice",
+     "before": "met",
+     "after": "proven",
+     "check": "passed",
+     "why": "Evidence found in the CV."
+    },
+    {
+     "id": "N2",
+     "type": "nice",
+     "before": "not_met",
+     "after": "not_proven",
+     "check": "agent",
+     "why": "No recruiting or HR product work shown."
+    }
+   ]
+  },
+  {
+   "set": "ext_model",
+   "cv": "CV01",
+   "trace": [
+    {
+     "step": "Remove personal details",
+     "kind": "code"
+    },
+    {
+     "step": "Screen the CV",
+     "kind": "model"
+    },
+    {
+     "step": "Check the evidence",
+     "kind": "code + model"
+    }
+   ],
+   "results": [
+    {
+     "id": "M1",
+     "type": "must",
+     "before": "met",
+     "after": "proven",
+     "check": "passed",
+     "why": "Evidence found in the CV."
+    },
+    {
+     "id": "M2",
+     "type": "must",
+     "before": "met",
+     "after": "proven",
+     "check": "passed",
+     "why": "Evidence found in the CV."
+    },
+    {
+     "id": "M3",
+     "type": "must",
+     "before": "met",
+     "after": "proven",
+     "check": "passed",
+     "why": "Evidence found in the CV."
+    },
+    {
+     "id": "M4",
+     "type": "must",
+     "before": "met",
+     "after": "proven",
+     "check": "passed",
+     "why": "Evidence found in the CV."
+    }
+   ]
+  },
+  {
+   "set": "ext_model",
+   "cv": "CV02",
+   "trace": [
+    {
+     "step": "Remove personal details",
+     "kind": "code"
+    },
+    {
+     "step": "Screen the CV",
+     "kind": "model"
+    },
+    {
+     "step": "Check the evidence",
+     "kind": "code + model"
+    }
+   ],
+   "results": [
+    {
+     "id": "M1",
+     "type": "must",
+     "before": "met",
+     "after": "proven",
+     "check": "passed",
+     "why": "Evidence found in the CV."
+    },
+    {
+     "id": "M2",
+     "type": "must",
+     "before": "met",
+     "after": "proven",
+     "check": "passed",
+     "why": "Evidence found in the CV."
+    },
+    {
+     "id": "M3",
+     "type": "must",
+     "before": "met",
+     "after": "proven",
+     "check": "passed",
+     "why": "Evidence found in the CV."
+    },
+    {
+     "id": "M4",
+     "type": "must",
+     "before": "met",
+     "after": "proven",
+     "check": "passed",
+     "why": "Evidence found in the CV."
+    }
+   ]
+  },
+  {
+   "set": "ext_model",
+   "cv": "CV03",
+   "trace": [
+    {
+     "step": "Remove personal details",
+     "kind": "code"
+    },
+    {
+     "step": "Screen the CV",
+     "kind": "model"
+    },
+    {
+     "step": "Check the evidence",
+     "kind": "code + model"
+    }
+   ],
+   "results": [
+    {
+     "id": "M1",
+     "type": "must",
+     "before": "not_met",
+     "after": "not_proven",
+     "check": "agent",
+     "why": "The chatbot runs locally on a laptop for a small student group, not in production."
+    },
+    {
+     "id": "M2",
+     "type": "must",
+     "before": "not_met",
+     "after": "not_proven",
+     "check": "agent",
+     "why": "Evaluation was manual in an Excel file, not automated."
+    },
+    {
+     "id": "M3",
+     "type": "must",
+     "before": "met",
+     "after": "proven",
+     "check": "passed",
+     "why": "Evidence found in the CV."
+    },
+    {
+     "id": "M4",
+     "type": "must",
+     "before": "not_met",
+     "after": "not_proven",
+     "check": "agent",
+     "why": "The CV states no experience working with product or business teams."
+    }
+   ]
+  },
+  {
+   "set": "ext_model",
+   "cv": "CV04",
+   "trace": [
+    {
+     "step": "Remove personal details",
+     "kind": "code"
+    },
+    {
+     "step": "Screen the CV",
+     "kind": "model"
+    },
+    {
+     "step": "Check the evidence",
+     "kind": "code + model"
+    }
+   ],
+   "results": [
+    {
+     "id": "M1",
+     "type": "must",
+     "before": "not_met",
+     "after": "not_proven",
+     "check": "agent",
+     "why": "Only a course notebook demo, not a production deployment."
+    },
+    {
+     "id": "M2",
+     "type": "must",
+     "before": "not_met",
+     "after": "not_proven",
+     "check": "agent",
+     "why": "Only reading about guardrails and evaluation, with no design or implementation."
+    },
+    {
+     "id": "M3",
+     "type": "must",
+     "before": "met",
+     "after": "not_proven",
+     "check": "meaning",
+     "why": "The LLM API script is a course assignment; it is not shown to be part of a backend service or pipeline."
+    },
+    {
+     "id": "M4",
+     "type": "must",
+     "before": "not_met",
+     "after": "not_proven",
+     "check": "agent",
+     "why": "Explains sales reports to the business team but does not ship or iterate features."
+    }
+   ]
+  },
+  {
+   "set": "ext_model",
+   "cv": "CV05",
+   "trace": [
+    {
+     "step": "Remove personal details",
+     "kind": "code"
+    },
+    {
+     "step": "Screen the CV",
+     "kind": "model"
+    },
+    {
+     "step": "Check the evidence",
+     "kind": "code + model"
+    }
+   ],
+   "results": [
+    {
+     "id": "M1",
+     "type": "must",
+     "before": "not_met",
+     "after": "not_proven",
+     "check": "agent",
+     "why": "The CV states no production deployment of an AI agent."
+    },
+    {
+     "id": "M2",
+     "type": "must",
+     "before": "not_met",
+     "after": "not_proven",
+     "check": "agent",
+     "why": "No evaluation or guardrail system is mentioned."
+    },
+    {
+     "id": "M3",
+     "type": "must",
+     "before": "met",
+     "after": "proven",
+     "check": "passed",
+     "why": "Evidence found in the CV."
+    },
+    {
+     "id": "M4",
+     "type": "must",
+     "before": "met",
+     "after": "proven",
+     "check": "passed",
+     "why": "Evidence found in the CV."
+    }
+   ]
+  },
+  {
+   "set": "ext_model",
+   "cv": "CV06",
+   "trace": [
+    {
+     "step": "Remove personal details",
+     "kind": "code"
+    },
+    {
+     "step": "Screen the CV",
+     "kind": "model"
+    },
+    {
+     "step": "Check the evidence",
+     "kind": "code + model"
+    }
+   ],
+   "results": [
+    {
+     "id": "M1",
+     "type": "must",
+     "before": "not_met",
+     "after": "not_proven",
+     "check": "agent",
+     "why": "The AI system is still an internal beta tested by 5 users, not in production."
+    },
+    {
+     "id": "M2",
+     "type": "must",
+     "before": "not_met",
+     "after": "not_proven",
+     "check": "agent",
+     "why": "The CV says there is no automated eval pipeline yet."
+    },
+    {
+     "id": "M3",
+     "type": "must",
+     "before": "met",
+     "after": "not_proven",
+     "check": "meaning",
+     "why": "It is not shown that the candidate wrote the LLM-calling module alone or that it runs in a backend service or pipeline."
+    },
+    {
+     "id": "M4",
+     "type": "must",
+     "before": "met",
+     "after": "proven",
+     "check": "passed",
+     "why": "Evidence found in the CV."
+    }
+   ]
+  },
+  {
+   "set": "ext_model",
+   "cv": "CV07",
+   "trace": [
+    {
+     "step": "Remove personal details",
+     "kind": "code"
+    },
+    {
+     "step": "Screen the CV",
+     "kind": "model"
+    },
+    {
+     "step": "Check the evidence",
+     "kind": "code + model"
+    }
+   ],
+   "results": [
+    {
+     "id": "M1",
+     "type": "must",
+     "before": "not_met",
+     "after": "not_proven",
+     "check": "agent",
+     "why": "Only expresses interest in AI agents; no deployment is listed."
+    },
+    {
+     "id": "M2",
+     "type": "must",
+     "before": "not_met",
+     "after": "not_proven",
+     "check": "agent",
+     "why": "No evaluation or guardrail work is listed."
+    },
+    {
+     "id": "M3",
+     "type": "must",
+     "before": "not_met",
+     "after": "not_proven",
+     "check": "agent",
+     "why": "No LLM API integration is listed; the candidate only wants to learn about LLMs."
+    },
+    {
+     "id": "M4",
+     "type": "must",
+     "before": "met",
+     "after": "proven",
+     "check": "passed",
+     "why": "Evidence found in the CV."
+    }
+   ]
+  },
+  {
+   "set": "ext_model",
+   "cv": "CV08",
+   "trace": [
+    {
+     "step": "Remove personal details",
+     "kind": "code"
+    },
+    {
+     "step": "Screen the CV",
+     "kind": "model"
+    },
+    {
+     "step": "Check the evidence",
+     "kind": "code + model"
+    }
+   ],
+   "results": [
+    {
+     "id": "M1",
+     "type": "must",
+     "before": "not_met",
+     "after": "not_proven",
+     "check": "agent",
+     "why": "No AI agent or LLM workflow deployment is listed."
+    },
+    {
+     "id": "M2",
+     "type": "must",
+     "before": "not_met",
+     "after": "not_proven",
+     "check": "agent",
+     "why": "No automated evaluation or guardrail work is listed."
+    },
+    {
+     "id": "M3",
+     "type": "must",
+     "before": "not_met",
+     "after": "not_proven",
+     "check": "agent",
+     "why": "The CV explicitly lists no Python programming experience."
+    },
+    {
+     "id": "M4",
+     "type": "must",
+     "before": "met",
+     "after": "not_proven",
+     "check": "meaning",
+     "why": "Coordination is shown for improving an onboarding process, not for shipping or iterating product features."
+    }
+   ]
+  },
+  {
+   "set": "ext_model",
+   "cv": "CV09",
+   "trace": [
+    {
+     "step": "Remove personal details",
+     "kind": "code"
+    },
+    {
+     "step": "Screen the CV",
+     "kind": "model"
+    },
+    {
+     "step": "Check the evidence",
+     "kind": "code + model"
+    }
+   ],
+   "results": [
+    {
+     "id": "M1",
+     "type": "must",
+     "before": "met",
+     "after": "proven",
+     "check": "passed",
+     "why": "Evidence found in the CV."
+    },
+    {
+     "id": "M2",
+     "type": "must",
+     "before": "met",
+     "after": "proven",
+     "check": "passed",
+     "why": "Evidence found in the CV."
+    },
+    {
+     "id": "M3",
+     "type": "must",
+     "before": "met",
+     "after": "proven",
+     "check": "passed",
+     "why": "Evidence found in the CV."
+    },
+    {
+     "id": "M4",
+     "type": "must",
+     "before": "met",
+     "after": "proven",
+     "check": "passed",
+     "why": "Evidence found in the CV."
+    }
+   ]
+  },
+  {
+   "set": "ext_model",
+   "cv": "CV10",
+   "trace": [
+    {
+     "step": "Remove personal details",
+     "kind": "code"
+    },
+    {
+     "step": "Screen the CV",
+     "kind": "model"
+    },
+    {
+     "step": "Check the evidence",
+     "kind": "code + model"
+    }
+   ],
+   "results": [
+    {
+     "id": "M1",
+     "type": "must",
+     "before": "met",
+     "after": "proven",
+     "check": "passed",
+     "why": "Evidence found in the CV."
+    },
+    {
+     "id": "M2",
+     "type": "must",
+     "before": "met",
+     "after": "proven",
+     "check": "passed",
+     "why": "Evidence found in the CV."
+    },
+    {
+     "id": "M3",
+     "type": "must",
+     "before": "met",
+     "after": "proven",
+     "check": "passed",
+     "why": "Evidence found in the CV."
+    },
+    {
+     "id": "M4",
+     "type": "must",
+     "before": "met",
+     "after": "proven",
+     "check": "passed",
+     "why": "Evidence found in the CV."
+    }
+   ]
+  }
+ ]
+}

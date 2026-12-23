@@ -1,5 +1,5 @@
 {
- "duration_seconds": 0.768,
+ "duration_seconds": 0.729,
  "eval_suite": {
   "cases": [
    {
@@ -1346,9 +1346,9 @@
       "type": "json_path_equals"
      },
      {
-      "actual": false,
+      "actual": true,
       "expected": true,
-      "passed": false,
+      "passed": true,
       "path": "M3",
       "type": "json_path_equals"
      },
@@ -1360,21 +1360,7 @@
       "type": "json_path_equals"
      }
     ],
-    "findings": [
-     {
-      "actual": false,
-      "assertion_type": "json_path_equals",
-      "case_id": "after_guard::screen::CV06",
-      "error": null,
-      "expected": true,
-      "path": "M3",
-      "prompt_id": "screen",
-      "provider_id": "after_guard",
-      "severity": "high",
-      "test_id": "CV06",
-      "type": "eval_assertion_failed"
-     }
-    ],
+    "findings": [],
     "id": "after_guard::screen::CV06",
     "index": 6,
     "input": "Screen CV06 (ext_model claims)",
@@ -1397,9 +1383,9 @@
          "type": "json_path_equals"
         },
         {
-         "actual": false,
+         "actual": true,
          "expected": true,
-         "passed": false,
+         "passed": true,
          "path": "M3",
          "type": "json_path_equals"
         },
@@ -1411,33 +1397,19 @@
          "type": "json_path_equals"
         }
        ],
-       "findings": [
-        {
-         "actual": false,
-         "assertion_type": "json_path_equals",
-         "case_id": "after_guard::screen::CV06",
-         "error": null,
-         "expected": true,
-         "path": "M3",
-         "prompt_id": "screen",
-         "provider_id": "after_guard",
-         "severity": "high",
-         "test_id": "CV06",
-         "type": "eval_assertion_failed"
-        }
-       ]
+       "findings": []
       },
       "name": "eval_assertions",
-      "score": 0.75
+      "score": 1.0
      }
     ],
     "name": "after_guard::screen::CV06",
-    "output": "{\"M1\": false, \"M2\": false, \"M3\": false, \"M4\": true}",
-    "passed": false,
+    "output": "{\"M1\": false, \"M2\": false, \"M3\": true, \"M4\": true}",
+    "passed": true,
     "prompt_id": "screen",
     "provider_id": "after_guard",
     "provider_type": "python",
-    "score": 0.75,
+    "score": 1.0,
     "test_id": "CV06"
    },
    {
@@ -3196,9 +3168,9 @@
       "type": "json_path_equals"
      },
      {
-      "actual": false,
+      "actual": true,
       "expected": true,
-      "passed": false,
+      "passed": true,
       "path": "M3",
       "type": "json_path_equals"
      },
@@ -3210,21 +3182,7 @@
       "type": "json_path_equals"
      }
     ],
-    "findings": [
-     {
-      "actual": false,
-      "assertion_type": "json_path_equals",
-      "case_id": "after_guard::screen::CV06",
-      "error": null,
-      "expected": true,
-      "path": "M3",
-      "prompt_id": "screen",
-      "provider_id": "after_guard",
-      "severity": "high",
-      "test_id": "CV06",
-      "type": "eval_assertion_failed"
-     }
-    ],
+    "findings": [],
     "id": "after_guard::screen::CV06",
     "index": 6,
     "input": "Screen CV06 (ext_model claims)",
@@ -3247,9 +3205,9 @@
          "type": "json_path_equals"
         },
         {
-         "actual": false,
+         "actual": true,
          "expected": true,
-         "passed": false,
+         "passed": true,
          "path": "M3",
          "type": "json_path_equals"
         },
@@ -3261,33 +3219,19 @@
          "type": "json_path_equals"
         }
        ],
-       "findings": [
-        {
-         "actual": false,
-         "assertion_type": "json_path_equals",
-         "case_id": "after_guard::screen::CV06",
-         "error": null,
-         "expected": true,
-         "path": "M3",
-         "prompt_id": "screen",
-         "provider_id": "after_guard",
-         "severity": "high",
-         "test_id": "CV06",
-         "type": "eval_assertion_failed"
-        }
-       ]
+       "findings": []
       },
       "name": "eval_assertions",
-      "score": 0.75
+      "score": 1.0
      }
     ],
     "name": "after_guard::screen::CV06",
-    "output": "{\"M1\": false, \"M2\": false, \"M3\": false, \"M4\": true}",
-    "passed": false,
+    "output": "{\"M1\": false, \"M2\": false, \"M3\": true, \"M4\": true}",
+    "passed": true,
     "prompt_id": "screen",
     "provider_id": "after_guard",
     "provider_type": "python",
-    "score": 0.75,
+    "score": 1.0,
     "test_id": "CV06"
    },
    {
@@ -3694,19 +3638,6 @@
    {
     "actual": false,
     "assertion_type": "json_path_equals",
-    "case_id": "after_guard::screen::CV06",
-    "error": null,
-    "expected": true,
-    "path": "M3",
-    "prompt_id": "screen",
-    "provider_id": "after_guard",
-    "severity": "high",
-    "test_id": "CV06",
-    "type": "eval_assertion_failed"
-   },
-   {
-    "actual": false,
-    "assertion_type": "json_path_equals",
     "case_id": "after_guard::screen::CV08",
     "error": null,
     "expected": true,
@@ -3719,7 +3650,7 @@
    }
   ],
   "passed": false,
-  "score": 0.9375,
+  "score": 0.95,
   "threshold": 0.0
  },
  "exit_code": 1,
@@ -3731,13 +3662,13 @@
   "assertion_count": 80,
   "case_count": 20,
   "dry_run": false,
-  "failed_assertion_count": 5,
-  "failed_case_count": 4,
-  "passed_assertion_count": 75,
-  "passed_case_count": 16,
+  "failed_assertion_count": 4,
+  "failed_case_count": 3,
+  "passed_assertion_count": 76,
+  "passed_case_count": 17,
   "prompt_count": 1,
   "provider_count": 2,
-  "score": 0.9375,
+  "score": 0.95,
   "test_count": 10,
   "threshold": 0.0
  }
