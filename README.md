@@ -54,17 +54,26 @@ All data is fictional. The numbers are must-have decisions.
 
 **Our set:** one job description and 10 CVs, 40 decisions (21 proven, 19 not). The answer key was committed before any model output or guard code.
 
-**External set:** one job description and 10 Vietnamese CVs, 40 decisions (25 proven, 15 not). Gemini wrote it, with its own answer key and hand-written "naive AI" claims, in a separate project for the same owner. The table shows guard version 2. See `data/external/`.
+**External set:** one job description and 10 Vietnamese CVs, 40 decisions (25 proven, 15 not). Gemini wrote it, with its own answer key and hand-written "naive AI" claims, in a separate project for the same owner. The table shows guard version 3. See `data/external/`.
 
 | Claims | False "met" before guard | False "met" after guard | Correct "met" blocked |
 |---|---|---|---|
 | Our set, real answers from Claude Haiku 5.5 | 0/19 | 0/19 | 0/21 |
 | Our set, planted: "met" to everything, real quotes | 19/19 | 0/19 | 0/21 |
 | Our set, planted: invented quotes | 19/19 | 0/19 | none in this set |
-| External set, real answers from Claude Haiku 5.5 | 0/15 | 0/15 | 3/24 |
-| External set, naive claims written by Gemini | 9/15 | 0/15 | 4/25 |
+| External set, real answers from Claude Haiku 5.5 | 0/15 | 0/15 | 2/24 |
+| External set, naive claims written by Gemini | 9/15 | 0/15 | 3/25 |
 
-**Live, our set, Gemini 3.1 Flash-Lite with a free key, 10 CVs in 19 seconds:** false "met" 1/19 before the guard and 0/19 after, 1/18 correct "met" blocked, 3 of 21 proven requirements missed by the AI. A second model, gemini-flash-lite-latest, had 0/19 false "met" before and after, and no correct claim blocked. In several runs Gemini gave a CV with 1.8 years of Python a "met" for "at least 3 years"; the guard stopped it. A later run that sent one CV at a time had 1/19 false "met" before and 0/19 after, but the guard blocked 5 of 21 correct claims, so over-blocking varies a lot between runs. Every live run, including those that stopped, is in `results_live/`.
+**Live, version 2 against version 3, Gemini 3.1 Flash-Lite, 23 December.** Gemini screened all 20 fictional CVs once, then both versions checked the same claims ([run](https://github.com/Alice0392/cv-evidence-guard/actions/runs/51229164981)):
+
+| Correct "met" blocked by mistake | Version 2 | Version 3 |
+|---|---|---|
+| Our set | 5/21 | 1/21 |
+| External set | 3/24 | 2/24 |
+
+No false "met" got through in either version, but Gemini made none in this run, so the planted and naive rows above are the real test of that. One run, and the fix was written after seeing these cases.
+
+**Live, version 2, our set, Gemini 3.1 Flash-Lite with a free key, 10 CVs in 19 seconds:** false "met" 1/19 before the guard and 0/19 after, 1/18 correct "met" blocked, 3 of 21 proven requirements missed by the AI. A second model, gemini-flash-lite-latest, had 0/19 false "met" before and after, and no correct claim blocked. In several runs Gemini gave a CV with 1.8 years of Python a "met" for "at least 3 years"; the guard stopped it. A later run that sent one CV at a time had 1/19 false "met" before and 0/19 after, but the guard blocked 5 of 21 correct claims, so over-blocking varies a lot between runs. Every live run, including those that stopped, is in `results_live/`.
 
 **Read this honestly**
 
@@ -73,6 +82,10 @@ All data is fictional. The numbers are must-have decisions.
 - In each set, the two CVs with the same skills and different personal details get the same result, because their text is identical after step 1.
 
 **What the external set made us fix:** its CVs put name, age, marital status and school in one unlabelled sentence, and our first version left them in. The header check in `redact()` and a test now cover this.
+
+**Version 2 to version 3: a fix found by looking at the steps.** Every true claim that version 2 blocked was stopped by the same step, the model's check of what the evidence means. The reasons showed two faults: it asked for proof that a candidate worked alone, and it judged the number of years itself, which is the code's job. Version 3 changes two rules in that prompt. Our rule, set before the run, was to keep it only if fewer true claims were blocked and still no false one got through in any set. We ran it once.
+
+Still blocked: CV04 M3 (an LLM script from course homework, for a requirement about backend services) and CV08 M4 (onboarding work, for a requirement about shipping features). We left these alone, because the guard's doubt is fair and the answer key may be too generous. Version 2 results are in `results_v2/`.
 
 **Version 1 to version 2.** Both versions held back 4 of 25 claims on the external set, but not the same four.
 
@@ -116,7 +129,7 @@ This part is a local run and needs no key.
 
 For hosted traces, `eval/trace_run.mjs` runs the agent live and `eval/send_traces.py` sends one trace per CV to Future AGI with `fi-instrumentation-otel`. The workflow `.github/workflows/live-trace.yml` does both. It is started by hand and reads its keys from repository secrets. No hosted trace has been delivered yet: Future AGI refused the keys and the account is inactive. The "Steps of this run" list in the app is this project's own trace, not a Future AGI trace.
 
-**TrajectDB, run locally.** `eval/trajectdb_demo.py` loads the recorded runs on 20 fictional CVs (160 steps) into Future AGI's open-source [TrajectDB](https://github.com/future-agi/trajectdb) and asks it, in SQL, which true claims the guard blocked. It found 3, all stopped by the same step, the model's check of what the evidence means. No false claim got through in these runs. These are recorded answers, not live AI. The app itself does not use TrajectDB.
+**TrajectDB, run locally.** `eval/trajectdb_demo.py` loads version 2's recorded runs on 20 fictional CVs (160 steps) into Future AGI's open-source [TrajectDB](https://github.com/future-agi/trajectdb) and asks, in SQL, which true claims the guard blocked: 3, all at the same step. It then opens a branch, replaces only the claim decisions with version 3's and runs the same SQL: 2. No false claim gets through on either side. These are recorded answers, not live AI. The app itself does not use TrajectDB.
 
 ## Limits
 
@@ -145,6 +158,7 @@ The product idea, scope and acceptance rules are Ngoc's. The code, our fictional
 | `data/external/` | External test set written by Gemini, unchanged |
 | `eval/stress.json`, `eval/invented.json` | Planted wrong claims |
 | `results_live/` | Live runs with Gemini |
+| `results_v2/` | Results of guard version 2 |
 | `recordings/recordings.json` | Every recorded prompt and answer |
 
 License: MIT. `vendor/` holds pdf.js 6.5.438 (Apache-2.0) and mammoth.js 1.13.1 (BSD-2-Clause), unchanged.
