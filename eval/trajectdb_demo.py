@@ -29,6 +29,7 @@ def post(path, body):
 
 def main():
     spans, now = [], time.time_ns()
+    this_load = f" AND attributes->>'load'='{now}'"  # earlier loads stay in the database and are not counted
 
     def add(trace, name, kind, parent="", **attributes):
         n = len(spans)
@@ -40,7 +41,7 @@ def main():
     for name, key in KEYS.items():
         out = subprocess.run(["node", "eval/pipeline.mjs", "--set", name], cwd=ROOT, capture_output=True, text=True, check=True)
         for run in json.loads(out.stdout)["runs"]:
-            tag = {"cv": run["cv"], "set": name}
+            tag = {"cv": run["cv"], "set": name, "load": str(now)}
             trace = hashlib.sha256(f"{name}{run['cv']}{now}".encode()).hexdigest()[:32]
             root = add(trace, f"Screen {run['cv']}", "AGENT", **tag)
             for step in run["trace"]:
@@ -51,11 +52,11 @@ def main():
                         why=r["why"], truth=str(key[run["cv"]][r["id"]]).lower(), **tag)
     post("/api/v1/spans/batch", {"spans": spans})
     print(f"Loaded {len(spans)} steps from {len({s['trace_id'] for s in spans})} runs.")
-    rows = post("/api/v1/query", {"query": BLOCKED})["rows"]
+    rows = post("/api/v1/query", {"query": BLOCKED + this_load})["rows"]
     print(f"True claims the guard blocked: {len(rows)}")
     for r in rows:
         print(f"  {r['cv']} {r['req']} stopped by '{r['stopped_by']}': {r['why']}")
-    print("False claims it let through:", post("/api/v1/query", {"query": WRONG})["rows"][0]["n"])
+    print("False claims it let through:", post("/api/v1/query", {"query": WRONG + this_load})["rows"][0]["n"])
 
 
 if __name__ == "__main__":
