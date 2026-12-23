@@ -116,6 +116,8 @@ This part is a local run and needs no key.
 
 For hosted traces, `eval/trace_run.mjs` runs the agent live and `eval/send_traces.py` sends one trace per CV to Future AGI with `fi-instrumentation-otel`. The workflow `.github/workflows/live-trace.yml` does both. It is started by hand and reads its keys from repository secrets. No hosted trace has been delivered yet: Future AGI refused the keys and the account is inactive. The "Steps of this run" list in the app is this project's own trace, not a Future AGI trace.
 
+**TrajectDB, run locally.** `eval/trajectdb_demo.py` loads the recorded runs on 20 fictional CVs (160 steps) into Future AGI's open-source [TrajectDB](https://github.com/future-agi/trajectdb) and asks it, in SQL, which true claims the guard blocked. It found 3, all stopped by the same step, the model's check of what the evidence means. No false claim got through in these runs. These are recorded answers, not live AI. The app itself does not use TrajectDB.
+
 ## Limits
 
 - 20 short, fictional CVs, 10 in English and 10 in Vietnamese. This is not evidence of accuracy on real CVs.
