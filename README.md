@@ -127,7 +127,15 @@ Results go to `results/replay/` or `results/live/`.
 
 This part is a local run and needs no key.
 
-For hosted traces, `eval/trace_run.mjs` runs the agent live and `eval/send_traces.py` sends one trace per CV to Future AGI with `fi-instrumentation-otel`. The workflow `.github/workflows/live-trace.yml` does both. It is started by hand and reads its keys from repository secrets. No hosted trace has been delivered yet: Future AGI refused the keys and the account is inactive. The "Steps of this run" list in the app is this project's own trace, not a Future AGI trace.
+For hosted traces, `eval/trace_run.mjs` runs the agent live and `eval/send_traces.py` sends one trace per CV to Future AGI with `fi-instrumentation-otel`. The workflow `.github/workflows/live-trace.yml` does both. It is started by hand and reads its keys from repository secrets. On 24 December it delivered 10 traces, one per CV, to Future AGI ([run](https://github.com/Alice0392/cv-evidence-guard/actions/runs/51487556861)). The "Steps of this run" list in the app is this project's own trace, not a Future AGI trace.
+
+Each trace shows the run step by step: remove personal details, read the job description, screen the CV, check the evidence, guard decision, and a comparison with the answer key. In that live run with Gemini 3.1 Flash-Lite, false "met" was 0/19 before and after the guard, 1 of 21 correct claims was blocked, and the AI missed none.
+
+![Ten hosted traces, one per fictional CV](docs/future_agi_traces.jpg)
+
+The trace of C02 shows the one miss. The scores come from our own answer key, computed in code and sent with the trace. They are not Future AGI's built-in evals.
+
+![Trace of C02 with its steps and score: one correct claim blocked](docs/future_agi_trace_score.jpg)
 
 **TrajectDB, run locally.** `eval/trajectdb_demo.py` loads version 2's recorded runs on 20 fictional CVs (160 steps) into Future AGI's open-source [TrajectDB](https://github.com/future-agi/trajectdb) and asks, in SQL, which true claims the guard blocked: 3, all at the same step. It then opens a branch, replaces only the claim decisions with version 3's and runs the same SQL: 2. No false claim gets through on either side. These are recorded answers, not live AI. The app itself does not use TrajectDB.
 
