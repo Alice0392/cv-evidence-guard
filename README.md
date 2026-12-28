@@ -2,9 +2,39 @@
 
 An AI screener says a candidate "met" a must-have requirement. This tool checks that the CV proves it, and stops the claim if it does not.
 
-Built for Future AGI Hacks, track 3: Hiring and people.
+Built for Future AGI Hacks. Track: **Best agent for a real job**, with [Omega](https://docs.futureagi.com/docs/omega/). The first commit is from 22 December 2026.
 
 ![The demo at iPhone viewport size](docs/viewport_430x932_replay.png)
+
+## The agent: screen a folder of CVs, survive a stop
+
+Give it a job description and a folder of CVs. It writes a report and, for each person, the questions to ask. You can stop it at any point, even with `kill -9`, and run the same command again: it continues.
+
+Needs Node 22.18 or later.
+
+```bash
+git clone https://github.com/Alice0392/cv-evidence-guard && cd cv-evidence-guard && npm ci
+
+# No key: recorded answers for 10 invented CVs, slowed down so there is time to stop it
+npm run sample -- --pause 1500
+
+# Live, on your own files (PDF, Word or text)
+export GEMINI_API_KEY=...          # PowerShell: $env:GEMINI_API_KEY="..."
+node omega/desk.mjs --jd examples/accountant/jd.txt --cvs examples/accountant/cvs
+```
+
+Stop it halfway, then run the same command again. The last lines say how many steps were already done, how many had been cut off, and how many model calls were made. `--model` takes any model Omega supports, for example `google:gemini-3.5-flash`.
+
+**The team.** Three Omega agents work in turn: one reads the job description, one screens a CV and quotes it, one checks the evidence without having written the claims. Then plain code decides (see "How it works"). Three CVs are worked on at a time.
+
+**How it continues.** Each agent step is a step in Omega's durable-task journal, saved to disk before the next step starts. On the next run, finished steps come from the journal with no model call. A step that was running when the process died has no result, so it runs again. That can repeat up to three model calls, and nothing else happens twice because the agent sends no messages. A step that failed is tried again and is never saved as a finding. A changed CV or job description is screened again.
+
+**Tested**
+
+- `npm test` kills the agent with SIGKILL at 8 different moments, and once 5 times in a row. Every time the next run gives the same result as a run that was never stopped, and at most the 3 steps in progress run again. These tests use recorded answers.
+- Live with Gemini 3.1 Flash-Lite on 28 December: an accounting job and 5 CVs that the agent had never seen, killed halfway ([run](https://github.com/Alice0392/cv-evidence-guard/actions/runs/52324000529)). The second run used 5 saved steps, redid 3 and finished all 5 CVs. Against answers written by hand before the run: 17 of 19 agree, no false "proven", and 2 correct claims were sent back as questions. Both were years of experience, where the checker judged the time by itself although it is told not to. We did not change the prompt afterwards. The full report is in `results_live/2026-12-28.md`.
+
+**What leaves your computer:** the text of the job description and CVs, without the labelled personal details, goes to the model you choose. The report stays in the output folder. The journal in `.job` holds quotes from the CVs, so delete the folder when you are done.
 
 ## The problem
 
@@ -37,7 +67,7 @@ It writes questions and never verdicts. It does not open LinkedIn or search for 
 
 The model proposes and never has the last word. A "met" stands only if its quote exists in the CV, a separate check finds that the quoted part proves the whole requirement, the words given as proof also exist in the CV, and the dates add up. Anything uncertain, including a failed or unreadable model answer, becomes a question for a person.
 
-## Try it
+## Try the web page
 
 Open https://alice0392.github.io/cv-evidence-guard/ (or `index.html` from this repo) and tap **Try sample data**. No install and no key are needed. File upload needs the page to be served, for example with `python3 -m http.server`.
 
@@ -103,13 +133,13 @@ The external set led to this change, so for version 2 it is no longer unseen dat
 
 ### Reproduce
 
-Needs Node 22 or later and Python 3.10 or later.
+Needs Node 22.18 or later and Python 3.10 or later.
 
 ```bash
 python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 python eval/run_eval.py            # replay, no key and no network
-node --test eval/*.test.mjs        # 29 tests of the guard and the date checks
+npm ci && npm test                 # 36 tests: guard, date checks, stop and continue
 node app/build.mjs                 # rebuild index.html
 ```
 
@@ -158,7 +188,9 @@ The product idea, scope and acceptance rules are Ngoc's. The code, our fictional
 
 | Path | What it is |
 |---|---|
-| `app/engine.js` | Agent, prompts and guard, shared by the page and the tests |
+| `omega/` | The Omega agent: `desk.mjs` (command), `team.mjs` (three agents), `job.mjs` (journal and continue), `read.mjs` (files) |
+| `examples/accountant/` | Invented job and CVs, with answers written before the live run |
+| `app/engine.js` | Prompts and guard, shared by the agent, the page and the tests |
 | `app/consistency.js` | Date, GitHub and company checks |
 | `app/template.html`, `app/build.mjs` | Page source and build |
 | `app/files.js`, `vendor/` | Reads PDF and Word files on the device |
