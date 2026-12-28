@@ -16,7 +16,7 @@ Needs Node 22.18 or later.
 git clone https://github.com/Alice0392/cv-evidence-guard && cd cv-evidence-guard && npm ci
 
 # No key: recorded answers for 10 invented CVs, slowed down so there is time to stop it
-npm run sample -- --pause 1500
+node omega/desk.mjs --sample --pause 1500
 
 # Live, on your own files (PDF, Word or text)
 export GEMINI_API_KEY=...          # PowerShell: $env:GEMINI_API_KEY="..."
@@ -139,7 +139,7 @@ Needs Node 22.18 or later and Python 3.10 or later.
 python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 python eval/run_eval.py            # replay, no key and no network
-npm ci && npm test                 # 36 tests: guard, date checks, stop and continue
+npm ci && npm test                 # 37 tests: guard, date checks, stop and continue
 node app/build.mjs                 # rebuild index.html
 ```
 

@@ -9,10 +9,14 @@ export async function save(path, text) { await writeFile(path + ".tmp", text, { 
 const alive = (pid) => { try { process.kill(pid, 0); return true; } catch (e) { return e.code === "EPERM"; } };
 
 async function lock(dir) { // one process per job folder; a lock left by a stopped process is taken over at once
-  const path = join(dir, "running.json"), old = await readFile(path, "utf8").then(JSON.parse).catch(() => null);
-  if (old && old.pid !== process.pid && alive(old.pid) && Date.now() - old.beat < 15000) throw new Error(`This job is already running (process ${old.pid}).`);
+  const path = join(dir, "running.json"), look = () => readFile(path, "utf8").then(JSON.parse).catch(() => null), old = await look();
+  // A stopped process can keep its number for a while, so what counts is whether it still writes its heartbeat.
+  if (old && old.pid !== process.pid) for (let i = 0; i < 12 && alive(old.pid); i++) {
+    await new Promise((r) => setTimeout(r, 250)); const now = await look();
+    if (now && now.beat !== old.beat) throw new Error(`This job is already running (process ${old.pid}). Wait for it, or stop that process first.`);
+  }
   const beat = () => save(path, JSON.stringify({ pid: process.pid, beat: Date.now() })); await beat();
-  const timer = setInterval(() => beat().catch(() => {}), 4000); timer.unref();
+  const timer = setInterval(() => beat().catch(() => {}), 1000); timer.unref();
   return async () => { clearInterval(timer); await rm(path, { force: true }); };
 }
 

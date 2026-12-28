@@ -33,6 +33,10 @@ const jd = "Senior baker wanted.\n- At least 2 years of bread baking.\n- Food sa
 const cv = { name: "a.txt", text: "Mai Tran\nBaker, Oak Bakery, Jan 2020 - Jan 2024\n- Baked sourdough bread every day." };
 const fake = (calls, breakOn) => async (prompt, stage) => { calls.push(stage); if (stage === breakOn()) throw new Error("model is busy");
   return JSON.stringify(stage === "jd" ? { requirements: [{ id: "M1", text: "At least 2 years of bread baking.", skill: "bread baking" }] } : stage === "assess" ? { claims: [{ id: "M1", verdict: "met", quotes: ["Baked sourdough bread every day."], reason: "x" }] } : { checks: [{ id: "M1", proved: true, proof: ["Baked sourdough bread every day."] }] }); };
+test("a job whose old process number is still in use continues at once", async () => {
+  const dir = await temp(), calls = []; await writeFile(join(dir, "running.json"), JSON.stringify({ pid: process.ppid, beat: Date.now() }));
+  const done = await runJob({ dir, jd, cvs: [cv], modelName: "fake", model: fake(calls, () => "") }); assert.equal(done.people[0].results[0].after, "proven");
+});
 test("a step that failed is tried again on the next run, not saved as a finding", async () => {
   const dir = await temp(), calls = []; let broken = "verify"; const model = fake(calls, () => broken), args = { dir, jd, cvs: [cv], modelName: "fake", model };
   assert.match((await runJob(args)).people[0].error, /busy/); assert.match((await runJob(args)).people[0].error, /busy/); broken = "";
