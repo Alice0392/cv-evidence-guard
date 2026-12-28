@@ -1,0 +1,48 @@
+# Started by hand only. Runs the Omega agent live on invented CVs, kills it halfway with SIGKILL, and runs the same command again.
+name: Omega agent, live, killed halfway
+on:
+  workflow_dispatch:
+    inputs:
+      model: { description: "Omega model", default: "google:gemini-3.1-flash-lite" }
+      kill_after: { description: "Kill it after this many finished or running steps", default: "7" }
+permissions:
+  contents: read
+jobs:
+  desk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      DESK: node omega/desk.mjs --jd examples/accountant/jd.txt --cvs examples/accountant/cvs --out desk-live
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm ci
+      - name: Start, then kill -9
+        env: { GEMINI_API_KEY: "${{ secrets.GEMINI_API_KEY }}", MODEL: "${{ inputs.model }}", N: "${{ inputs.kill_after }}" }
+        run: |
+          $DESK --model "$MODEL" > first.log 2>&1 &
+          PID=$!
+          while kill -0 $PID 2>/dev/null && [ "$(grep -cE 'Reading|: screening|: checking' first.log)" -lt "$N" ]; do sleep 0.05; done
+          kill -9 $PID && echo "KILLED with SIGKILL" >> first.log; wait $PID || true
+          cat first.log; grep -q KILLED first.log; test ! -f desk-live/report.md
+      - name: Same command again
+        env: { GEMINI_API_KEY: "${{ secrets.GEMINI_API_KEY }}", MODEL: "${{ inputs.model }}" }
+        run: |
+          $DESK --model "$MODEL" 2>&1 | tee second.log; test "${PIPESTATUS[0]}" -eq 0
+      - name: Compare with the hand-written answers
+        run: node omega/compare.mjs desk-live/results.json examples/accountant/expected.json | tee compare.txt
+      - if: always()
+        run: |
+          cat desk-live/report.md || true
+          { echo '```'; cat first.log second.log compare.txt; echo '```'; cat desk-live/report.md; } >> "$GITHUB_STEP_SUMMARY" 2>/dev/null || true
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: omega-live
+          path: |
+            *.log
+            compare.txt
+            desk-live/report.md
+            desk-live/results.json
+            desk-live/questions

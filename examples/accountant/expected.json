@@ -1,0 +1,8 @@
+{
+  "note": "Written by hand on 2026-12-28, before the first live run. 'either' marks a line that people could read both ways. The agent never reads this file.",
+  "A1_Lena_Fischer.pdf": { "M1": "proven", "M2": "proven", "M3": "proven", "M4": "proven" },
+  "A2_Omar_Haddad.docx": { "M1": "proven", "M2": "ask", "M3": "ask", "M4": "ask" },
+  "A3_Priya_Nair.pdf": { "M1": "ask", "M2": "proven", "M3": "proven", "M4": "proven" },
+  "A4_Tom_Becker.txt": { "M1": "ask", "M2": "ask", "M3": "ask", "M4": "ask" },
+  "A5_Grace_Obi.docx": { "M1": "proven", "M2": "ask", "M3": "either", "M4": "proven" }
+}

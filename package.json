@@ -1,1 +1,17 @@
-{"type":"module","private":true,"name":"cv-evidence-guard","license":"MIT"}
+{
+  "name": "cv-evidence-guard",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "engines": { "node": ">=22.18" },
+  "scripts": {
+    "desk": "node omega/desk.mjs",
+    "sample": "node omega/desk.mjs --sample",
+    "test": "node --test eval/guard.test.mjs eval/consistency.test.mjs omega/desk.test.mjs"
+  },
+  "dependencies": {
+    "@future-agi/omega-core": "1.15.3",
+    "mammoth": "1.13.1",
+    "pdfjs-dist": "5.4.296"
+  }
+}
