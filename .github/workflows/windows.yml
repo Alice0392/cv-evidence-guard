@@ -1,0 +1,23 @@
+# Started by hand only. Tests the agent on Windows, and the one-line start from the README. No key is used.
+name: Windows check
+on: { workflow_dispatch: {} }
+permissions: { contents: read }
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    strategy: { fail-fast: false, matrix: { node: [22, 26] } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: "${{ matrix.node }}" }
+      - run: npm ci
+      - run: npm test
+      - name: Start from the downloaded zip, as a person would
+        if: always()
+        shell: powershell
+        run: |
+          cd $HOME; curl.exe -L -o cv.zip https://github.com/Alice0392/cv-evidence-guard/archive/refs/heads/main.zip; tar -xf cv.zip; cd cv-evidence-guard-main
+          $p = Start-Process cmd -ArgumentList '/c','start-windows.bat' -PassThru
+          foreach ($i in 1..60) { Start-Sleep 2; try { $r = Invoke-WebRequest http://localhost:4173 -UseBasicParsing; if ($r.StatusCode -eq 200) { "Page is up after $($i*2) s"; exit 0 } } catch {} }
+          "The page did not open"; exit 1

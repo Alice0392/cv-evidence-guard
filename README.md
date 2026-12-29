@@ -27,6 +27,8 @@ node omega/desk.mjs --jd examples/accountant/jd.txt --cvs examples/accountant/cv
 
 ![The three agents after a kill: finished steps are saved, three are cut off](docs/omega_screen_killed.png)
 
+On Windows, download the repository as a zip, unpack it and double-click `start-windows.bat`. It installs what is needed and opens the page.
+
 With the commands above, stop it halfway, then run the same command again. The last lines say how many steps were already done, how many had been cut off, and how many model calls were made. `--model` takes any model Omega supports, for example `google:gemini-3.5-flash`.
 
 **The team.** Three Omega agents work in turn: one reads the job description, one screens a CV and quotes it, one checks the evidence without having written the claims. Then plain code decides (see "How it works"). Three CVs are worked on at a time.
