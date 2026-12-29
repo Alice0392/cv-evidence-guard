@@ -12,11 +12,11 @@ export function report({ people, requirements, as_of, model, unread = [] }) {
   const lines = [`# Screening report`, "", `Model: ${model}. "Present" in a CV means ${as_of}. People are in file order. They are not ranked, and nobody is rejected.`, "",
     `| CV | ${must.map((r) => r.id).join(" | ")} | To ask |`, `|---|${must.map(() => "---").join("|")}|---|`];
   for (const p of people) lines.push(p.error ? `| ${cell(p.name)} | ${must.map(() => "?").join(" | ")} | Not finished: ${cell(p.error)} |`
-    : `| ${cell(p.name)} | ${must.map((r) => p.results.find((x) => x.id === r.id).after === "proven" ? "Proven" : "Ask").join(" | ")} | ${p.results.filter((x) => x.type === "must" && x.after !== "proven").length} |`);
+    : `| ${cell(p.name)} | ${must.map((r) => p.results.find((x) => x.id === r.id).after === "proven" ? "Proven" : "Ask").join(" | ")} | ${p.results.filter((x) => x.type === "must" && x.after !== "proven").length}${p.flags?.length ? ". Look at the file" : ""} |`);
   lines.push("", ...requirements.map((r) => `- **${r.id}** ${r.type === "must" ? "Must have" : "Nice to have"}: ${r.text}`));
   if (unread.length) lines.push("", "## Files that could not be read", "", ...unread.map((u) => `- ${u}`));
   for (const p of people.filter((x) => !x.error)) {
-    lines.push("", `## ${p.name}`, "");
+    lines.push("", `## ${p.name}`, "", ...(p.flags || []).map((f) => `> **Look at this file yourself.** ${f}\n`));
     for (const r of p.results) lines.push(`- **${r.id} ${r.after === "proven" ? "Proven" : r.before === "met" ? "Not proven (the AI said met)" : "Not proven"}.** ${r.why}${r.evidence.length ? ` CV: "${r.evidence.join('" / "')}"` : ""}${r.after === "proven" ? "" : ` Ask: ${r.question}`}`);
   }
   return lines.join("\n") + "\n";
@@ -29,10 +29,10 @@ async function main() {
   const modelName = o.model || (o.sample ? "replay" : process.env.OMEGA_MODEL || "google:gemini-3.1-flash-lite"), replay = modelName === "replay";
   const jdPath = o.sample ? join(root, "data/jd.txt") : resolve(o.jd), folder = o.sample ? join(root, "data/cvs") : resolve(o.cvs), out = resolve(o.out || (o.sample ? "desk-sample" : "desk-report"));
   const recordings = replay && JSON.parse(await readFile(join(root, "recordings/recordings.json"), "utf8"));
-  const jd = await readDoc(jdPath), cvs = [], unread = [];
+  const { text: jd } = await readDoc(jdPath), cvs = [], unread = [];
   for (const f of (await readdir(folder, { withFileTypes: true })).filter((x) => x.isFile() && !x.name.startsWith(".") && resolve(folder, x.name) !== jdPath).map((x) => x.name).sort((a, b) => a.localeCompare(b, "en", { numeric: true }))) {
     if (!TYPES.includes(extname(f).toLowerCase())) { unread.push(`${f}: use a PDF, Word (.docx) or text file`); continue; }
-    try { cvs.push({ name: f, text: await readDoc(join(folder, f)) }); } catch (e) { unread.push(e.message); }
+    try { cvs.push({ name: f, ...await readDoc(join(folder, f)) }); } catch (e) { unread.push(e.message); }
   }
   if (!cvs.length) throw new Error(`No readable CV in ${folder}`);
   const pause = +o.pause || 0; let calls = 0; // --pause slows replay down, so there is time to stop it

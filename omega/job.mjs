@@ -20,7 +20,7 @@ async function lock(dir) { // one process per job folder; a lock left by a stopp
   return async () => { clearInterval(timer); await rm(path, { force: true }); };
 }
 
-/** cvs: [{ name, text }]. Returns { requirements, people, stats }. Run it again with the same dir to continue. */
+/** cvs: [{ name, text, hidden? }]. Returns { requirements, people, stats }. Run it again with the same dir to continue. */
 export async function runJob({ dir, jd, cvs, modelName, model, today = new Date().toISOString().slice(0, 10), tellDate = true, parallel = 3, say = () => {} }) {
   await mkdir(dir, { recursive: true, mode: 0o700 });
   const unlock = await lock(dir);
@@ -48,19 +48,19 @@ export async function runJob({ dir, jd, cvs, modelName, model, today = new Date(
     const people = new Array(cvs.length), queue = cvs.map((c, i) => [c, i]);
     await Promise.all(Array.from({ length: Math.min(parallel, cvs.length) }, async () => {
       for (let next; (next = queue.shift());) {
-        const [c, i] = next, { text, removed } = redact(c.text);
+        const [c, i] = next, { text, removed, toAI } = redact(c.text, { keepToAI: !tellDate }), flags = [...(c.hidden || []).map((x) => `Hidden text in the file, not used: "${x}"`), ...toAI.map((x) => `Text addressed to an AI${tellDate ? ", not used" : ""}: "${x}"`)];
         try {
           const done = await epoch(`cv-${sha(text)}-${sha(c.name)}`, [
             { stepId: "screen", handler: async () => { say(`${c.name}: screening`); return { result: await assess(requirements, text, model, tellDate ? asOf : undefined) }; } },
             { stepId: "check", handler: async ({ priorResults }) => {
               say(`${c.name}: checking the evidence`);
-              const results = await guard(requirements, priorResults.screen, text, model, { asOf }), broken = results.find((r) => r.check === "verifier");
+              const results = await guard(requirements, priorResults.screen, text, model, { asOf, hideYears: tellDate }), broken = results.find((r) => r.check === "verifier");
               if (broken) throw new Error(broken.why); // the check did not run, so do not save it as a finding
               return { result: results };
             } },
           ]);
-          people[i] = { name: c.name, removed, results: done.check }; say(`${c.name}: done`);
-        } catch (e) { people[i] = { name: c.name, removed, error: e.message }; say(`${c.name}: stopped. ${e.message}`); }
+          people[i] = { name: c.name, removed, flags, results: done.check }; say(`${c.name}: done`);
+        } catch (e) { people[i] = { name: c.name, removed, flags, error: e.message }; say(`${c.name}: stopped. ${e.message}`); }
       }
     }));
     await chmod(file, 0o600).catch(() => {});

@@ -4,6 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       model: { description: "Omega model", default: "google:gemini-3.1-flash-lite" }
+      example: { description: "Folder in examples/", default: "product-lead" }
       kill_after: { description: "Kill it after this many finished or running steps", default: "7" }
 permissions:
   contents: read
@@ -12,7 +13,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     env:
-      DESK: node omega/desk.mjs --jd examples/accountant/jd.txt --cvs examples/accountant/cvs --out desk-live
+      DESK: node omega/desk.mjs --jd examples/${{ inputs.example }}/jd.txt --cvs examples/${{ inputs.example }}/cvs --out desk-live
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -31,7 +32,7 @@ jobs:
         run: |
           $DESK --model "$MODEL" 2>&1 | tee second.log; test "${PIPESTATUS[0]}" -eq 0
       - name: Compare with the hand-written answers
-        run: node omega/compare.mjs desk-live/results.json examples/accountant/expected.json | tee compare.txt
+        run: node omega/compare.mjs desk-live/results.json examples/${{ inputs.example }}/expected.json | tee compare.txt
       - if: always()
         run: |
           cat desk-live/report.md || true
