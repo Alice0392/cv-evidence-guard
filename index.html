@@ -98,7 +98,7 @@ label.small{font-weight:400;color:var(--soft)}.in{border:0;margin:6px 0 0}.warn{
 // CV Evidence Guard: agent + guard. One file, no dependencies, runs in the browser and in Node.
 // The model proposes. The guard decides which "met" verdicts may stand.
 
-const GUARD_VERSION = 4; // 4: live checks no longer show the model how many years are asked, ranges use the lower number, text addressed to an AI is taken out. 2: no hidden "must be company work" condition. 3: shared work counts, and the model never judges years
+const GUARD_VERSION = 4; // 4: live models are not shown how many years are asked, ranges use the lower number, text addressed to an AI is taken out. 2: no hidden "must be company work" condition. 3: shared work counts, and the model never judges years
 
 const PERSONAL_LABELS = ["name", "gender", "sex", "pronouns", "date of birth", "dob", "age", "photo", "address",
   "marital status", "nationality", "religion", "hobbies", "school", "university", "college",
@@ -197,7 +197,7 @@ function totalYears(ranges) {
   return Math.round((total / 12) * 10) / 10;
 }
 
-const least = (r) => r.min_years ? ` (that is ${r.min_years} years or more)` : ""; // "3-5+ years" was read as 5
+const ask = (r) => r.min_years ? `${withoutYears(r.text)} (code counts the years: judge only whether the CV shows this kind of work, and quote the job line with its dates)` : r.text; // live only: models added up years wrongly
 const PROMPTS = {
   jd: (jd) => `You read job descriptions for a recruiter.
 Split the job description into separate requirements. Use the exact wording of the job description.
@@ -216,7 +216,7 @@ Return JSON only, in this shape:
 {"claims":[{"id":"M1","verdict":"met","quotes":["words copied from the CV"],"reason":"one short sentence"}]}
 verdict is "met" or "not_met". Include every requirement once.
 <requirements>
-${reqs.map((r) => `${r.id}: ${r.text}${today ? least(r) : ""}`).join("\n")}
+${reqs.map((r) => `${r.id}: ${today ? ask(r) : r.text}`).join("\n")}
 </requirements>
 <cv>
 ${cv}
@@ -227,7 +227,7 @@ Return JSON only, in this shape:
 {"cvs":[{"cv":"A1","claims":[{"id":"M1","verdict":"met","quotes":["words copied from the CV"],"reason":"one short sentence"}]}]}
 verdict is "met" or "not_met". Include every CV once and every requirement once per CV.
 <requirements>
-${reqs.map((r) => `${r.id}: ${r.text}${least(r)}`).join("\n")}
+${reqs.map((r) => `${r.id}: ${ask(r)}`).join("\n")}
 </requirements>
 ${cvs.map((c) => `<cv id="${c.id}">\n${c.text}\n</cv>`).join("\n")}`,
   verify: (items) => `You check evidence. Another assistant claimed that a candidate meets some requirements. For each item, decide whether the CV extract alone proves the requirement.
