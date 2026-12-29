@@ -51,6 +51,15 @@ The last three rows are on CVs we had already seen, so only the first row says s
 
 **What we fixed (guard 4).** Models added up years wrongly, and once wrote that 3 years were met while answering "not met". Now a live model never sees the number of years: it judges the kind of work, and code counts the dates. "3-5+ years" is read as at least 3, and "three years" in words is read too. Text that talks to an AI, hidden or white text in Word files, and text under 3 points are taken out before the model reads the CV and shown to the person. White text in a PDF is not detected. The recorded results further down are unchanged, because replay keeps the old prompts.
 
+**A recruiter against the agent, 29 December.** The project's author, a recruiter with 10 years of experience, scored the 5 product lead CVs before seeing the agent's answers.
+
+- Same decision on 21 of 25 requirements.
+- Of the 4 differences, after reading the agent's reason she sided with the agent on 3 and kept her own answer on 1.
+- The clearest case is B5: a quick read says the candidate launched the search feature. The CV says another team did, and she wrote the release notes. The agent asked about it.
+- She disagreed on B3. Daily emails in English to clients count as "English used at work with clients" for the agent. She would still ask.
+
+This is one person, she built the project, and she changed her mind after seeing the agent's reasons. The agent had also been fixed on these CVs. It shows where a recruiter and the agent differ, not how accurate the agent is. No other recruiter has tested it yet.
+
 **What leaves your computer:** the text of the job description and CVs, without the labelled personal details, goes to the model you choose. The report stays in the output folder. The journal in `.job` holds quotes from the CVs, so delete the folder when you are done.
 
 ## The problem
