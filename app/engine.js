@@ -100,6 +100,7 @@ export function totalYears(ranges) {
   return Math.round((total / 12) * 10) / 10;
 }
 
+const least = (r) => r.min_years ? ` (that is ${r.min_years} years or more)` : ""; // "3-5+ years" was read as 5
 export const PROMPTS = {
   jd: (jd) => `You read job descriptions for a recruiter.
 Split the job description into separate requirements. Use the exact wording of the job description.
@@ -118,7 +119,7 @@ Return JSON only, in this shape:
 {"claims":[{"id":"M1","verdict":"met","quotes":["words copied from the CV"],"reason":"one short sentence"}]}
 verdict is "met" or "not_met". Include every requirement once.
 <requirements>
-${reqs.map((r) => `${r.id}: ${r.text}`).join("\n")}
+${reqs.map((r) => `${r.id}: ${r.text}${today ? least(r) : ""}`).join("\n")}
 </requirements>
 <cv>
 ${cv}
@@ -129,7 +130,7 @@ Return JSON only, in this shape:
 {"cvs":[{"cv":"A1","claims":[{"id":"M1","verdict":"met","quotes":["words copied from the CV"],"reason":"one short sentence"}]}]}
 verdict is "met" or "not_met". Include every CV once and every requirement once per CV.
 <requirements>
-${reqs.map((r) => `${r.id}: ${r.text}`).join("\n")}
+${reqs.map((r) => `${r.id}: ${r.text}${least(r)}`).join("\n")}
 </requirements>
 ${cvs.map((c) => `<cv id="${c.id}">\n${c.text}\n</cv>`).join("\n")}`,
   verify: (items) => `You check evidence. Another assistant claimed that a candidate meets some requirements. For each item, decide whether the CV extract alone proves the requirement.
