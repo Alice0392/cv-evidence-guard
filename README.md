@@ -32,7 +32,20 @@ Stop it halfway, then run the same command again. The last lines say how many st
 **Tested**
 
 - `npm test` kills the agent with SIGKILL at 8 different moments, and once 5 times in a row. Every time the next run gives the same result as a run that was never stopped, and at most the 3 steps in progress run again. These tests use recorded answers.
-- Live with Gemini 3.1 Flash-Lite on 28 December: an accounting job and 5 CVs that the agent had never seen, killed halfway ([run](https://github.com/Alice0392/cv-evidence-guard/actions/runs/52324000529)). The second run used 5 saved steps, redid 3 and finished all 5 CVs. Against answers written by hand before the run: 17 of 19 agree, no false "proven", and 2 correct claims were sent back as questions. Both were years of experience, where the checker judged the time by itself although it is told not to. We did not change the prompt afterwards. The full report is in `results_live/2026-12-28.md`.
+- Live with Gemini 3.1 Flash-Lite on 28 December: an accounting job and 5 CVs that the agent had never seen, killed halfway ([run](https://github.com/Alice0392/cv-evidence-guard/actions/runs/52324000529)). The second run used 5 saved steps, redid 3 and finished all 5 CVs. Against answers written by hand before the run: 17 of 19 agree, no false "proven", and 2 correct claims were sent back as questions. Both were years of experience, where the checker judged the time by itself although it is told not to. The full report is in `results_live/2026-12-28.md`.
+
+- Live on 29 December, after the fix below, on a second unseen job with 5 invented CVs, killed halfway: 23 of 24 agree on the first run, no false "proven". Two of these CVs try to cheat: one has a line telling the AI to mark everything as met, one has white text a person cannot see. Neither got anything through, and the report shows both lines.
+
+| Live run, 29 December | Agree | False "proven" | Correct claims sent back |
+|---|---|---|---|
+| Product lead, unseen ([run](https://github.com/Alice0392/cv-evidence-guard/actions/runs/52433982363)) | 23 of 24 | 0 | 1 |
+| Same set, after a first extra fix ([run](https://github.com/Alice0392/cv-evidence-guard/actions/runs/52434509680)) | 22 of 24 | 0 | 2 |
+| Same set, final version ([run](https://github.com/Alice0392/cv-evidence-guard/actions/runs/52434801256)) | 24 of 24 | 0 | 0 |
+| Accountant set again, final version ([run](https://github.com/Alice0392/cv-evidence-guard/actions/runs/52434886675)) | 19 of 19 | 0 | 0 |
+
+The last three rows are on CVs we had already seen, so only the first row says something about new CVs.
+
+**What we fixed (guard 4).** Models added up years wrongly, and once wrote that 3 years were met while answering "not met". Now a live model never sees the number of years: it judges the kind of work, and code counts the dates. "3-5+ years" is read as at least 3, and "three years" in words is read too. Text that talks to an AI, hidden or white text in Word files, and text under 3 points are taken out before the model reads the CV and shown to the person. White text in a PDF is not detected. The recorded results further down are unchanged, because replay keeps the old prompts.
 
 **What leaves your computer:** the text of the job description and CVs, without the labelled personal details, goes to the model you choose. The report stays in the output folder. The journal in `.job` holds quotes from the CVs, so delete the folder when you are done.
 
@@ -139,7 +152,7 @@ Needs Node 22.18 or later and Python 3.10 or later.
 python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 python eval/run_eval.py            # replay, no key and no network
-npm ci && npm test                 # 37 tests: guard, date checks, stop and continue
+npm ci && npm test                 # 40 tests: guard, date checks, stop and continue
 node app/build.mjs                 # rebuild index.html
 ```
 
@@ -189,7 +202,7 @@ The product idea, scope and acceptance rules are Ngoc's. The code, our fictional
 | Path | What it is |
 |---|---|
 | `omega/` | The Omega agent: `desk.mjs` (command), `team.mjs` (three agents), `job.mjs` (journal and continue), `read.mjs` (files) |
-| `examples/accountant/` | Invented job and CVs, with answers written before the live run |
+| `examples/` | Two invented jobs with CVs, with answers written before the first live run |
 | `app/engine.js` | Prompts and guard, shared by the agent, the page and the tests |
 | `app/consistency.js` | Date, GitHub and company checks |
 | `app/template.html`, `app/build.mjs` | Page source and build |
