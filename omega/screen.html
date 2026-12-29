@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CV Evidence Guard: three agents</title>
+<style>
+:root{--paper:#f3f5f7;--card:#fff;--ink:#16202c;--soft:#566373;--line:#d5dce3;--mark:#ffe45c;--ok:#0b6b4f;--okbg:#e2f3ec;--stop:#a3370f;--stopbg:#fcebe2;--blue:#1c4fd6}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+main{max-width:1080px;margin:0 auto;padding:24px 20px 48px}[hidden]{display:none!important}
+h1{font-size:30px;line-height:1.15;letter-spacing:-.02em;margin:0 0 6px}mark{background:var(--mark);color:inherit;padding:0 .12em;border-radius:2px}
+h2{font-size:18px;margin:0}p{margin:0 0 12px}.soft{color:var(--soft)}.small{font-size:14px}
+button,select,input{font:inherit;color:inherit}button{cursor:pointer;min-height:48px;border-radius:10px;border:1px solid #8a97a5;background:var(--card);padding:0 18px;font-weight:600}
+button.go{background:var(--ink);border-color:var(--ink);color:#fff}button.kill{background:var(--stop);border-color:var(--stop);color:#fff}button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+form{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin-top:20px;max-width:640px}
+label{display:block;font-weight:600;font-size:15px;margin:14px 0 4px}select,input{width:100%;min-height:48px;border:1px solid #8a97a5;border-radius:10px;background:var(--card);padding:10px 12px}form button{margin-top:18px}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;position:sticky;top:0;background:var(--paper);padding:14px 0;z-index:2}.bar div{display:flex;gap:10px;flex-wrap:wrap}
+#state{font-size:20px;font-weight:650;line-height:1.3}
+.team{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.agent{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--line);border-radius:12px;padding:12px 14px}
+.agent b{display:block}.agent .now{min-height:44px;margin:8px 0 0;font-size:14px;overflow-wrap:anywhere}.agent.on{border-top-color:var(--blue)}.agent.on .now{color:var(--blue);font-weight:600}.agent.cut{border-top-color:var(--stop)}.agent.cut .now{color:var(--stop);font-weight:600}
+.agent.code{background:transparent;border-style:dashed;border-top-style:solid}
+.rows{margin-top:18px;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.row{border-top:1px solid var(--line)}.row:first-child{border-top:0}.line{display:grid;grid-template-columns:minmax(0,1.5fr) 1fr 1fr 1.2fr;gap:10px;padding:12px 14px;align-items:center;width:100%;border:0;border-radius:0;background:none;text-align:left;min-height:52px;font-weight:400}
+.line .n{font-weight:600;overflow-wrap:anywhere}.head{font-size:13px;color:var(--soft);min-height:0;padding:8px 14px;background:var(--paper)}.head .n{font-weight:400}
+.c{font-size:14px}.c.wait{color:var(--soft)}.c.run{color:var(--blue);font-weight:600}.c.cut{color:var(--stop);font-weight:600}.c.done{color:var(--ok)}.c.saved span{background:var(--mark);padding:1px 6px;border-radius:4px;color:var(--ink)}
+button.line:hover .n{text-decoration:underline}.body{padding:2px 14px 16px;border-top:1px solid var(--line)}
+.r{padding:12px 0 0}.r b.y{color:var(--ok)}.r b.x{color:var(--stop)}q{background:linear-gradient(transparent 12%,var(--mark) 12%,var(--mark) 90%,transparent 90%);-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.note{background:#fff6cf;border-radius:10px;padding:10px 12px;margin:12px 0 0;font-size:15px;overflow-wrap:anywhere}.err{background:var(--stopbg);color:var(--stop);border-radius:10px;padding:12px;margin:12px 0}
+.reqs{margin:16px 0 0;padding:0;list-style:none;font-size:15px}.reqs li{padding:3px 0}summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600}a{color:var(--blue)}summary::before,button.line .n::before{content:"+";display:inline-block;width:20px;font-weight:700}details[open]>summary::before,button.line[aria-expanded=true] .n::before{content:"\2212"}
+@media(max-width:760px){main{padding:18px 14px 40px}h1{font-size:26px}.team{grid-template-columns:1fr 1fr}.agent .now{min-height:0}.line{grid-template-columns:1fr 1fr 1.2fr;gap:4px 8px}.line .n{grid-column:1/-1}.head{display:none}.line .c::before{content:attr(data-h);display:block;font-size:12px;font-weight:400;color:var(--soft)}}
+</style></head>
+<body><main>
+<h1>Three agents check: does the CV <mark>prove it?</mark></h1>
+<p class="soft">One reads the job, one screens each CV, one checks the evidence. Then code decides. Kill them at any moment: they continue where they stopped.</p>
+<div id="err" class="err" role="alert" hidden></div>
+
+<form id="setup" hidden>
+  <h2>New job</h2>
+  <label for="kind">What to run</label><select id="kind"></select>
+  <div id="own" hidden>
+    <label for="jd">Job description</label><input type="file" id="jd" accept=".pdf,.docx,.txt,.md">
+    <label for="cvs">CVs, one or several</label><input type="file" id="cvs" multiple accept=".pdf,.docx,.txt,.md">
+    <p class="note">The text is sent to Google, without the labelled personal details. On a free key Google may use it to improve its products, so use real CVs only if the candidates agreed.</p>
+  </div>
+  <div id="live" hidden>
+    <label for="key">Gemini key</label><input type="password" id="key" autocomplete="off" placeholder="Paste your key"><p class="small soft" id="keyNote">Kept in this program's memory only. It is never saved to a file.</p>
+    <label for="model">Model</label><input id="model" value="google:gemini-3.1-flash-lite" autocapitalize="off" spellcheck="false">
+  </div>
+  <label id="slowBox" style="display:flex;gap:10px;align-items:center;font-weight:400"><input type="checkbox" id="slow" checked style="width:22px;min-height:22px;height:22px">Wait 1.5 seconds before each step, so there is time to kill it</label>
+  <button class="go" id="start">Start the agents</button> <button type="button" id="back" hidden>Back</button>
+</form>
+
+<div id="work" hidden>
+  <div class="bar"><div id="state" role="status"></div><div><button class="kill" id="kill">Kill the agents now</button><button class="go" id="cont">Continue</button><button id="new">New job</button></div></div>
+  <p class="soft small" id="sub"></p>
+  <div id="again" hidden style="max-width:420px;margin-bottom:16px"><label for="key2">Gemini key</label><input type="password" id="key2" autocomplete="off" placeholder="Paste your key, then press Continue"></div>
+  <div class="team" id="team"></div>
+  <details id="reqBox" hidden><summary>What the job asks for</summary><ul class="reqs" id="reqs"></ul></details>
+  <div class="rows" id="rows"></div>
+  <p id="after" hidden style="margin-top:16px"><a href="/report" target="_blank" rel="noopener">Open the full report</a></p>
+</div>
+</main>
+<script>
+const $ = (id) => document.getElementById(id), el = (t, c, x) => { const n = document.createElement(t); if (c) n.className = c; if (x != null) n.textContent = x; return n; };
+let S, open = new Set(), ready = false, force = false, setup;
+const fresh = () => ({ job: null, jd: "wait", reqs: [], cv: new Map(), calls: { jd: 0, assess: 0, verify: 0 }, waits: {}, run: "none", kills: 0, pid: null, end: null, error: "", why: "" });
+S = fresh();
+function take(e) {
+  if (e.t === "clear") { S = fresh(); open.clear(); }
+  else if (e.t === "start") { S.run = "on"; S.pid = e.pid; S.end = null; S.error = ""; S.waits = {}; S.fresh = 0; for (const c of S.cv.values()) for (const k of ["screen", "check"]) if (c[k] === "cut") c[k] = "wait"; if (S.jd === "cut") S.jd = "wait"; }
+  else if (e.t === "job") { S.job = e; for (const n of e.cvs) if (!S.cv.has(n)) S.cv.set(n, { screen: "wait", check: "wait", person: null }); }
+  else if (e.t === "jd") { S.jd = e.s; if (e.requirements) S.reqs = e.requirements; }
+  else if (e.t === "cv") { const c = S.cv.get(e.name); if (c) { c[e.step] = e.s; if (e.s === "run") c.person = null; } delete S.waits[e.step === "screen" ? "assess" : "verify"]; }
+  else if (e.t === "person") { const c = S.cv.get(e.person.name); if (c) { c.person = e.person; if (e.person.error) for (const k of ["screen", "check"]) if (c[k] === "run") c[k] = "cut"; } }
+  else if (e.t === "call") S.calls[e.stage]++;
+  else if (e.t === "wait") S.waits[e.stage] = e;
+  else if (e.t === "end") S.end = e;
+  else if (e.t === "killed" || e.t === "exit") {
+    S.run = e.t === "killed" ? "killed" : S.end && !S.end.bad ? "done" : "failed"; S.waits = {}; S.error = e.error || ""; S.why = e.why || ""; if (e.t === "killed") S.kills++;
+    if (S.jd === "run") S.jd = "cut"; for (const c of S.cv.values()) for (const k of ["screen", "check"]) if (c[k] === "run") c[k] = "cut";
+  } else if (e.t === "ready") ready = true;
+  if (ready) later();
+}
+let due = 0; const later = () => { if (!due) due = requestAnimationFrame(() => { due = 0; draw(); }); };
+const WORD = { wait: "Waiting", run: "Working", done: "Done", saved: "Saved, not redone", cut: "Cut off" };
+const names = (k) => [...S.cv].filter(([, c]) => c[k] === "run").map(([n]) => n), cuts = (k) => [...S.cv].filter(([, c]) => c[k] === "cut").length;
+function agent(title, what, stage, state, now) {
+  const n = el("div", "agent" + (state ? " " + state : "")); n.append(el("b", "", title), el("span", "small soft", what));
+  const w = S.waits[stage]; n.append(el("p", "now", w ? `The model is busy. Trying again in ${Math.round(w.ms / 1000)} s.` : now)); if (stage) n.append(el("span", "small soft", `${S.calls[stage]} model call${S.calls[stage] === 1 ? "" : "s"}`)); return n;
+}
+function draw() {
+  const none = S.run === "none" || force; $("setup").hidden = !none; $("work").hidden = none; $("back").hidden = S.run === "none"; if (none) return;
+  const all = [...S.cv.values()], ok = all.filter((c) => c.person && !c.person.error).length, savedNow = all.reduce((t, c) => t + ["screen", "check"].filter((k) => ["done", "saved"].includes(c[k])).length, 0) + (["done", "saved"].includes(S.jd) ? 1 : 0);
+  $("state").textContent = S.run === "on" ? `${ok} of ${all.length || "?"} CVs finished` : S.run === "killed" ? `Killed. ${savedNow} finished step${savedNow === 1 ? " is" : "s are"} saved.` : S.run === "done" ? `All ${all.length} CVs finished${S.kills ? `, after ${S.kills === 1 ? "one kill" : S.kills + " kills"}` : ""}` : "Stopped with a problem";
+  const e = S.end, m = S.job ? (S.job.replay ? "Replay: recorded answers, not live AI." : `Live: ${S.job.model}.`) : "";
+  $("sub").textContent = [m, S.run === "on" ? `Process ${S.pid}.` : "", S.run === "killed" ? S.why || `Process ${S.pid} was ended with SIGKILL. Press Continue.` : "", e && S.run === "done" ? (e.replayed ? `Last run: ${e.replayed} steps came from the journal, ${e.redone} had been cut off and ran again, ${e.calls} model calls.` : `${e.ran} steps, ${e.calls} model calls.`) : "", S.job?.unread?.length ? `Not read: ${S.job.unread.join("; ")}.` : ""].filter(Boolean).join(" ");
+  $("err").hidden = !S.error; if (S.error) $("err").textContent = S.error;
+  $("kill").hidden = S.run !== "on"; $("cont").hidden = !["killed", "failed"].includes(S.run); $("cont").textContent = S.run === "failed" ? "Try again" : "Continue"; $("new").hidden = S.run === "on"; $("after").hidden = S.run !== "done";
+  const a = names("screen"), b = names("check"), st = (list, k) => list.length ? "on" : cuts(k) && S.run !== "on" ? "cut" : "", did = (k) => all.filter((c) => ["done", "saved"].includes(c[k])).length;
+  const say = (list, k, verb) => list.length ? `${verb} ${list.join(", ")}` : cuts(k) && S.run !== "on" ? `${cuts(k)} cut off` : `${did(k)} of ${all.length || "?"} done`;
+  const real = all.filter((c) => c.person?.results), n = (f) => real.reduce((t, c) => t + c.person.results.filter((x) => x.type === "must" && f(x)).length, 0);
+  $("team").replaceChildren(agent("1. Job reader", "Omega agent", "jd", S.jd === "run" ? "on" : S.jd === "cut" ? "cut" : "", S.jd === "run" ? "Reading the job description" : S.jd === "cut" ? "Cut off" : S.jd === "wait" ? "Waiting" : `${S.reqs.length} requirements found${S.jd === "saved" ? ", from the journal" : ""}`),
+    agent("2. Screener", "Omega agent", "assess", st(a, "screen"), say(a, "screen", "Reading")), agent("3. Evidence checker", "Omega agent", "verify", st(b, "check"), say(b, "check", "Checking")),
+    (() => { const x = agent("The guard", "Code, not AI", "", "code", real.length ? `Must-haves proven: ${n((r) => r.after === "proven")}. AI said met, guard said no: ${n((r) => r.before === "met" && r.after !== "proven")}.` : "Decides after the checker"); return x; })());
+  $("reqBox").hidden = !S.reqs.length; $("reqs").replaceChildren(...S.reqs.map((r) => { const l = el("li"); l.append(el("b", "", r.id + " "), r.text, el("span", "soft", r.type === "must" ? "" : " (nice to have)")); return l; }));
+  const keep = document.activeElement?.dataset?.cv, rows = [(() => { const h = el("div", "row"), l = el("div", "line head"); l.append(el("span", "n", "CV"), el("span", "", "Screener"), el("span", "", "Evidence checker"), el("span", "", "Guard")); h.append(l); return h; })()];
+  for (const [name, c] of S.cv) {
+    const p = c.person, can = p?.results, box = el("div", "row"), line = el(can ? "button" : "div", "line"); line.append(el("span", "n", name));
+    for (const [k, h] of [["screen", "Screener"], ["check", "Evidence checker"]]) { const x = el("span", "c " + c[k]); x.dataset.h = h; x.append(el("span", "", S.run === "killed" && c[k] === "done" ? "Saved" : WORD[c[k]])); if (S.run === "killed" && c[k] === "done") x.className = "c saved"; line.append(x); }
+    const must = can ? p.results.filter((r) => r.type === "must") : [], g = el("span", "c " + (can ? "" : "wait"), p?.error ? "Not finished" : can ? `${must.filter((r) => r.after === "proven").length} proven, ${must.filter((r) => r.after !== "proven").length} to ask${p.flags?.length ? ". Look at the file" : ""}` : "Waiting"); g.dataset.h = "Guard"; line.append(g);
+    box.append(line);
+    if (p?.error) box.append(Object.assign(el("p", "small", p.error), { style: "color:var(--stop);padding:0 14px" }));
+    if (can) { line.dataset.cv = name; line.setAttribute("aria-expanded", open.has(name)); line.onclick = () => { open.has(name) ? open.delete(name) : open.add(name); draw(); }; }
+    if (can && open.has(name)) {
+      const d = el("div", "body"); for (const f of p.flags || []) d.append(el("p", "note", "Look at this file yourself. " + f));
+      for (const r of p.results) { const y = r.after === "proven", x = el("div", "r"); x.append(el("b", y ? "y" : "x", `${r.id} ${y ? "Proven" : r.before === "met" ? "Not proven, the AI said met" : "Not proven"}. `), r.text, el("br"), el("span", "soft", r.why + " ")); if (y) r.evidence.forEach((v) => x.append(el("q", "", v), " ")); else x.append(el("br"), "Ask: " + r.question); d.append(x); }
+      box.append(d);
+    }
+    rows.push(box);
+  }
+  $("rows").hidden = !S.cv.size; $("rows").replaceChildren(...rows); if (keep) [...document.querySelectorAll("[data-cv]")].find((x) => x.dataset.cv === keep)?.focus();
+}
+const post = async (url, data = {}) => { $("err").hidden = true; const r = await fetch(url, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(data) }), x = await r.json().catch(() => ({ error: "The program did not answer." })); if (!r.ok) throw new Error(x.error || "Something went wrong."); };
+const fail = (e) => { $("err").textContent = /fetch/i.test(e.message) ? "The program is not running. Start it again with: npm run screen" : e.message; $("err").hidden = false; };
+const b64 = (f) => new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok({ name: f.name, data: String(r.result).split(",")[1] || "" }); r.onerror = () => no(new Error(`${f.name} could not be read.`)); r.readAsDataURL(f); });
+const pickKind = () => { const k = $("kind").value; $("own").hidden = k !== "own"; $("live").hidden = k === "sample"; $("slow").checked = k !== "own"; };
+const load = async () => { setup = await (await fetch("/setup")).json(); $("kind").replaceChildren(new Option("Sample: 10 invented CVs, recorded answers, no key", "sample"), ...setup.examples.map((e) => new Option(`Live: ${e.name}, ${e.cvs} invented CVs`, "ex:" + e.id)), new Option("Live: my own files", "own")); if (setup.hasKey) { $("key").placeholder = "Leave empty to use the key already set"; } pickKind(); };
+$("kind").onchange = pickKind;
+$("setup").onsubmit = async (e) => { e.preventDefault(); $("start").disabled = true; try {
+  const k = $("kind").value, data = { kind: k.startsWith("ex:") ? "example" : k, example: k.slice(3), model: $("model").value.trim(), key: k === "sample" ? "" : $("key").value, pause: $("slow").checked ? 1500 : 0 };
+  if (k === "own") { if ($("jd").files[0]) data.jd = await b64($("jd").files[0]); data.cvs = await Promise.all([...$("cvs").files].map(b64)); }
+  await post("/start", data); $("key").value = ""; force = false; load(); } catch (x) { fail(x); } $("start").disabled = false; draw(); };
+$("kill").onclick = () => post("/kill").catch(fail); $("cont").onclick = () => post("/continue", { key: $("key2").value }).then(() => { $("key2").value = ""; $("again").hidden = true; }, (x) => { fail(x); if (/key first/.test(x.message)) { $("again").hidden = false; $("key2").focus(); } });
+$("new").onclick = () => { force = true; draw(); }; $("back").onclick = () => { force = false; draw(); };
+load().catch(fail); const es = new EventSource("/events"); es.onmessage = (m) => take(JSON.parse(m.data)); es.onerror = () => { ready = false; if (S.run === "on") fail(new Error("fetch")); }; es.onopen = () => { $("err").hidden = true; };
+</script></body></html>

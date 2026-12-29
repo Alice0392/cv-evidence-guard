@@ -18,7 +18,7 @@ export const replayProvider = (recordings) => ({
 });
 const text = (c) => typeof c === "string" ? c : (c || []).map((p) => p.text || "").join("");
 const hopeless = (m) => /api key|unauthorized|permission|not found|no recorded answer|\b40[0134]\b/i.test(m);
-export function team({ model, provider, onCall = () => {}, waits = [3000, 10000, 25000], timeout = 90000 }) {
+export function team({ model, provider, onCall = () => {}, onWait = () => {}, waits = [3000, 10000, 25000], timeout = 90000 }) {
   const p = provider || createProviderFromModel(model);
   return async (prompt, stage) => {
     for (let i = 0; ; i++) {
@@ -30,6 +30,7 @@ export function team({ model, provider, onCall = () => {}, waits = [3000, 10000,
       } catch (e) {
         const m = [e?.message, e?.cause?.message].filter(Boolean).join(": ");
         if (hopeless(m) || i >= waits.length) throw new Error(m);
+        onWait(stage, waits[i], m);
         await new Promise((r) => setTimeout(r, waits[i]));
       }
     }

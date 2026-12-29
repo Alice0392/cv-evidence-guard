@@ -24,8 +24,10 @@ export function report({ people, requirements, as_of, model, unread = [] }) {
 export const letter = (p) => `Hello,\n\nThank you for your application. Your CV was helpful, and I have a few questions before we go further:\n\n${p.results.filter((r) => r.type === "must" && r.after !== "proven").map((r, i) => `${i + 1}. ${r.question}`).join("\n")}\n\nShort answers are fine.\n\nThank you\n`;
 
 async function main() {
-  const { values: o } = parseArgs({ options: { jd: { type: "string" }, cvs: { type: "string" }, out: { type: "string" }, model: { type: "string" }, parallel: { type: "string", default: "3" }, pause: { type: "string" }, sample: { type: "boolean" }, help: { type: "boolean" } } });
+  const print = console.log;
+  const { values: o } = parseArgs({ options: { jd: { type: "string" }, cvs: { type: "string" }, out: { type: "string" }, model: { type: "string" }, parallel: { type: "string", default: "3" }, pause: { type: "string" }, events: { type: "boolean" }, sample: { type: "boolean" }, help: { type: "boolean" } } });
   if (o.help || !(o.sample || (o.jd && o.cvs))) { console.log(HELP); process.exitCode = o.help ? 0 : 2; return; }
+  const on = o.events ? (e) => print(JSON.stringify(e)) : () => {}; if (o.events) console.log = () => {}; // --events: one JSON line per step, for omega/screen.mjs
   const modelName = o.model || (o.sample ? "replay" : process.env.OMEGA_MODEL || "google:gemini-3.1-flash-lite"), replay = modelName === "replay";
   const jdPath = o.sample ? join(root, "data/jd.txt") : resolve(o.jd), folder = o.sample ? join(root, "data/cvs") : resolve(o.cvs), out = resolve(o.out || (o.sample ? "desk-sample" : "desk-report"));
   const recordings = replay && JSON.parse(await readFile(join(root, "recordings/recordings.json"), "utf8"));
@@ -36,16 +38,18 @@ async function main() {
   }
   if (!cvs.length) throw new Error(`No readable CV in ${folder}`);
   const pause = +o.pause || 0; let calls = 0; // --pause slows replay down, so there is time to stop it
-  const ask = team({ model: modelName, provider: replay ? replayProvider(recordings) : undefined, onCall: () => { calls++; } });
+  const ask = team({ model: modelName, provider: replay ? replayProvider(recordings) : undefined, onCall: (stage) => { calls++; on({ t: "call", stage }); }, onWait: (stage, ms, why) => on({ t: "wait", stage, ms, why }) });
   const model = pause ? async (...a) => { await new Promise((r) => setTimeout(r, pause)); return ask(...a); } : ask;
   console.log(replay ? "Replay: recorded answers, not live AI." : `Live: ${modelName}. CV text, without the personal details in the header, is sent to this model.`);
+  on({ t: "job", cvs: cvs.map((c) => c.name), unread, model: modelName, replay });
   const t = Date.now(), job = await runJob({ dir: join(out, ".job"), jd, cvs, modelName, model, today: replay ? "2026-12-22" : undefined, tellDate: !replay, // the recorded prompts carry no date
-    parallel: Math.max(1, +o.parallel || 3), say: (m) => console.log(m) });
+    parallel: Math.max(1, +o.parallel || 3), say: (m) => console.log(m), on });
   await mkdir(join(out, "questions"), { recursive: true });
   await save(join(out, "report.md"), report({ ...job, unread })); await save(join(out, "results.json"), JSON.stringify({ as_of: job.as_of, model: job.model, requirements: job.requirements, people: job.people, unread }, null, 1));
   for (const p of job.people) if (!p.error && p.results.some((r) => r.type === "must" && r.after !== "proven")) await save(join(out, "questions", `${basename(p.name)}.txt`), letter(p));
   const s = job.stats, bad = job.people.filter((p) => p.error).length;
   console.log(`\n${cvs.length - bad} of ${cvs.length} CVs finished in ${((Date.now() - t) / 1000).toFixed(1)} s. ${s.replayed ? `Continued: ${s.replayed} steps were already done, ${s.redone} had been cut off and ran again. ` : ""}${s.ran} steps ran now, ${calls} model calls.`);
+  on({ t: "end", ...s, calls, seconds: (Date.now() - t) / 1000, bad });
   if (unread.length) console.log(`Not read: ${unread.join("; ")}`);
   if (bad) { console.log(`${bad} not finished. Run the same command again to try only those.`); process.exitCode = 1; }
   console.log(`Report: ${join(out, "report.md")}\nQuestions to review and send yourself: ${join(out, "questions")}`);

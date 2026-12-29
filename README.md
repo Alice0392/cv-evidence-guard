@@ -23,7 +23,11 @@ export GEMINI_API_KEY=...          # PowerShell: $env:GEMINI_API_KEY="..."
 node omega/desk.mjs --jd examples/accountant/jd.txt --cvs examples/accountant/cvs
 ```
 
-Stop it halfway, then run the same command again. The last lines say how many steps were already done, how many had been cut off, and how many model calls were made. `--model` takes any model Omega supports, for example `google:gemini-3.5-flash`.
+**On a screen instead of a command line:** run `npm run screen` and open http://localhost:4173. You see what each agent is doing, kill them with a button, and press Continue. The button ends the agent's process with SIGKILL. You can also close the whole program: start it again and the job is still there. The page works only on this computer, and a key you paste stays in memory.
+
+![The three agents after a kill: finished steps are saved, three are cut off](docs/omega_screen_killed.png)
+
+With the commands above, stop it halfway, then run the same command again. The last lines say how many steps were already done, how many had been cut off, and how many model calls were made. `--model` takes any model Omega supports, for example `google:gemini-3.5-flash`.
 
 **The team.** Three Omega agents work in turn: one reads the job description, one screens a CV and quotes it, one checks the evidence without having written the claims. Then plain code decides (see "How it works"). Three CVs are worked on at a time.
 
@@ -152,7 +156,7 @@ Needs Node 22.18 or later and Python 3.10 or later.
 python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 python eval/run_eval.py            # replay, no key and no network
-npm ci && npm test                 # 40 tests: guard, date checks, stop and continue
+npm ci && npm test                 # 42 tests: guard, date checks, stop and continue
 node app/build.mjs                 # rebuild index.html
 ```
 
@@ -201,7 +205,7 @@ The product idea, scope and acceptance rules are Ngoc's. The code, our fictional
 
 | Path | What it is |
 |---|---|
-| `omega/` | The Omega agent: `desk.mjs` (command), `team.mjs` (three agents), `job.mjs` (journal and continue), `read.mjs` (files) |
+| `omega/` | The Omega agent: `desk.mjs` (command), `team.mjs` (three agents), `job.mjs` (journal and continue), `read.mjs` (files), `screen.mjs` and `screen.html` (the screen) |
 | `examples/` | Two invented jobs with CVs, with answers written before the first live run |
 | `app/engine.js` | Prompts and guard, shared by the agent, the page and the tests |
 | `app/consistency.js` | Date, GitHub and company checks |

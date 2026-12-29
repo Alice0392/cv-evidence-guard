@@ -9,7 +9,8 @@
   "scripts": {
     "desk": "node omega/desk.mjs",
     "sample": "node omega/desk.mjs --sample",
-    "test": "node --test eval/guard.test.mjs eval/consistency.test.mjs omega/desk.test.mjs"
+    "screen": "node omega/screen.mjs",
+    "test": "node --test eval/guard.test.mjs eval/consistency.test.mjs omega/desk.test.mjs omega/screen.test.mjs"
   },
   "dependencies": {
     "@future-agi/omega-core": "1.15.3",
